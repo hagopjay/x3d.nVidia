@@ -49,7 +49,7 @@ Phase 1 is the cheapest move, and the later phases build on it. Phase 2 is the O
 | D3 | Conformance pack | `conformance/cases.json`, `conformance/cases/*.x3d`, `src/x3dnv/usdconf.py` | Assertions are translator-neutral: prim types, API schemas, attribute values, stage units, and a world bounding box that is independent of up axis. Any translator runs through `--cmd "… {in} {out}"` |
 | D4 | Reference receipt (done 1 Dec: 13/13 pass, DoubleAxisHinge probe lost) | `receipts/usdconf-<date>-reference.json` | Every case run with the reference converters, with pass/fail per assertion. A lane that cannot run (missing dependency) is recorded as `null`, never as a pass |
 | D5 | Gap ledger | `docs/X3D-USD-GAPS.md` | The 38 "feature X3D 4.0 lacks" rules (x3d_mcp parity) grouped into candidate additions (new node / new field / profile metadata), checked against the 7 nodes 4.1 already adds |
-| D6 | Outreach draft | `docs/outreach/dream-lab-draft.md` | Written, **not sent** (needs the owner's yes) |
+| D6 | Outreach draft | kept outside the repo until the owner decides | Written, **not sent** (needs the owner's yes) |
 
 ## 5. Decisions the spec takes (and where the reference converters disagree)
 
