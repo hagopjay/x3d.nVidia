@@ -49,6 +49,10 @@ def reference_cmd(lane: str, loom: Path | None) -> list[str] | None:
         return [py, "-m", "x3dnv.x3d2usdphysics", "{in}", "{out}"]
     if lane == "splats":
         return [py, "-m", "x3dnv.splats", "{in}", "{out}"]
+    if lane in ("behaviour", "instancing"):
+        if not loom:
+            return None
+        return [py, "-m", "x3dnv.x3d2usdbehave", "{in}", "{out}", "--loom", str(loom)]
     raise ValueError(lane)
 
 
@@ -188,6 +192,15 @@ def check(stage, a) -> tuple[bool, str]:
         ok = math.isclose(size[ui], sy, abs_tol=tol) and all(
             math.isclose(g, w, abs_tol=tol) for g, w in zip(rest, sorted([sx, sz])))
         return ok, f"size {[round(s, 6) for s in size]} with upAxis {up}"
+    if k == "center_at":
+        # world bounding-box centre along X3D's x axis at t seconds (x is x in both Y-up and Z-up conversions)
+        tc = stage.GetStartTimeCode() + a["t"] * stage.GetTimeCodesPerSecond()
+        cache = UsdGeom.BBoxCache(Usd.TimeCode(tc), [UsdGeom.Tokens.default_], useExtentsHint=False)
+        r = cache.ComputeWorldBound(stage.GetPseudoRoot()).ComputeAlignedRange()
+        if r.IsEmpty():
+            return False, "empty bounds"
+        cx = float(r.GetMidpoint()[0])
+        return math.isclose(cx, a["x"], abs_tol=a.get("tol", 1e-3)), f"centre x {cx:.5f} at time code {tc:g}"
     if k == "def_kept":
         d = a["def"]
         for p in stage.Traverse():

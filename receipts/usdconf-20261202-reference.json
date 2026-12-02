@@ -1,0 +1,779 @@
+{
+ "schema": "x3dnv.usdconf-receipt/0.1",
+ "name": "usdconf-20261202-reference",
+ "date": "2026-12-02T15:23:57+00:00",
+ "translator": "reference",
+ "pack": "x3dnv.usdconf/0.1",
+ "tools": {
+  "python": "3.13.2",
+  "pxr": "0.26.8",
+  "pxr_from": "/Applications/Blender.app/Contents/Resources/5.3/python/lib/python3.13/site-packages/pxr"
+ },
+ "tally": {
+  "pass": 17,
+  "lost": 2
+ },
+ "cases": [
+  {
+   "id": "scene-transform-its",
+   "lane": "scene",
+   "covers": [
+    "Transform",
+    "Shape",
+    "IndexedTriangleSet",
+    "Coordinate"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "Mesh",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "count",
+      "type": "Xform",
+      "min": 1
+     },
+     "ok": true,
+     "why": "2 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       2,
+       1,
+       0
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [2.0, 1.0, 0.0] with upAxis Y",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "stage",
+      "metersPerUnit": 1
+     },
+     "ok": true,
+     "why": "metersPerUnit 1.0, upAxis Y",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "def_kept",
+      "def": "Tri",
+      "severity": "warn"
+     },
+     "ok": true,
+     "why": "at /World/Tri",
+     "severity": "warn"
+    }
+   ],
+   "log": "{'xforms': 1, 'meshes': 1, 'extrusions': 0, 'meta_attributes': 0, 'labels': 0}"
+  },
+  {
+   "id": "scene-extrusion",
+   "lane": "scene",
+   "covers": [
+    "Extrusion"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "Mesh",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       2,
+       1,
+       2
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [2.0, 1.0, 2.0] with upAxis Y",
+     "severity": "fail"
+    }
+   ],
+   "log": "{'xforms': 0, 'meshes': 1, 'extrusions': 1, 'meta_attributes': 0, 'labels': 0}"
+  },
+  {
+   "id": "scene-metadata",
+   "lane": "scene",
+   "covers": [
+    "MetadataSet",
+    "MetadataString",
+    "MetadataDouble"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "value_anywhere",
+      "value": "IfcBeam"
+     },
+     "ok": true,
+     "why": "found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "value_anywhere",
+      "value": 12.5
+     },
+     "ok": true,
+     "why": "found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       1,
+       1,
+       0
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [1.0, 1.0, 0.0] with upAxis Y",
+     "severity": "fail"
+    }
+   ],
+   "log": "{'xforms': 1, 'meshes': 1, 'extrusions': 0, 'meta_attributes': 3, 'labels': 1}"
+  },
+  {
+   "id": "scene-worldinfo",
+   "lane": "scene",
+   "covers": [
+    "WorldInfo"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "value_anywhere",
+      "value": "Phase One Conformance"
+     },
+     "ok": true,
+     "why": "found",
+     "severity": "fail"
+    }
+   ],
+   "log": "{'xforms': 0, 'meshes': 1, 'extrusions': 0, 'meta_attributes': 0, 'labels': 0}"
+  },
+  {
+   "id": "scene-material-colour",
+   "lane": "scene",
+   "covers": [
+    "Appearance",
+    "Material"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "attr": "primvars:displayColor",
+        "approx": [
+         [
+          1,
+          0,
+          0
+         ]
+        ],
+        "tol": 1e-06
+       },
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:diffuseColor",
+        "approx": [
+         1,
+         0,
+         0
+        ],
+        "tol": 1e-06
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[1.0, 0.0, 0.0] on /World/Red",
+     "severity": "fail"
+    }
+   ],
+   "log": "{'xforms': 0, 'meshes': 1, 'extrusions': 0, 'meta_attributes': 0, 'labels': 0}"
+  },
+  {
+   "id": "physics-dynamic-sphere",
+   "lane": "physics",
+   "covers": [
+    "RigidBodyCollection",
+    "RigidBody",
+    "CollidableShape",
+    "Sphere",
+    "CollisionCollection"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "PhysicsScene",
+      "min": 1,
+      "max": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "PhysicsScene",
+      "attr": "physics:gravityMagnitude",
+      "approx": 9.81,
+      "tol": 1e-06
+     },
+     "ok": true,
+     "why": "[9.8100004196167] on /World/PhysicsScene",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "count",
+      "api": "PhysicsRigidBodyAPI",
+      "min": 1,
+      "max": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "api": "PhysicsMassAPI",
+      "attr": "physics:mass",
+      "approx": 2,
+      "tol": 1e-09
+     },
+     "ok": true,
+     "why": "[2.0] on /World/Ball",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "count",
+      "api": "PhysicsCollisionAPI",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "count",
+      "type": "Sphere",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       1,
+       1,
+       1
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [1.0, 1.0, 1.0] with upAxis Z",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 1, \"dynamic\": 1, \"static\": 0, \"shapes\": 1, \"joints\": {}, \"kinematic_lost\": 0} 0 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "physics-static-box",
+   "lane": "physics",
+   "covers": [
+    "Box"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "api": "PhysicsRigidBodyAPI",
+      "max": 0
+     },
+     "ok": true,
+     "why": "0 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "count",
+      "api": "PhysicsCollisionAPI",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       4,
+       0.2,
+       4
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [4.0, 4.0, 0.2] with upAxis Z",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 1, \"dynamic\": 0, \"static\": 1, \"shapes\": 1, \"joints\": {}, \"kinematic_lost\": 0} 0 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "physics-ball-joint",
+   "lane": "physics",
+   "covers": [
+    "BallJoint"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "PhysicsSphericalJoint",
+      "min": 1,
+      "max": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 2, \"dynamic\": 1, \"static\": 1, \"shapes\": 2, \"joints\": {\"BallJoint\": 1}, \"kinematic_lost\": 0} 0 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "physics-hinge-joint",
+   "lane": "physics",
+   "covers": [
+    "SingleAxisHingeJoint"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "PhysicsRevoluteJoint",
+      "min": 1,
+      "max": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "PhysicsRevoluteJoint",
+      "attr": "physics:lowerLimit",
+      "approx": -57.29578,
+      "tol": 0.001
+     },
+     "ok": true,
+     "why": "[-57.295780181884766] on /World/Joints/SingleAxisHingeJoint",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "PhysicsRevoluteJoint",
+      "attr": "physics:upperLimit",
+      "approx": 57.29578,
+      "tol": 0.001
+     },
+     "ok": true,
+     "why": "[57.295780181884766] on /World/Joints/SingleAxisHingeJoint",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 2, \"dynamic\": 1, \"static\": 1, \"shapes\": 2, \"joints\": {\"SingleAxisHingeJoint\": 1}, \"kinematic_lost\": 0} 0 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "physics-slider-joint",
+   "lane": "physics",
+   "covers": [
+    "SliderJoint"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "PhysicsPrismaticJoint",
+      "min": 1,
+      "max": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 2, \"dynamic\": 1, \"static\": 1, \"shapes\": 2, \"joints\": {\"SliderJoint\": 1}, \"kinematic_lost\": 0} 0 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "physics-material",
+   "lane": "physics",
+   "covers": [
+    "CollisionCollection"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "api": "PhysicsMaterialAPI",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "api": "PhysicsMaterialAPI",
+      "attr": "physics:restitution",
+      "approx": 0.6,
+      "tol": 1e-06
+     },
+     "ok": true,
+     "why": "[0.6000000238418579] on /World/PhysicsMaterials/Surface",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "api": "PhysicsMaterialAPI",
+      "attr": "physics:staticFriction",
+      "approx": 0.3,
+      "tol": 1e-06
+     },
+     "ok": true,
+     "why": "[0.30000001192092896] on /World/PhysicsMaterials/Surface",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 2, \"dynamic\": 1, \"static\": 1, \"shapes\": 2, \"joints\": {}, \"kinematic_lost\": 0} 0 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "physics-semantic-label",
+   "lane": "physics",
+   "covers": [],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "api": "SemanticsLabelsAPI",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "value_anywhere",
+      "value": "ball"
+     },
+     "ok": true,
+     "why": "found",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 1, \"dynamic\": 1, \"static\": 0, \"shapes\": 1, \"joints\": {}, \"kinematic_lost\": 0} 0 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "physics-probe-double-axis-hinge",
+   "lane": "physics",
+   "covers": [
+    "DoubleAxisHingeJoint"
+   ],
+   "probe": true,
+   "status": "lost",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type_prefix": "Physics",
+      "type_suffix": "Joint",
+      "min": 1
+     },
+     "ok": false,
+     "why": "0 found",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"bodies\": 2, \"dynamic\": 1, \"static\": 1, \"shapes\": 2, \"joints\": {\"DoubleAxisHingeJoint\": 1}, \"kinematic_lost\": 0} 1 lost nodes, 0 dropped field kinds"
+  },
+  {
+   "id": "splats-three",
+   "lane": "splats",
+   "covers": [
+    "GaussianSplats"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "ParticleField3DGaussianSplat",
+      "min": 1,
+      "max": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "ParticleField3DGaussianSplat",
+      "attr": "positions",
+      "len": 3
+     },
+     "ok": true,
+     "why": "len 3 on /World/Splats",
+     "severity": "fail"
+    }
+   ],
+   "log": "[splats] {in}: n=3 degree=0 frame=none problems=[] | [splats] wrote {out} (942 bytes)"
+  },
+  {
+   "id": "behaviour-position-interp",
+   "lane": "behaviour",
+   "covers": [
+    "TimeSensor",
+    "PositionInterpolator"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 0,
+      "x": 0.5
+     },
+     "ok": true,
+     "why": "centre x 0.50000 at time code 0",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 1,
+      "x": 2.5
+     },
+     "ok": true,
+     "why": "centre x 2.50000 at time code 24",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 2,
+      "x": 4.5
+     },
+     "ok": true,
+     "why": "centre x 4.50000 at time code 48",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"Mover\", \"fields\": [\"translation\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-orientation-interp",
+   "lane": "behaviour",
+   "covers": [
+    "OrientationInterpolator"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 0,
+      "x": 1.5
+     },
+     "ok": true,
+     "why": "centre x 1.50000 at time code 0",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 0.5,
+      "x": 1.06066,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 1.06066 at time code 12",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 1,
+      "x": 0.0,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 0.00000 at time code 24",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 2,
+      "x": -1.5,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x -1.50000 at time code 48",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"Spinner\", \"fields\": [\"rotation\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-probe-touch-route",
+   "lane": "behaviour",
+   "covers": [
+    "TouchSensor"
+   ],
+   "probe": true,
+   "status": "lost",
+   "why": "node TouchSensor not handled: refused",
+   "exit": 1
+  },
+  {
+   "id": "instancing-use-transform",
+   "lane": "instancing",
+   "covers": [],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "Mesh",
+      "min": 2
+     },
+     "ok": true,
+     "why": "2 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       4,
+       1,
+       0
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [4.0, 1.0, 0.0] with upAxis Y",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 1, \"animated\": []} 0 lost"
+  },
+  {
+   "id": "instancing-use-shape",
+   "lane": "instancing",
+   "covers": [],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "Mesh",
+      "min": 2
+     },
+     "ok": true,
+     "why": "2 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       1,
+       3,
+       0
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [1.0, 3.0, 0.0] with upAxis Y",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 1, \"animated\": []} 0 lost"
+  }
+ ]
+}

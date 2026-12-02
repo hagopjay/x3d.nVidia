@@ -81,3 +81,54 @@ def test_every_case_has_a_fixture_and_covers_known_nodes():
     for c in pack["cases"]:
         assert (ROOT / "conformance/cases" / f"{c['id']}.x3d").exists(), c["id"]
         assert set(c["covers"]) <= nodes, c["id"]
+
+
+def _moving_tri(tmp_path, samples):
+    """A triangle (x 1..2) under an Xform whose matrix op has the given {timecode: Gf.Matrix4d} samples."""
+    st = Usd.Stage.CreateNew(str(tmp_path / f"m{len(samples)}.usda"))
+    UsdGeom.SetStageUpAxis(st, "Y")
+    st.SetTimeCodesPerSecond(24)
+    x = UsdGeom.Xform.Define(st, "/World/X")
+    op = x.AddTransformOp()
+    for tc, m in samples.items():
+        op.Set(m, tc)
+    m = UsdGeom.Mesh.Define(st, "/World/X/Tri")
+    m.CreatePointsAttr([Gf.Vec3f(1, 0, 0), Gf.Vec3f(2, 0, 0), Gf.Vec3f(1, 1, 0)])
+    m.CreateFaceVertexCountsAttr([3])
+    m.CreateFaceVertexIndicesAttr([0, 1, 2])
+    return st
+
+
+def test_center_at_rejects_a_stage_that_does_not_move(tmp_path):
+    st = _moving_tri(tmp_path, {0: Gf.Matrix4d(1)})
+    assert usdconf.check(st, {"kind": "center_at", "t": 0, "x": 1.5})[0]
+    assert not usdconf.check(st, {"kind": "center_at", "t": 1, "x": 0.0, "tol": 2e-3})[0]
+
+
+def test_center_at_rejects_two_key_matrix_lerp(tmp_path):
+    # negative control for slerp: only the two end keys of a half turn about Y; USD lerps the matrices between them,
+    # which shrinks the triangle instead of turning it, so the quarter-time centre is 0.75, not cos(45 deg) * 1.5
+    half = Gf.Matrix4d(1).SetRotate(Gf.Rotation(Gf.Vec3d(0, 1, 0), 180))
+    st = _moving_tri(tmp_path, {0: Gf.Matrix4d(1), 48: half})
+    ok, why = usdconf.check(st, {"kind": "center_at", "t": 0.5, "x": 1.06066, "tol": 2e-3})
+    assert not ok, why
+
+
+LOOM = Path(__import__("os").environ.get("X3DNV_LOOM", Path.home() / "Projects/x3d/work/loom-learnings-scivis"))
+
+
+@pytest.mark.skipif(not (LOOM / "formats/usd/x3dusd.py").exists(), reason="x3d.loom checkout not found")
+def test_behaviour_reports_routes_it_cannot_bake(tmp_path):
+    from x3dnv import x3d2usdbehave as xb
+    rep = xb.convert(ROOT / "conformance/cases/behaviour-position-interp.x3d", tmp_path / "p.usda", LOOM)
+    assert rep["animated"] == [{"DEF": "Mover", "fields": ["translation"], "frames": 49}]
+    assert rep["timeSensors"] == [{"DEF": "Clock", "cycleInterval": 2.0, "loop": True}] and rep["lost"] == []
+    st = Usd.Stage.Open(str(tmp_path / "p.usda"))
+    assert "x3d:behaviour" in st.GetRootLayer().customLayerData
+    src = tmp_path / "s.x3d"     # a ScalarInterpolator chain is not bakeable: reported, never dropped in silence
+    src.write_text((ROOT / "conformance/cases/behaviour-position-interp.x3d").read_text().replace(
+        "</Scene>", "<ScalarInterpolator DEF='Fade' key='0 1' keyValue='0 1'/>"
+        "<ROUTE fromNode='Clock' fromField='fraction_changed' toNode='Fade' toField='set_fraction'/></Scene>"))
+    rep = xb.convert(src, tmp_path / "s.usda", LOOM)
+    lost = {(x["node"], x.get("DEF")) for x in rep["lost"]}
+    assert ("ScalarInterpolator", "Fade") in lost and any(x["node"] == "ROUTE" for x in rep["lost"])
