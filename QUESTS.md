@@ -21,6 +21,7 @@ Ranked by advocacy value ÷ cost on today's **free dev key (40 rpm)** and Colab 
 | Q14 | **Behaviour pack for AOUSD CMI** (M2): X3D event semantics ⟷ USD mapping and a conformance pack with X_ITE traces | AOUSD (standards) | CPU | ⏳ | |
 | Q15 | **H-Anim → humanoid** (M3): retarget an H-Anim motion to an Isaac humanoid via URDF/MJCF; joint-error receipt | Isaac Sim 6 importers, GR00T assets | GPU | ⏳ | |
 | Q16 | **MCP to MCP**: an agent builds and validates an X3D prop with x3d_mcp, exports it, and Isaac Sim MCP drops it into a scene | Isaac Sim 6 MCP, Nemotron | GPU + key | ⏳ | |
+| Q17 | **X3D ⇄ USD mapping, measured (Phase 1)**: translator-neutral conformance pack + generated mapping + gap ledger; the yardstick for the DREAM Lab C++ plugin | OpenUSD (pxr), UsdPhysics, UsdVol | CPU | ✅ v0.1: 14 cases; reference: scene 5/5, splats 1/1, physics 8 null (lxml absent here); `receipts/usdconf-20261201-reference.json`; `docs/PHASE1.md` | phase-1 thread |
 
 See STRATEGY.md for why Q12 to Q16 are the strategic spine.
 

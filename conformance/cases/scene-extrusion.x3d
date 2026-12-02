@@ -1,0 +1,1 @@
+<?xml version='1.0' encoding='UTF-8'?><X3D profile='Full' version='4.0'><head><meta name='title' content='conformance'/><meta name='license' content='CC0-1.0'/></head><Scene><Shape DEF='Slab'><Extrusion crossSection='1 1 1 -1 -1 -1 -1 1 1 1' spine='0 0 0 0 1 0'/></Shape></Scene></X3D>
