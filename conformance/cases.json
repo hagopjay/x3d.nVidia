@@ -1,0 +1,69 @@
+{
+ "schema": "x3dnv.usdconf/0.1",
+ "about": "Translator-neutral checks of an X3D -> OpenUSD translator. Each case is one X3D file in cases/. Assertions read only USD facts (prim types, applied API schemas, attribute values, stage metadata, the world bounding box), never prim names or paths, so any translator can be graded. 'bbox' compares sizes in X3D's frame: the extent along the stage's declared upAxis must equal the X3D Y size, and the other two (sorted) must equal X3D X and Z (sorted). A 'probe' case never fails: it records whether the translator carried the node ('carried') or not ('lost').",
+ "cases": [
+  {"id": "scene-transform-its", "lane": "scene", "covers": ["Transform", "Shape", "IndexedTriangleSet", "Coordinate"],
+   "asserts": [
+    {"kind": "count", "type": "Mesh", "min": 1},
+    {"kind": "count", "type": "Xform", "min": 1},
+    {"kind": "bbox", "x3d_size": [2, 1, 0], "tol": 1e-5},
+    {"kind": "stage", "metersPerUnit": 1},
+    {"kind": "def_kept", "def": "Tri", "severity": "warn"}]},
+  {"id": "scene-extrusion", "lane": "scene", "covers": ["Extrusion"],
+   "asserts": [
+    {"kind": "count", "type": "Mesh", "min": 1},
+    {"kind": "bbox", "x3d_size": [2, 1, 2], "tol": 1e-5}]},
+  {"id": "scene-metadata", "lane": "scene", "covers": ["MetadataSet", "MetadataString", "MetadataDouble"],
+   "asserts": [
+    {"kind": "value_anywhere", "value": "IfcBeam"},
+    {"kind": "value_anywhere", "value": 12.5},
+    {"kind": "bbox", "x3d_size": [1, 1, 0], "tol": 1e-5}]},
+  {"id": "scene-worldinfo", "lane": "scene", "covers": ["WorldInfo"],
+   "asserts": [{"kind": "value_anywhere", "value": "Phase One Conformance"}]},
+  {"id": "scene-material-colour", "lane": "scene", "covers": ["Appearance", "Material"],
+   "asserts": [
+    {"kind": "any_of", "of": [
+      {"kind": "attr", "attr": "primvars:displayColor", "approx": [[1, 0, 0]], "tol": 1e-6},
+      {"kind": "attr", "type": "Shader", "attr": "inputs:diffuseColor", "approx": [1, 0, 0], "tol": 1e-6}]}]},
+
+  {"id": "physics-dynamic-sphere", "lane": "physics", "covers": ["RigidBodyCollection", "RigidBody", "CollidableShape", "Sphere", "CollisionCollection"],
+   "asserts": [
+    {"kind": "count", "type": "PhysicsScene", "min": 1, "max": 1},
+    {"kind": "attr", "type": "PhysicsScene", "attr": "physics:gravityMagnitude", "approx": 9.81, "tol": 1e-6},
+    {"kind": "count", "api": "PhysicsRigidBodyAPI", "min": 1, "max": 1},
+    {"kind": "attr", "api": "PhysicsMassAPI", "attr": "physics:mass", "approx": 2, "tol": 1e-9},
+    {"kind": "count", "api": "PhysicsCollisionAPI", "min": 1},
+    {"kind": "count", "type": "Sphere", "min": 1},
+    {"kind": "bbox", "x3d_size": [1, 1, 1], "tol": 1e-5}]},
+  {"id": "physics-static-box", "lane": "physics", "covers": ["Box"],
+   "asserts": [
+    {"kind": "count", "api": "PhysicsRigidBodyAPI", "max": 0},
+    {"kind": "count", "api": "PhysicsCollisionAPI", "min": 1},
+    {"kind": "bbox", "x3d_size": [4, 0.2, 4], "tol": 1e-5}]},
+  {"id": "physics-ball-joint", "lane": "physics", "covers": ["BallJoint"],
+   "asserts": [{"kind": "count", "type": "PhysicsSphericalJoint", "min": 1, "max": 1}]},
+  {"id": "physics-hinge-joint", "lane": "physics", "covers": ["SingleAxisHingeJoint"],
+   "asserts": [
+    {"kind": "count", "type": "PhysicsRevoluteJoint", "min": 1, "max": 1},
+    {"kind": "attr", "type": "PhysicsRevoluteJoint", "attr": "physics:lowerLimit", "approx": -57.29578, "tol": 1e-3},
+    {"kind": "attr", "type": "PhysicsRevoluteJoint", "attr": "physics:upperLimit", "approx": 57.29578, "tol": 1e-3}]},
+  {"id": "physics-slider-joint", "lane": "physics", "covers": ["SliderJoint"],
+   "asserts": [{"kind": "count", "type": "PhysicsPrismaticJoint", "min": 1, "max": 1}]},
+  {"id": "physics-material", "lane": "physics", "covers": ["CollisionCollection"],
+   "asserts": [
+    {"kind": "count", "api": "PhysicsMaterialAPI", "min": 1},
+    {"kind": "attr", "api": "PhysicsMaterialAPI", "attr": "physics:restitution", "approx": 0.6, "tol": 1e-6},
+    {"kind": "attr", "api": "PhysicsMaterialAPI", "attr": "physics:staticFriction", "approx": 0.3, "tol": 1e-6}]},
+  {"id": "physics-semantic-label", "lane": "physics", "covers": [],
+   "asserts": [
+    {"kind": "count", "api": "SemanticsLabelsAPI", "min": 1},
+    {"kind": "value_anywhere", "value": "ball"}]},
+  {"id": "physics-probe-double-axis-hinge", "lane": "physics", "probe": true, "covers": ["DoubleAxisHingeJoint"],
+   "asserts": [{"kind": "count", "type_prefix": "Physics", "type_suffix": "Joint", "min": 1}]},
+
+  {"id": "splats-three", "lane": "splats", "covers": ["GaussianSplats"],
+   "asserts": [
+    {"kind": "count", "type": "ParticleField3DGaussianSplat", "min": 1, "max": 1},
+    {"kind": "attr", "type": "ParticleField3DGaussianSplat", "attr": "positions", "len": 3}]}
+ ]
+}

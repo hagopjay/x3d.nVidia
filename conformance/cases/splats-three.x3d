@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE X3D PUBLIC "ISO//Web3D//DTD X3D 4.1//EN" "https://www.web3d.org/specifications/x3d-4.1.dtd">
+<X3D profile="Interchange" version="4.1" xmlns:xsd="http://www.w3.org/2001/XMLSchema-instance" xsd:noNamespaceSchemaLocation="https://www.web3d.org/specifications/x3d-4.1.xsd">
+  <head>
+    <component name="GaussianSplats" level="1" />
+    <meta name="title" content="three splats" />
+    <meta name="generator" content="x3d.nVidia x3dnv.splats" />
+  </head>
+  <Scene>
+    <WorldInfo title="three splats" />
+    <Transform DEF="SplatRoot">
+      <GaussianSplats DEF="Splats" positions="0 0 0 1 0 0 0 1 0" orientations="0 0 0 1 0 0 0 1 0 0 0 1" scales="0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1 0.1" opacities="0.9 0.8 0.7" sphericalHarmonicsDegree0Coef0="0 0 0 0 0 0 0 0 0" />
+    </Transform>
+  </Scene>
+</X3D>

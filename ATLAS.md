@@ -108,6 +108,7 @@ The other 274 rules:
 | Isaac Sim 5.1 → 6.0 | 5.1's geometry path is wired for `OmniNuRecFieldAsset`; 6.0 is the path for the SH-preserving `ParticleField3DGaussianSplat` | 🔎 NVIDIA forum | target 6.0 |
 | **Omniverse libraries** | `ovrtx` (RTX sensor sim/rendering), `ovphysx`, `ovstorage`: headless-first C APIs with Python bindings, early access on GitHub/NGC, now part of the NVIDIA Agent Toolkit; plus a blueprint for Omniverse in Blender | 🔎 NVIDIA blog/news | **an RTX renderer as one more engine in the x3d.lab fidelity chain, without Kit** ⏳ |
 | OpenUSD 26.03 | new `UsdVol` particle-field schemas, reference renderer `hdParticleField`, WebAssembly builds | 🔎 AOUSD | `usd-core` 26.11 on PyPI has the schema ✅ |
+| **X3D ⇄ USD mapping (Phase 1)** | 14-case translator-neutral pack (`conformance/`), mapping of all 266 X3D 4.1 nodes (21 measured, 8 specified, 4 lost, 13 later, 220 unmapped), gap ledger: the 38 'feature' rules need ≈3 new nodes + ≈3 fields | ✅ `receipts/usdconf-20261201-reference.json` (pxr 26.08 from Blender 5.3.0, lxml 6.2.1): 13/13 pass, 1 probe lost | the yardstick for the UND DREAM Lab's C++ X3D⇄USD plugin |
 
 ## 4. Splats and neural rendering on CUDA
 
