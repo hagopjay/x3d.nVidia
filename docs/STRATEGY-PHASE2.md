@@ -64,6 +64,30 @@ So three things count:
 4. **The NIM last hop** (needs the key holder, per AGENTS.md): model writes X3D, x3d_mcp checks it, `usdconf` grades the USD. Every pass also gets a receipt from NVIDIA's validator, extending Q12.
 5. **OmniGraph, for real** (needs Kit 110 on a GPU host and the owner's yes): author one ActionGraph by hand for `behaviour-probe-touch-route` using OmniGraph's own nodes, so that probe can flip from `lost` to `carried`.
 
+## 4b. Step 1 done: the ROUTE census (2 Dec)
+
+`tools/behaviour_corpus.py` scanned 828 unique X3D files (222 with ROUTEs, 13,521 ROUTEs) from the behaviour gallery, x3d.demo, the PhysX bridge, x3d.poc and x3d.STEM. It uses the converter's own `chains()` rules. Receipt `receipts/behaviour-corpus-20261202.json`; tables in `docs/BEHAVIOUR-CMI-GAPS.md`.
+
+| What USD can do with it | ROUTEs | Share |
+|---|---|---|
+| Baked today (per-frame samples) | 6,711 | 49.6 % |
+| Holdable as samples, not baked yet (colour, scalar, sequencer, H-Anim, 2D) | 4,104 | 30.4 % |
+| Physics simulation wiring (UsdPhysics holds the state, a simulator the events) | 1,644 | 12.2 % |
+| **Interaction: sensors, event logic, followers, clock control, scripts, other** | **1,062** | **7.9 %** |
+
+Leaving out the 5 largest files (3,291 ROUTEs), the baked share stays at 49.1 %.
+
+What it means:
+1. **About four in five ROUTEs are a function of time**, which USD can carry today.
+2. **The real AOUSD CMI gap is narrow and nameable.** It is the 1,062 interaction ROUTEs. The top patterns are TouchSensor/ProximitySensor `isActive`/`enterTime`/`touchTime` into BooleanFilter, TimeSensor `startTime` and `Transform.visible` (pattern tables in the gaps doc).
+3. **Bias:** the corpus is this project's own demos, which are mostly auto-playing. Treat the interaction share as a floor, not an estimate for X3D at large. The Web3D example archive (4,000+ scenes) is the unbiased next sample and needs a download (owner's yes).
+
+**Step 3 re-ranked by ROUTE count:**
+1. **ColorInterpolator → material colours** (about 1,400 downstream ROUTEs into PhysicalMaterial base/emissive, Material diffuse, UnlitMaterial emissive). Needs the scene lane to write UsdShade materials, not just `displayColor`.
+2. **Boolean/IntegerSequencer → `visibility` / Switch** as held samples (about 720 ROUTEs).
+3. **Orientation/PositionInterpolator → HAnimJoint** as UsdSkel animation (240). This touches the architect's S6 D3 (H-Anim splats), so coordinate first.
+4. ScalarInterpolator → opacity and other scalars; then Coordinate/Normal interpolators → `points`/`normals`.
+
 ## 5. Coordination
 
 - **Splats belong to the architecture thread (S6).** That thread covers the x3d.wgpu renderer (D0), x3d.wgpu in the Rosetta chain (D1, which will touch `tools/rosetta_check.py` here), the smart GLB, H-Anim splats, SPZ and perception. This branch does not touch `src/x3dnv/splats.py` or splat cases beyond the original `splats-three`.

@@ -148,6 +148,33 @@ def _load_loom(loom: Path):
     return mod
 
 
+def chains(nodes, routes, defs):
+    """The bakeable chains: TimeSensor.fraction_changed -> Position|OrientationInterpolator.set_fraction, whose
+    value_changed reaches Transform.set_translation|set_rotation|set_scale.
+
+    Returns (fraction_of {interp DEF: TimeSensor DEF}, tracks {Transform DEF: {field: interp DEF}}, used route indices).
+    A fraction ROUTE counts as used only when its interpolator drives at least one Transform field."""
+    fraction_of, frac_route = {}, {}
+    for i, r in enumerate(routes):
+        fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
+        if nodes.get(fn, ("",))[0] == "TimeSensor" and ff == "fraction_changed" and \
+                nodes.get(tn, ("",))[0] in ("PositionInterpolator", "OrientationInterpolator") and \
+                tf in ("set_fraction", "fraction"):
+            fraction_of[tn] = fn
+            frac_route.setdefault(tn, []).append(i)
+    tracks, used = {}, set()
+    for i, r in enumerate(routes):
+        fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
+        if fn in fraction_of and ff in ("value_changed", "value") and tf in ANIMATED_FIELDS and \
+                defs.get(tn) is not None and defs[tn].tag == "Transform":
+            tracks.setdefault(tn, {})[ANIMATED_FIELDS[tf]] = fn
+            used.add(i)
+            used.update(frac_route[fn])
+    driving = {i for f in tracks.values() for i in f.values()}
+    fraction_of = {k: v for k, v in fraction_of.items() if k in driving}
+    return fraction_of, tracks, used
+
+
 def _prim_by_def(stage, name):
     for p in stage.Traverse():
         if p.GetCustomDataByKey("x3d_DEF") == name:
@@ -182,22 +209,7 @@ def post(stage, src_root, beh, fps):
     # (b) behaviour: resolve chains
     nodes, routes = beh["nodes"], beh["routes"]
     defs = {e.get("DEF"): e for e in src_root.iter() if e.get("DEF")}
-    fraction_of = {}           # interpolator DEF -> TimeSensor DEF
-    used = set()
-    for i, r in enumerate(routes):
-        fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
-        if nodes.get(fn, ("",))[0] == "TimeSensor" and ff == "fraction_changed" and \
-                nodes.get(tn, ("",))[0] in ("PositionInterpolator", "OrientationInterpolator") and \
-                tf in ("set_fraction", "fraction"):
-            fraction_of[tn] = fn
-            used.add(i)
-    tracks = {}                # Transform DEF -> {field: interpolator DEF}
-    for i, r in enumerate(routes):
-        fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
-        if fn in fraction_of and ff in ("value_changed", "value") and tf in ANIMATED_FIELDS and \
-                defs.get(tn) is not None and defs[tn].tag == "Transform":
-            tracks.setdefault(tn, {})[ANIMATED_FIELDS[tf]] = fn
-            used.add(i)
+    fraction_of, tracks, used = chains(nodes, routes, defs)
     for i, r in enumerate(routes):
         if i not in used:
             report["lost"].append({"node": "ROUTE", "what": f"{r.get('fromNode')}.{r.get('fromField')} -> "
