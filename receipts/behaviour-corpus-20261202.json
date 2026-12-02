@@ -37,13 +37,13 @@
  "files_unique": 828,
  "parse_errors": 1,
  "files_with_routes": 222,
- "files_fully_baked": 71,
- "files_with_any_baked": 153,
- "files_with_use": 211,
+ "files_fully_baked": 81,
+ "files_with_any_baked": 158,
+ "files_with_use": 94,
  "routes": 13521,
  "classes": {
-  "baked": 6711,
-  "keyframe-next": 4104,
+  "baked": 8928,
+  "keyframe-next": 1887,
   "physics": 1644,
   "event-logic": 395,
   "sensor": 343,
@@ -56,16 +56,16 @@
   "behaviour-gallery": {
    "sensor": 238,
    "event-logic": 329,
-   "baked": 1326,
-   "keyframe-next": 1799,
+   "baked": 2621,
+   "keyframe-next": 504,
    "clock": 43,
    "follower": 177,
    "script": 7,
    "other": 15
   },
   "x3d.demo": {
-   "baked": 5316,
-   "keyframe-next": 2236,
+   "baked": 6232,
+   "keyframe-next": 1320,
    "clock": 40,
    "sensor": 100,
    "event-logic": 54,
@@ -81,16 +81,16 @@
   },
   "x3d.poc": {
    "sensor": 5,
-   "keyframe-next": 68,
-   "baked": 57,
+   "keyframe-next": 62,
+   "baked": 63,
    "clock": 11,
    "event-logic": 12
   },
   "x3d.STEM": {}
  },
  "classes_without_5_largest": {
-  "baked": 5018,
-  "keyframe-next": 2991,
+  "baked": 6410,
+  "keyframe-next": 1599,
   "physics": 1164,
   "event-logic": 391,
   "sensor": 342,
@@ -110,12 +110,24 @@
     1609
    ],
    [
+    "TimeSensor.fraction_changed -> ColorInterpolator.set_fraction",
+    619
+   ],
+   [
     "PositionInterpolator.value_changed -> Transform.set_scale",
     608
    ],
    [
     "TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction",
     592
+   ],
+   [
+    "ColorInterpolator.value_changed -> PhysicalMaterial.emissiveColor",
+    532
+   ],
+   [
+    "ColorInterpolator.value_changed -> PhysicalMaterial.baseColor",
+    514
    ],
    [
     "OrientationInterpolator.value_changed -> Transform.set_rotation",
@@ -130,23 +142,15 @@
     318
    ],
    [
+    "ColorInterpolator.value_changed -> Material.set_diffuseColor",
+    202
+   ],
+   [
     "OrientationInterpolator.value_changed -> Transform.rotation",
     195
    ]
   ],
   "keyframe-next": [
-   [
-    "TimeSensor.fraction_changed -> ColorInterpolator.set_fraction",
-    628
-   ],
-   [
-    "ColorInterpolator.value_changed -> PhysicalMaterial.emissiveColor",
-    532
-   ],
-   [
-    "ColorInterpolator.value_changed -> PhysicalMaterial.baseColor",
-    514
-   ],
    [
     "BooleanSequencer.value_changed -> Transform.visible",
     212
@@ -154,10 +158,6 @@
    [
     "TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction",
     209
-   ],
-   [
-    "ColorInterpolator.value_changed -> Material.set_diffuseColor",
-    202
    ],
    [
     "OrientationInterpolator.value_changed -> HAnimJoint.set_rotation",
@@ -176,12 +176,28 @@
     156
    ],
    [
-    "TimeSensor.fraction_changed -> ScalarInterpolator.set_fraction",
-    143
+    "TimeSensor.fraction_changed -> PositionInterpolator.set_fraction",
+    85
    ],
    [
-    "ColorInterpolator.value_changed -> UnlitMaterial.set_emissiveColor",
-    141
+    "TimeSensor.fraction_changed -> ScalarInterpolator.set_fraction",
+    62
+   ],
+   [
+    "ScalarInterpolator.value_changed -> SpotLight.set_intensity",
+    56
+   ],
+   [
+    "PositionInterpolator.value_changed -> HAnimJoint.set_translation",
+    54
+   ],
+   [
+    "TimeSensor.fraction_changed -> ComposedShader.uCycle",
+    42
+   ],
+   [
+    "TimeSensor.fraction_changed -> CoordinateInterpolator.set_fraction",
+    33
    ]
   ],
   "physics": [
@@ -528,8 +544,7 @@
    "classes": {
     "sensor": 16,
     "event-logic": 17,
-    "baked": 30,
-    "keyframe-next": 30
+    "baked": 60
    }
   },
   {
@@ -539,8 +554,8 @@
    "routes": 329,
    "uses": 0,
    "classes": {
-    "keyframe-next": 196,
-    "baked": 130,
+    "keyframe-next": 4,
+    "baked": 322,
     "sensor": 1,
     "event-logic": 2
    }
@@ -554,9 +569,9 @@
    "classes": {
     "event-logic": 31,
     "sensor": 1,
-    "baked": 54,
-    "keyframe-next": 10,
-    "clock": 13
+    "baked": 60,
+    "clock": 13,
+    "keyframe-next": 4
    }
   },
   {
@@ -567,8 +582,7 @@
    "uses": 0,
    "classes": {
     "sensor": 12,
-    "baked": 40,
-    "keyframe-next": 30,
+    "baked": 70,
     "follower": 10
    }
   },
@@ -579,10 +593,10 @@
    "routes": 58,
    "uses": 0,
    "classes": {
-    "keyframe-next": 36,
+    "baked": 13,
+    "keyframe-next": 33,
     "sensor": 2,
-    "follower": 10,
-    "baked": 10
+    "follower": 10
    }
   },
   {
@@ -604,8 +618,7 @@
    "routes": 206,
    "uses": 0,
    "classes": {
-    "baked": 86,
-    "keyframe-next": 120
+    "baked": 206
    }
   },
   {
@@ -615,8 +628,7 @@
    "routes": 306,
    "uses": 0,
    "classes": {
-    "baked": 8,
-    "keyframe-next": 180,
+    "baked": 188,
     "follower": 118
    }
   },
@@ -665,8 +677,7 @@
    "routes": 415,
    "uses": 0,
    "classes": {
-    "baked": 210,
-    "keyframe-next": 200,
+    "baked": 410,
     "sensor": 1,
     "event-logic": 4
    }
@@ -694,8 +705,8 @@
    "classes": {
     "sensor": 1,
     "event-logic": 6,
-    "keyframe-next": 87,
-    "baked": 30,
+    "keyframe-next": 84,
+    "baked": 33,
     "clock": 14
    }
   },
@@ -731,8 +742,7 @@
    "routes": 655,
    "uses": 0,
    "classes": {
-    "baked": 225,
-    "keyframe-next": 425,
+    "baked": 650,
     "sensor": 1,
     "event-logic": 4
    }
@@ -760,8 +770,8 @@
    "classes": {
     "sensor": 32,
     "event-logic": 128,
-    "baked": 80,
-    "keyframe-next": 72
+    "baked": 104,
+    "keyframe-next": 48
    }
   },
   {
@@ -771,10 +781,10 @@
    "routes": 228,
    "uses": 0,
    "classes": {
-    "keyframe-next": 92,
+    "baked": 198,
+    "keyframe-next": 18,
     "sensor": 4,
-    "event-logic": 8,
-    "baked": 124
+    "event-logic": 8
    }
   },
   {
@@ -811,8 +821,7 @@
    "classes": {
     "sensor": 12,
     "event-logic": 9,
-    "baked": 2,
-    "keyframe-next": 2,
+    "baked": 4,
     "script": 7
    }
   },
@@ -910,8 +919,9 @@
    "routes": 17,
    "uses": 0,
    "classes": {
-    "keyframe-next": 6,
-    "sensor": 11
+    "keyframe-next": 4,
+    "sensor": 11,
+    "baked": 2
    }
   },
   {
@@ -985,8 +995,8 @@
    "classes": {
     "sensor": 4,
     "event-logic": 7,
-    "keyframe-next": 11,
-    "baked": 4,
+    "keyframe-next": 7,
+    "baked": 8,
     "follower": 14
    }
   },
@@ -995,7 +1005,7 @@
    "path": "route-demo.x3d",
    "sha256": "070e9950a1e63be4",
    "routes": 22,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "baked": 16,
     "clock": 1,
@@ -1114,7 +1124,7 @@
    "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium-clean.x3d",
    "sha256": "937da238d9c88c1d",
    "routes": 0,
-   "uses": 373,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1122,7 +1132,7 @@
    "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium-clean24.x3d",
    "sha256": "d11dc99dea3f4763",
    "routes": 0,
-   "uses": 373,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1130,7 +1140,7 @@
    "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium.x3d",
    "sha256": "3463cbcf520e1cfe",
    "routes": 0,
-   "uses": 362,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1138,7 +1148,7 @@
    "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium24.x3d",
    "sha256": "f6f50185f43dd168",
    "routes": 0,
-   "uses": 362,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1146,7 +1156,7 @@
    "path": "docs/demos/blender-baked-light/v1/gallery.x3d",
    "sha256": "30dd1755ca2e9809",
    "routes": 0,
-   "uses": 3,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1154,7 +1164,7 @@
    "path": "docs/demos/blender-every-engine/v1/assets/orrery.x3d",
    "sha256": "9374fd438a0e6f64",
    "routes": 70,
-   "uses": 12,
+   "uses": 0,
    "classes": {
     "baked": 70
    }
@@ -1164,7 +1174,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen0/orrery.x3d",
    "sha256": "4bdf7c90c0d5fed3",
    "routes": 0,
-   "uses": 4,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1172,7 +1182,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen1/orrery.x3d",
    "sha256": "1e9c27c396f4fa89",
    "routes": 48,
-   "uses": 4,
+   "uses": 0,
    "classes": {
     "baked": 48
    }
@@ -1182,7 +1192,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen2/orrery.x3d",
    "sha256": "37aedece0872c17c",
    "routes": 48,
-   "uses": 4,
+   "uses": 0,
    "classes": {
     "baked": 48
    }
@@ -1192,7 +1202,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen3/orrery.x3d",
    "sha256": "94e009efc4a9142a",
    "routes": 48,
-   "uses": 4,
+   "uses": 0,
    "classes": {
     "baked": 48
    }
@@ -1202,7 +1212,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen4/orrery.x3d",
    "sha256": "d87a1ef71789712c",
    "routes": 70,
-   "uses": 12,
+   "uses": 0,
    "classes": {
     "baked": 70
    }
@@ -1212,7 +1222,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen5/orrery.x3d",
    "sha256": "8a0003c86924252a",
    "routes": 70,
-   "uses": 12,
+   "uses": 0,
    "classes": {
     "baked": 70
    }
@@ -1222,7 +1232,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen6/orrery.x3d",
    "sha256": "567f23758efa4644",
    "routes": 70,
-   "uses": 12,
+   "uses": 0,
    "classes": {
     "baked": 70
    }
@@ -1232,7 +1242,7 @@
    "path": "docs/demos/blender-flywheel-forge/v1/gens/gen7/orrery.x3d",
    "sha256": "3d499aee1ecc412b",
    "routes": 70,
-   "uses": 12,
+   "uses": 0,
    "classes": {
     "baked": 70
    }
@@ -1242,7 +1252,7 @@
    "path": "docs/demos/blender-giza-crawl/v1/assets/crawl.x3d",
    "sha256": "f7d27d410d798438",
    "routes": 54,
-   "uses": 84,
+   "uses": 21,
    "classes": {
     "keyframe-next": 36,
     "baked": 18
@@ -1275,7 +1285,7 @@
    "path": "docs/demos/blender-giza-fall/v1/assets/fall.x3d",
    "sha256": "464669810ca3d752",
    "routes": 64,
-   "uses": 43,
+   "uses": 42,
    "classes": {
     "keyframe-next": 56,
     "baked": 8
@@ -1308,7 +1318,7 @@
    "path": "docs/demos/blender-giza-numbers/v1/assets/numbers.x3d",
    "sha256": "e12472e4385ee7f0",
    "routes": 0,
-   "uses": 7,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1324,7 +1334,7 @@
    "path": "docs/demos/blender-giza-numbers/v4/assets/giza.x3d",
    "sha256": "43a2be7590ecbd70",
    "routes": 0,
-   "uses": 7,
+   "uses": 5,
    "classes": {}
   },
   {
@@ -1356,7 +1366,7 @@
    "path": "docs/demos/blender-instancing/v1/scenes/grove-A-collection-instances.x3d",
    "sha256": "0558f66803e9a3c6",
    "routes": 0,
-   "uses": 71,
+   "uses": 70,
    "classes": {}
   },
   {
@@ -1364,7 +1374,7 @@
    "path": "docs/demos/blender-instancing/v1/scenes/grove-B-realised-shared-meshes.x3d",
    "sha256": "fffedb57236767aa",
    "routes": 0,
-   "uses": 399,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1372,7 +1382,7 @@
    "path": "docs/demos/blender-instancing/v1/scenes/grove-C-realised-single-user.x3d",
    "sha256": "e9a24b0a8afef84f",
    "routes": 0,
-   "uses": 200,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1388,7 +1398,7 @@
    "path": "docs/demos/blender-route/v1/scenes/route-demo.x3d",
    "sha256": "5b69e65d3b154605",
    "routes": 22,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "baked": 16,
     "clock": 1,
@@ -1427,7 +1437,7 @@
    "path": "docs/demos/blender-tour/v1/assets/crystals-fireflies.x3d",
    "sha256": "14b9ba5f03676624",
    "routes": 0,
-   "uses": 3038,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1451,7 +1461,7 @@
    "path": "docs/demos/blender-walking-twin/v1/assets/twin.x3d",
    "sha256": "8a60ca48ba95ccd9",
    "routes": 44,
-   "uses": 40,
+   "uses": 21,
    "classes": {
     "keyframe-next": 32,
     "baked": 12
@@ -1660,7 +1670,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/bim/roundtrip.x3d",
    "sha256": "a02d4c7214bb6b8c",
    "routes": 0,
-   "uses": 47,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1668,7 +1678,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/bim/scene.x3d",
    "sha256": "f27b81385671b2a5",
    "routes": 0,
-   "uses": 47,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1676,7 +1686,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/federation/roundtrip.x3d",
    "sha256": "0956d0cf21035d97",
    "routes": 0,
-   "uses": 1,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1684,7 +1694,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/federation/scene.x3d",
    "sha256": "53f23630cce57a31",
    "routes": 0,
-   "uses": 1,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1700,7 +1710,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/foundry/roundtrip.x3d",
    "sha256": "2c80245de0854ede",
    "routes": 68,
-   "uses": 107,
+   "uses": 0,
    "classes": {
     "baked": 66,
     "clock": 1,
@@ -1712,7 +1722,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/foundry/scene.x3d",
    "sha256": "0e17d13620766b20",
    "routes": 58,
-   "uses": 107,
+   "uses": 0,
    "classes": {
     "baked": 54,
     "clock": 1,
@@ -1725,7 +1735,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/hanim/roundtrip.x3d",
    "sha256": "69cb5aba7b7e8583",
    "routes": 6,
-   "uses": 65,
+   "uses": 6,
    "classes": {
     "keyframe-next": 6
    }
@@ -1735,7 +1745,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/hanim/scene.x3d",
    "sha256": "d3307150319b439e",
    "routes": 4,
-   "uses": 65,
+   "uses": 6,
    "classes": {
     "keyframe-next": 4
    }
@@ -1745,7 +1755,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/roundtrip.x3d",
    "sha256": "a4e0d0dd0fc5dfe9",
    "routes": 0,
-   "uses": 345,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1753,7 +1763,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/scene.x3d",
    "sha256": "70b4e0f10d24a12b",
    "routes": 0,
-   "uses": 345,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1761,7 +1771,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/shared-reference.x3d",
    "sha256": "6e93de38ce911bb4",
    "routes": 0,
-   "uses": 345,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1769,7 +1779,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/single-user-reference.x3d",
    "sha256": "aa622f513d5a994e",
    "routes": 0,
-   "uses": 202,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1777,7 +1787,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/materials/roundtrip.x3d",
    "sha256": "664f9f9d7cc21ac8",
    "routes": 0,
-   "uses": 77,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1785,7 +1795,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/materials/scene.x3d",
    "sha256": "b1707e65c7472490",
    "routes": 0,
-   "uses": 77,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1793,7 +1803,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/usd/roundtrip.x3d",
    "sha256": "67ea52a3cd586bc5",
    "routes": 62,
-   "uses": 105,
+   "uses": 0,
    "classes": {
     "baked": 62
    }
@@ -1803,7 +1813,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/usd/scene.x3d",
    "sha256": "3a1cde92cb11e761",
    "routes": 56,
-   "uses": 105,
+   "uses": 0,
    "classes": {
     "baked": 56
    }
@@ -1813,7 +1823,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/x3d_ingress/roundtrip.x3d",
    "sha256": "050721daba560f69",
    "routes": 26,
-   "uses": 21,
+   "uses": 0,
    "classes": {
     "baked": 26
    }
@@ -1823,7 +1833,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/x3d_ingress/scene.x3d",
    "sha256": "c994a4ebc1803e9f",
    "routes": 26,
-   "uses": 21,
+   "uses": 0,
    "classes": {
     "baked": 26
    }
@@ -1833,7 +1843,7 @@
    "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/x3d_ingress/source.x3d",
    "sha256": "1fefa34966a63930",
    "routes": 4,
-   "uses": 2,
+   "uses": 1,
    "classes": {
     "baked": 4
    }
@@ -1843,7 +1853,7 @@
    "path": "docs/demos/bridge-blenderizer/v1/scenes/asterion.x3d",
    "sha256": "3d99bf0b2fbadcc9",
    "routes": 0,
-   "uses": 454,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -1995,7 +2005,7 @@
    "path": "docs/demos/confluence-ifc/v1/snapshot/scene-0.x3d",
    "sha256": "59b11f25afb18d70",
    "routes": 0,
-   "uses": 245,
+   "uses": 630,
    "classes": {}
   },
   {
@@ -2003,7 +2013,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/chord.x3d",
    "sha256": "ed55ac764807637f",
    "routes": 0,
-   "uses": 91,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2011,7 +2021,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/circlepacking.x3d",
    "sha256": "a7b834c4d5e280a8",
    "routes": 0,
-   "uses": 423,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2019,7 +2029,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/conetree.x3d",
    "sha256": "98e9d5399e61e27f",
    "routes": 0,
-   "uses": 163,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2027,7 +2037,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/elastic.x3d",
    "sha256": "f56ec218d3b79b26",
    "routes": 0,
-   "uses": 109,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2035,7 +2045,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/forcegraph.x3d",
    "sha256": "680b7f295864b4ae",
    "routes": 0,
-   "uses": 87,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2043,7 +2053,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/globe.x3d",
    "sha256": "b90773342cfe5b19",
    "routes": 0,
-   "uses": 97,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2051,7 +2061,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/heatmap.x3d",
    "sha256": "93006272da94cf26",
    "routes": 0,
-   "uses": 744,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2069,7 +2079,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/radial.x3d",
    "sha256": "4b2f1387de914cbc",
    "routes": 0,
-   "uses": 345,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2087,7 +2097,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/sankey.x3d",
    "sha256": "f08106f29e435c50",
    "routes": 0,
-   "uses": 228,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2095,7 +2105,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/scatter.x3d",
    "sha256": "106d740ae4cafce5",
    "routes": 0,
-   "uses": 605,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2103,7 +2113,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/spacetime.x3d",
    "sha256": "e2c8ae47d687084e",
    "routes": 2,
-   "uses": 94,
+   "uses": 0,
    "classes": {
     "baked": 2
    }
@@ -2113,7 +2123,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/timeseries.x3d",
    "sha256": "13e56294210a24ac",
    "routes": 0,
-   "uses": 21,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2121,7 +2131,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/treemap.x3d",
    "sha256": "fe96329ef97cc764",
    "routes": 0,
-   "uses": 319,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2129,7 +2139,7 @@
    "path": "docs/demos/d3-bridge/v1/scenes/violin.x3d",
    "sha256": "a27802596e9fc8eb",
    "routes": 0,
-   "uses": 42,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2137,7 +2147,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/chord.x3d",
    "sha256": "2706db625bf01198",
    "routes": 40,
-   "uses": 32,
+   "uses": 0,
    "classes": {
     "baked": 40
    }
@@ -2147,7 +2157,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/circlepacking.x3d",
    "sha256": "2c437ae1dafe9191",
    "routes": 0,
-   "uses": 423,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2155,7 +2165,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/conetree.x3d",
    "sha256": "32646642bfd16eef",
    "routes": 0,
-   "uses": 163,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2163,7 +2173,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/forcegraph.x3d",
    "sha256": "6e949416707edf8b",
    "routes": 0,
-   "uses": 87,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2171,7 +2181,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/globe.x3d",
    "sha256": "27611367cbb2462c",
    "routes": 10,
-   "uses": 117,
+   "uses": 0,
    "classes": {
     "baked": 10
    }
@@ -2181,7 +2191,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/living.x3d",
    "sha256": "e7f72e0400b08312",
    "routes": 0,
-   "uses": 49,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2189,7 +2199,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/radial.x3d",
    "sha256": "f4d623d285ed195f",
    "routes": 0,
-   "uses": 345,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2207,7 +2217,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/sankey.x3d",
    "sha256": "d15cff15aecca7a5",
    "routes": 150,
-   "uses": 285,
+   "uses": 0,
    "classes": {
     "baked": 150
    }
@@ -2217,7 +2227,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/spacetime.x3d",
    "sha256": "9857f9d31771d196",
    "routes": 7,
-   "uses": 182,
+   "uses": 0,
    "classes": {
     "baked": 7
    }
@@ -2227,7 +2237,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/timeseries.x3d",
    "sha256": "d440bf091ac772ba",
    "routes": 0,
-   "uses": 21,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2235,7 +2245,7 @@
    "path": "docs/demos/d3-bridge/v2/scenes/violin.x3d",
    "sha256": "797ca3ce38667238",
    "routes": 0,
-   "uses": 42,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2243,7 +2253,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/chord.x3d",
    "sha256": "af1f431cb8382a10",
    "routes": 40,
-   "uses": 32,
+   "uses": 0,
    "classes": {
     "baked": 40
    }
@@ -2253,7 +2263,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/circlepacking.x3d",
    "sha256": "2ac8f85245b848dc",
    "routes": 0,
-   "uses": 423,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2261,7 +2271,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/conetree.x3d",
    "sha256": "52c409a41b0b9b7c",
    "routes": 0,
-   "uses": 163,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2269,7 +2279,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/forcegraph.x3d",
    "sha256": "d23f6ab8cee8d7eb",
    "routes": 0,
-   "uses": 87,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2277,7 +2287,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/globe.x3d",
    "sha256": "58a05e0d0f3eb64c",
    "routes": 10,
-   "uses": 117,
+   "uses": 0,
    "classes": {
     "baked": 10
    }
@@ -2287,7 +2297,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/heatmap.x3d",
    "sha256": "286597748a9db2f9",
    "routes": 0,
-   "uses": 744,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2295,7 +2305,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/living.x3d",
    "sha256": "89f218267c2a4877",
    "routes": 0,
-   "uses": 49,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2313,7 +2323,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/radial.x3d",
    "sha256": "9712ac85a3cf511b",
    "routes": 0,
-   "uses": 345,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2331,7 +2341,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/sankey.x3d",
    "sha256": "f383494391ea780c",
    "routes": 150,
-   "uses": 285,
+   "uses": 0,
    "classes": {
     "baked": 150
    }
@@ -2341,7 +2351,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/scatter.x3d",
    "sha256": "b47b050acadbd3e9",
    "routes": 0,
-   "uses": 605,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2349,7 +2359,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/spacetime.x3d",
    "sha256": "254fe93d85cd9ec5",
    "routes": 7,
-   "uses": 182,
+   "uses": 0,
    "classes": {
     "baked": 7
    }
@@ -2359,7 +2369,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/timeseries.x3d",
    "sha256": "a5fc25a10f6586b2",
    "routes": 0,
-   "uses": 21,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2367,7 +2377,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/treemap.x3d",
    "sha256": "bab90b7cda6e97ac",
    "routes": 0,
-   "uses": 319,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2375,7 +2385,7 @@
    "path": "docs/demos/d3-bridge/v2.1/scenes/violin.x3d",
    "sha256": "6ce661afd39d2ef6",
    "routes": 0,
-   "uses": 42,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2383,7 +2393,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/chord.x3d",
    "sha256": "bb6e1dc238ddcb25",
    "routes": 40,
-   "uses": 32,
+   "uses": 0,
    "classes": {
     "baked": 40
    }
@@ -2393,7 +2403,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/circlepacking.x3d",
    "sha256": "e99041404f533012",
    "routes": 0,
-   "uses": 423,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2401,7 +2411,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/conetree.x3d",
    "sha256": "0c188196bf8e4af3",
    "routes": 0,
-   "uses": 163,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2409,7 +2419,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/forcegraph.x3d",
    "sha256": "f1eaa4914548ea41",
    "routes": 0,
-   "uses": 87,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2417,7 +2427,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/globe.x3d",
    "sha256": "c32e916ac640dc38",
    "routes": 10,
-   "uses": 117,
+   "uses": 0,
    "classes": {
     "baked": 10
    }
@@ -2427,7 +2437,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/heatmap.x3d",
    "sha256": "cf46eba648defab1",
    "routes": 0,
-   "uses": 744,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2435,7 +2445,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/living.x3d",
    "sha256": "ba7f725fa10ce925",
    "routes": 0,
-   "uses": 49,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2453,7 +2463,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/radial.x3d",
    "sha256": "f414dfa3294e98c9",
    "routes": 0,
-   "uses": 345,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2471,7 +2481,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/sankey.x3d",
    "sha256": "12c510b7bbb890b6",
    "routes": 150,
-   "uses": 285,
+   "uses": 0,
    "classes": {
     "baked": 150
    }
@@ -2481,7 +2491,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/scatter.x3d",
    "sha256": "acaa9023c4ff8d02",
    "routes": 0,
-   "uses": 605,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2489,7 +2499,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/spacetime.x3d",
    "sha256": "1c9e0450e7e10dfd",
    "routes": 7,
-   "uses": 182,
+   "uses": 0,
    "classes": {
     "baked": 7
    }
@@ -2499,7 +2509,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/timeseries.x3d",
    "sha256": "5ec99d37ec7d6a50",
    "routes": 0,
-   "uses": 21,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2507,7 +2517,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/treemap.x3d",
    "sha256": "f4fad12ba18484cd",
    "routes": 0,
-   "uses": 319,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2515,7 +2525,7 @@
    "path": "docs/demos/d3-bridge/v2.2/scenes/violin.x3d",
    "sha256": "91b579944cd3820a",
    "routes": 0,
-   "uses": 42,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2557,7 +2567,7 @@
    "path": "docs/demos/dynasty-loom/v1/hyper-darwin_wedgwood.x3d",
    "sha256": "e87c75431e6dafb6",
    "routes": 1,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "keyframe-next": 1
    }
@@ -2567,7 +2577,7 @@
    "path": "docs/demos/dynasty-loom/v1/hyper-habsburg.x3d",
    "sha256": "be421c055a57605f",
    "routes": 1,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "keyframe-next": 1
    }
@@ -2577,7 +2587,7 @@
    "path": "docs/demos/dynasty-loom/v1/hyper-rothschild.x3d",
    "sha256": "dd1e6eab72f43a6b",
    "routes": 1,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "keyframe-next": 1
    }
@@ -2587,10 +2597,10 @@
    "path": "docs/demos/dynasty-loom/v1/pocket-darwin_wedgwood.x3d",
    "sha256": "e593be27429c6f79",
    "routes": 28,
-   "uses": 20,
+   "uses": 7,
    "classes": {
-    "baked": 14,
-    "keyframe-next": 14
+    "baked": 22,
+    "keyframe-next": 6
    }
   },
   {
@@ -2598,10 +2608,10 @@
    "path": "docs/demos/dynasty-loom/v1/pocket-habsburg.x3d",
    "sha256": "b0f3783a4c81fa56",
    "routes": 24,
-   "uses": 13,
+   "uses": 7,
    "classes": {
-    "baked": 10,
-    "keyframe-next": 14
+    "baked": 18,
+    "keyframe-next": 6
    }
   },
   {
@@ -2609,10 +2619,10 @@
    "path": "docs/demos/dynasty-loom/v1/pocket-rothschild.x3d",
    "sha256": "8d8b2f8fcc221a36",
    "routes": 52,
-   "uses": 31,
+   "uses": 7,
    "classes": {
-    "baked": 26,
-    "keyframe-next": 26
+    "baked": 46,
+    "keyframe-next": 6
    }
   },
   {
@@ -2628,7 +2638,7 @@
    "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/hyper-darwin_wedgwood.x3d",
    "sha256": "d2a94e7d2fde38e6",
    "routes": 1,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "keyframe-next": 1
    }
@@ -2638,7 +2648,7 @@
    "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/hyper-habsburg.x3d",
    "sha256": "1e72bb389e68f609",
    "routes": 1,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "keyframe-next": 1
    }
@@ -2648,7 +2658,7 @@
    "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/hyper-rothschild.x3d",
    "sha256": "cba5c8e5f36d0503",
    "routes": 1,
-   "uses": 2,
+   "uses": 0,
    "classes": {
     "keyframe-next": 1
    }
@@ -2658,10 +2668,10 @@
    "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/pocket-darwin_wedgwood.x3d",
    "sha256": "c90559d46c3609cd",
    "routes": 28,
-   "uses": 20,
+   "uses": 7,
    "classes": {
-    "baked": 14,
-    "keyframe-next": 14
+    "baked": 22,
+    "keyframe-next": 6
    }
   },
   {
@@ -2669,10 +2679,10 @@
    "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/pocket-habsburg.x3d",
    "sha256": "5224ed070c17df1d",
    "routes": 24,
-   "uses": 13,
+   "uses": 7,
    "classes": {
-    "baked": 10,
-    "keyframe-next": 14
+    "baked": 18,
+    "keyframe-next": 6
    }
   },
   {
@@ -2680,10 +2690,10 @@
    "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/pocket-rothschild.x3d",
    "sha256": "89ff1821d021ca35",
    "routes": 52,
-   "uses": 31,
+   "uses": 7,
    "classes": {
-    "baked": 26,
-    "keyframe-next": 26
+    "baked": 46,
+    "keyframe-next": 6
    }
   },
   {
@@ -2691,7 +2701,7 @@
    "path": "docs/demos/fault-lab/v1/assets/blender/blender.x3d",
    "sha256": "7a7f099cff77099b",
    "routes": 0,
-   "uses": 2,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -2763,7 +2773,7 @@
    "path": "docs/demos/fault-lab/v2/assets/blender/blender.x3d",
    "sha256": "744e496a4fdda257",
    "routes": 0,
-   "uses": 2,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -5514,8 +5524,7 @@
    "routes": 22,
    "uses": 0,
    "classes": {
-    "baked": 16,
-    "keyframe-next": 6
+    "baked": 22
    }
   },
   {
@@ -5526,8 +5535,7 @@
    "uses": 0,
    "classes": {
     "sensor": 1,
-    "baked": 18,
-    "keyframe-next": 8
+    "baked": 26
    }
   },
   {
@@ -5538,8 +5546,7 @@
    "uses": 0,
    "classes": {
     "sensor": 1,
-    "baked": 18,
-    "keyframe-next": 8
+    "baked": 26
    }
   },
   {
@@ -5547,7 +5554,7 @@
    "path": "docs/demos/giza-osiris-hall/v4-horizon/horizon.x3d",
    "sha256": "6d38b98a8ea63d4c",
    "routes": 0,
-   "uses": 940,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -5555,7 +5562,7 @@
    "path": "docs/demos/giza-osiris-hall/v5/horizon.x3d",
    "sha256": "75a0ef316359fa69",
    "routes": 0,
-   "uses": 1213,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -5622,7 +5629,7 @@
    "path": "docs/demos/gobbler-gyroscope-webgpu/v1/gobbler3.x3d",
    "sha256": "0772caea04e80d03",
    "routes": 72,
-   "uses": 57,
+   "uses": 20,
    "classes": {
     "baked": 12,
     "clock": 12,
@@ -5654,10 +5661,10 @@
    "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/giza/giza-nest.x3d",
    "sha256": "69028d26bcbb9874",
    "routes": 45,
-   "uses": 78,
+   "uses": 0,
    "classes": {
-    "baked": 12,
-    "keyframe-next": 31,
+    "baked": 38,
+    "keyframe-next": 5,
     "sensor": 1,
     "event-logic": 1
    }
@@ -5675,7 +5682,7 @@
    "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/materials/materials.x3d",
    "sha256": "5b974696860d957e",
    "routes": 9,
-   "uses": 7,
+   "uses": 0,
    "classes": {
     "baked": 9
    }
@@ -5709,11 +5716,11 @@
    "path": "docs/demos/gobbler-worlds-within/v1/source/bird.x3d",
    "sha256": "904ce6a3541cd372",
    "routes": 428,
-   "uses": 480,
+   "uses": 217,
    "classes": {
-    "baked": 228,
+    "baked": 252,
     "clock": 14,
-    "keyframe-next": 152,
+    "keyframe-next": 128,
     "sensor": 14,
     "event-logic": 20
    }
@@ -5723,10 +5730,10 @@
    "path": "docs/demos/gobbler-worlds-within/v1/source/giza-nest.x3d",
    "sha256": "1c836dc08d632bc4",
    "routes": 45,
-   "uses": 78,
+   "uses": 0,
    "classes": {
-    "baked": 12,
-    "keyframe-next": 31,
+    "baked": 38,
+    "keyframe-next": 5,
     "sensor": 1,
     "event-logic": 1
    }
@@ -5736,7 +5743,7 @@
    "path": "docs/demos/gobbler3-webgpu/v1/gobbler3.x3d",
    "sha256": "1fd1be536c4d66a6",
    "routes": 64,
-   "uses": 29,
+   "uses": 18,
    "classes": {
     "baked": 12,
     "clock": 11,
@@ -5830,12 +5837,12 @@
    "path": "docs/demos/landscape-of-consciousness/v1/assets/landscape.x3d",
    "sha256": "031daefea651c738",
    "routes": 200,
-   "uses": 3330,
+   "uses": 2405,
    "classes": {
     "sensor": 20,
     "event-logic": 10,
-    "baked": 92,
-    "keyframe-next": 76,
+    "baked": 162,
+    "keyframe-next": 6,
     "script": 2
    }
   },
@@ -5844,12 +5851,12 @@
    "path": "docs/demos/landscape-of-consciousness/v2/assets/landscape.x3d",
    "sha256": "f768f8ef25c91e9f",
    "routes": 200,
-   "uses": 3330,
+   "uses": 2405,
    "classes": {
     "sensor": 20,
     "event-logic": 10,
-    "baked": 92,
-    "keyframe-next": 76,
+    "baked": 162,
+    "keyframe-next": 6,
     "script": 2
    }
   },
@@ -5858,10 +5865,10 @@
    "path": "docs/demos/library-hall-webgpu/v1/hall.x3d",
    "sha256": "82ba4f79a31ff459",
    "routes": 187,
-   "uses": 47,
+   "uses": 0,
    "classes": {
-    "keyframe-next": 150,
-    "baked": 36,
+    "keyframe-next": 80,
+    "baked": 106,
     "sensor": 1
    }
   },
@@ -5924,7 +5931,7 @@
    "path": "docs/demos/loomsong/v1/worlds/ode.x3d",
    "sha256": "b43ad7c041d14ab2",
    "routes": 41,
-   "uses": 6,
+   "uses": 0,
    "classes": {
     "keyframe-next": 41
    }
@@ -5934,7 +5941,7 @@
    "path": "docs/demos/loomsong/v1/worlds/turca.x3d",
    "sha256": "64f6f459ac4fad3b",
    "routes": 46,
-   "uses": 20,
+   "uses": 1,
    "classes": {
     "keyframe-next": 46
    }
@@ -6034,10 +6041,10 @@
    "path": "docs/demos/material-odyssey-webgpu/v1/odyssey.x3d",
    "sha256": "523fa5633c6e9b48",
    "routes": 289,
-   "uses": 428,
+   "uses": 424,
    "classes": {
-    "baked": 71,
-    "keyframe-next": 218
+    "baked": 185,
+    "keyframe-next": 104
    }
   },
   {
@@ -6181,7 +6188,7 @@
    "path": "docs/demos/ontology-constellation/v1/ontology-constellation.x3d",
    "sha256": "708ee7f4fde0dc75",
    "routes": 0,
-   "uses": 364,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -6189,7 +6196,7 @@
    "path": "docs/demos/ontology-lab/v2/companion/examples/fault-F1-repaired.x3d",
    "sha256": "54c82e2d90572d1f",
    "routes": 2,
-   "uses": 12,
+   "uses": 6,
    "classes": {
     "baked": 2
    }
@@ -6199,7 +6206,7 @@
    "path": "docs/demos/open3d-ml-bridge/v1/assets/open3d-segmentation.x3d",
    "sha256": "57d1f3a1814eb358",
    "routes": 0,
-   "uses": 32,
+   "uses": 16,
    "classes": {}
   },
   {
@@ -6207,7 +6214,7 @@
    "path": "docs/demos/open3d-ml-bridge/v2/assets/open3d-rohbau.x3d",
    "sha256": "6b05219df7b5dd6d",
    "routes": 0,
-   "uses": 96,
+   "uses": 48,
    "classes": {}
   },
   {
@@ -6255,7 +6262,7 @@
    "path": "docs/demos/playcanvas/haul/v1/assets/trailer.x3d",
    "sha256": "e8f46821d4d03eb7",
    "routes": 0,
-   "uses": 63,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -6263,7 +6270,7 @@
    "path": "docs/demos/playcanvas/haul/v1/assets/truck.x3d",
    "sha256": "973b478c6f3959a9",
    "routes": 0,
-   "uses": 80,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -6311,7 +6318,7 @@
    "path": "docs/demos/playcanvas/slab/v1/assets/skier.x3d",
    "sha256": "703c99c819500db2",
    "routes": 0,
-   "uses": 2,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -6343,7 +6350,7 @@
    "path": "docs/demos/playcanvas/thermal/v1/assets/glider.x3d",
    "sha256": "80f85603e0489045",
    "routes": 0,
-   "uses": 6,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -6487,7 +6494,7 @@
    "path": "docs/demos/salon-two-centuries/v1/assets/salon.x3d",
    "sha256": "a295ff90fdce9a8c",
    "routes": 0,
-   "uses": 293,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -6495,7 +6502,7 @@
    "path": "docs/demos/salon-two-centuries/v2/assets/salon.x3d",
    "sha256": "32eee47f9808364c",
    "routes": 24,
-   "uses": 695,
+   "uses": 0,
    "classes": {
     "sensor": 24
    }
@@ -6505,7 +6512,7 @@
    "path": "docs/demos/segment-sphere/v1/assets/segment-sphere.x3d",
    "sha256": "632e93ad78a2c756",
    "routes": 3,
-   "uses": 1258,
+   "uses": 656,
    "classes": {
     "script": 3
    }
@@ -6609,10 +6616,9 @@
    "path": "docs/demos/style-loom/v1/worlds/brass.x3d",
    "sha256": "b2c5c8ab6a97028a",
    "routes": 72,
-   "uses": 76,
+   "uses": 8,
    "classes": {
-    "keyframe-next": 2,
-    "baked": 70
+    "baked": 72
    }
   },
   {
@@ -6644,10 +6650,9 @@
    "path": "docs/demos/style-loom/v1/worlds/neon-noir.x3d",
    "sha256": "35a47fa94a310885",
    "routes": 72,
-   "uses": 80,
+   "uses": 12,
    "classes": {
-    "keyframe-next": 2,
-    "baked": 70
+    "baked": 72
    }
   },
   {
@@ -6673,7 +6678,7 @@
    "routes": 2,
    "uses": 10,
    "classes": {
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -6844,8 +6849,7 @@
    "routes": 800,
    "uses": 0,
    "classes": {
-    "baked": 400,
-    "keyframe-next": 400
+    "baked": 800
    }
   },
   {
@@ -6872,7 +6876,7 @@
    "path": "docs/demos/three-pathtracer/v1/scenes/e1-pbr-grid.x3d",
    "sha256": "5f1149831d16cf6e",
    "routes": 0,
-   "uses": 48,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -6898,8 +6902,7 @@
    "routes": 12,
    "uses": 0,
    "classes": {
-    "baked": 8,
-    "keyframe-next": 4
+    "baked": 12
    }
   },
   {
@@ -6917,8 +6920,7 @@
    "routes": 10,
    "uses": 0,
    "classes": {
-    "baked": 6,
-    "keyframe-next": 4
+    "baked": 10
    }
   },
   {
@@ -7008,7 +7010,7 @@
    "path": "docs/demos/wgpu-web/v1/scenes/03_def_use_switch.x3d",
    "sha256": "6540c6946c6b5b6d",
    "routes": 0,
-   "uses": 24,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -7093,7 +7095,7 @@
    "routes": 2,
    "uses": 0,
    "classes": {
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -7103,7 +7105,7 @@
    "routes": 4,
    "uses": 0,
    "classes": {
-    "keyframe-next": 4
+    "baked": 4
    }
   },
   {
@@ -7114,7 +7116,7 @@
    "uses": 0,
    "classes": {
     "sensor": 1,
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -7153,7 +7155,7 @@
    "path": "docs/demos/xray-binary/v1/assets/city-baked.x3d",
    "sha256": "ec3a3cfd6e3b5dcf",
    "routes": 0,
-   "uses": 1,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -7193,7 +7195,7 @@
    "path": "dist/scenes/demos/dominoes-spiral.x3d",
    "sha256": "0a1d9ccecadbff04",
    "routes": 268,
-   "uses": 533,
+   "uses": 399,
    "classes": {
     "physics": 268
    }
@@ -7203,7 +7205,7 @@
    "path": "dist/scenes/demos/galton-board.x3d",
    "sha256": "533d674c5381c895",
    "routes": 480,
-   "uses": 1482,
+   "uses": 1478,
    "classes": {
     "physics": 480
    }
@@ -7213,7 +7215,7 @@
    "path": "dist/scenes/demos/musicbox-twinkle.x3d",
    "sha256": "a90a8ddc40e2cd26",
    "routes": 23,
-   "uses": 300,
+   "uses": 182,
    "classes": {
     "baked": 2,
     "physics": 21
@@ -7224,7 +7226,7 @@
    "path": "dist/scenes/demos/trebuchet-keep.x3d",
    "sha256": "6c89f87b3e39b98e",
    "routes": 270,
-   "uses": 573,
+   "uses": 433,
    "classes": {
     "physics": 270
    }
@@ -7234,7 +7236,7 @@
    "path": "dist/scenes/experiments/machine-with-sound.x3d",
    "sha256": "08b811190832e0f4",
    "routes": 133,
-   "uses": 335,
+   "uses": 242,
    "classes": {
     "baked": 2,
     "physics": 131
@@ -7245,7 +7247,7 @@
    "path": "dist/scenes/experiments/marble-minimal-friction2-zero.x3d",
    "sha256": "e1c32a39517b8f88",
    "routes": 3,
-   "uses": 21,
+   "uses": 19,
    "classes": {
     "physics": 3
    }
@@ -7276,7 +7278,7 @@
    "path": "dist/scenes/experiments/race-main.x3d",
    "sha256": "70580c8ba3d683ec",
    "routes": 133,
-   "uses": 335,
+   "uses": 242,
    "classes": {
     "baked": 2,
     "physics": 131
@@ -7287,7 +7289,7 @@
    "path": "dist/scenes/joints-and-sensors.x3d",
    "sha256": "3adc2be8a841eb2b",
    "routes": 25,
-   "uses": 66,
+   "uses": 53,
    "classes": {
     "baked": 2,
     "physics": 23
@@ -7298,7 +7300,7 @@
    "path": "dist/scenes/marble-machine-build.x3d",
    "sha256": "7c383bbede47f3eb",
    "routes": 0,
-   "uses": 93,
+   "uses": 0,
    "classes": {}
   },
   {
@@ -7306,7 +7308,7 @@
    "path": "dist/scenes/marble-machine.x3d",
    "sha256": "10500eef2e392c40",
    "routes": 133,
-   "uses": 430,
+   "uses": 242,
    "classes": {
     "baked": 2,
     "physics": 131
@@ -7317,7 +7319,7 @@
    "path": "dist/scenes/marble-minimal.x3d",
    "sha256": "6e2e8c4bff271d8a",
    "routes": 3,
-   "uses": 21,
+   "uses": 19,
    "classes": {
     "physics": 3
    }
@@ -7343,7 +7345,7 @@
    "path": "dist/scenes/pieces/dominoes.x3d",
    "sha256": "73078c92dec627b8",
    "routes": 20,
-   "uses": 41,
+   "uses": 22,
    "classes": {
     "physics": 20
    }
@@ -7353,7 +7355,7 @@
    "path": "dist/scenes/pieces/elevator.x3d",
    "sha256": "4013d3acd726f304",
    "routes": 3,
-   "uses": 10,
+   "uses": 6,
    "classes": {
     "baked": 2,
     "physics": 1
@@ -7364,7 +7366,7 @@
    "path": "dist/scenes/pieces/flipper.x3d",
    "sha256": "04980d20606ce89f",
    "routes": 2,
-   "uses": 10,
+   "uses": 8,
    "classes": {
     "physics": 2
    }
@@ -7374,7 +7376,7 @@
    "path": "dist/scenes/pieces/funnel.x3d",
    "sha256": "9a1aad6b9813731c",
    "routes": 0,
-   "uses": 7,
+   "uses": 4,
    "classes": {}
   },
   {
@@ -7390,7 +7392,7 @@
    "path": "dist/scenes/pieces/launcher.x3d",
    "sha256": "58a6a60b0b2e5e56",
    "routes": 2,
-   "uses": 16,
+   "uses": 10,
    "classes": {
     "physics": 2
    }
@@ -7400,7 +7402,7 @@
    "path": "dist/scenes/pieces/pendulum.x3d",
    "sha256": "56029102d2ca8378",
    "routes": 2,
-   "uses": 11,
+   "uses": 8,
    "classes": {
     "physics": 2
    }
@@ -7410,7 +7412,7 @@
    "path": "dist/scenes/pieces/ramp.x3d",
    "sha256": "0530d7ae3cb7461b",
    "routes": 0,
-   "uses": 3,
+   "uses": 2,
    "classes": {}
   },
   {
@@ -7418,7 +7420,7 @@
    "path": "dist/scenes/pieces/seesaw.x3d",
    "sha256": "d00a1b5e24300bdf",
    "routes": 2,
-   "uses": 8,
+   "uses": 6,
    "classes": {
     "physics": 2
    }
@@ -7428,7 +7430,7 @@
    "path": "dist/scenes/pieces/wheel.x3d",
    "sha256": "cdf5fd4c3cb8ee17",
    "routes": 2,
-   "uses": 12,
+   "uses": 8,
    "classes": {
     "physics": 2
    }
@@ -7438,7 +7440,7 @@
    "path": "dist/scenes/pieces/xylophone.x3d",
    "sha256": "9ae4041361ee9242",
    "routes": 0,
-   "uses": 20,
+   "uses": 15,
    "classes": {}
   },
   {
@@ -7446,7 +7448,7 @@
    "path": "dist/scenes/pieces/zigzag.x3d",
    "sha256": "16fa0dcd8e2c2f06",
    "routes": 0,
-   "uses": 18,
+   "uses": 10,
    "classes": {}
   },
   {
@@ -7483,7 +7485,7 @@
    "path": "assets/gifts/hero/gobbler.x3d",
    "sha256": "51571b421486e973",
    "routes": 49,
-   "uses": 16,
+   "uses": 10,
    "classes": {
     "baked": 16,
     "clock": 7,
@@ -7497,11 +7499,11 @@
    "path": "assets/gifts/hero/unwrap.x3d",
    "sha256": "6c0b046076b1ca3b",
    "routes": 41,
-   "uses": 35,
+   "uses": 1,
    "classes": {
-    "baked": 24,
-    "keyframe-next": 12,
+    "baked": 28,
     "sensor": 1,
+    "keyframe-next": 8,
     "event-logic": 4
    }
   },
@@ -7510,7 +7512,7 @@
    "path": "assets/gifts/materials/materials.x3d",
    "sha256": "c243f4921bc0b38d",
    "routes": 9,
-   "uses": 7,
+   "uses": 0,
    "classes": {
     "baked": 9
    }
@@ -7633,8 +7635,8 @@
    "routes": 22,
    "uses": 5,
    "classes": {
-    "baked": 6,
-    "keyframe-next": 14,
+    "baked": 8,
+    "keyframe-next": 12,
     "sensor": 2
    }
   },
@@ -7707,7 +7709,7 @@
    "path": "assets/shroud/x3d/shroud_cloth.x3d",
    "sha256": "577b2b36c61a6ba1",
    "routes": 0,
-   "uses": 18,
+   "uses": 12,
    "classes": {}
   },
   {

@@ -156,7 +156,10 @@ def check(stage, a) -> tuple[bool, str]:
             at = p.GetAttribute(a["attr"])
             if not at or not at.HasValue():
                 continue
-            v = at.Get()
+            v = at.Get(Usd.TimeCode(stage.GetStartTimeCode() + a["t"] * stage.GetTimeCodesPerSecond())) \
+                if "t" in a else at.Get()
+            if v is None:
+                continue
             seen.append(v)
             if "len" in a and len(v) == a["len"]:
                 return True, f"len {len(v)} on {p.GetPath()}"

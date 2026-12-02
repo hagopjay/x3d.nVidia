@@ -82,6 +82,8 @@ What it means:
 2. **The real AOUSD CMI gap is narrow and nameable.** It is the 1,062 interaction ROUTEs. The top patterns are TouchSensor/ProximitySensor `isActive`/`enterTime`/`touchTime` into BooleanFilter, TimeSensor `startTime` and `Transform.visible` (pattern tables in the gaps doc).
 3. **Bias:** the corpus is this project's own demos, which are mostly auto-playing. Treat the interaction share as a floor, not an estimate for X3D at large. The Web3D example archive (4,000+ scenes) is the unbiased next sample and needs a download (owner's yes).
 
+**Step 3.1 done (2 Dec, later):** ColorInterpolator → UsdShade colours (HSV as X_ITE 16.7.0) and ScalarInterpolator → opacity. The census moved from **49.6 % to 66.0 % baked** (8,928 of 13,521 ROUTEs; 62.7 % without the 5 largest files). Keyframe-next fell to 14.0 %. The pack has 23 cases, the reference passes 21 / 21 with 2 probes lost, and 57 tests pass, including an RGB-blend control that must fail.
+
 **Step 3 re-ranked by ROUTE count:**
 1. **ColorInterpolator → material colours** (about 1,400 downstream ROUTEs into PhysicalMaterial base/emissive, Material diffuse, UnlitMaterial emissive). Needs the scene lane to write UsdShade materials, not just `displayColor`.
 2. **Boolean/IntegerSequencer → `visibility` / Switch** as held samples (about 720 ROUTEs).

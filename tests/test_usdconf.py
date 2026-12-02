@@ -132,3 +132,26 @@ def test_behaviour_reports_routes_it_cannot_bake(tmp_path):
     rep = xb.convert(src, tmp_path / "s.usda", LOOM)
     lost = {(x["node"], x.get("DEF")) for x in rep["lost"]}
     assert ("ScalarInterpolator", "Fade") in lost and any(x["node"] == "ROUTE" for x in rep["lost"])
+
+
+def test_hsv_lerp_matches_x_ite_rules():
+    from x3dnv.x3d2usdbehave import hsv_lerp
+    close = lambda a, b: all(abs(x - y) < 1e-6 for x, y in zip(a, b))  # noqa: E731
+    assert close(hsv_lerp([1, 0, 0], [0, 0, 1], 0.5), [1, 0, 1])            # shorter hue path: via magenta
+    assert close(hsv_lerp([0, 0, 0], [0, 1, 0], 0.5), [0.25, 0.5, 0.25])    # grey endpoint borrows the hue
+    assert close(hsv_lerp([1, 0, 0], [1, 1, 0], 1.0), [1, 1, 0])
+
+
+def test_colour_case_rejects_rgb_blend(tmp_path):
+    # negative control: a writer that blends red -> blue in RGB gives (0.5, 0, 0.5) mid-way, not magenta
+    from pxr import Sdf, UsdShade
+    st = Usd.Stage.CreateNew(str(tmp_path / "rgb.usda"))
+    st.SetTimeCodesPerSecond(24)
+    sh = UsdShade.Shader.Define(st, "/World/Looks/M/Surface")
+    a = sh.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f)
+    for f, v in ((0, (1, 0, 0)), (24, (0.5, 0, 0.5)), (48, (0, 0, 1))):
+        a.Set(Gf.Vec3f(*v), f)
+    case = next(c for c in json.loads((ROOT / "conformance/cases.json").read_text())["cases"]
+                if c["id"] == "behaviour-color-diffuse-hsv")
+    ok = [usdconf.check(st, x)[0] for x in case["asserts"]]
+    assert ok == [True, False, True]

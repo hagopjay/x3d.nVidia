@@ -35,10 +35,13 @@ def test_census_matches_the_converter_on_the_conformance_cases(tmp_path):
     assert by["instancing-use-transform.x3d"]["uses"] == 1 and by["instancing-use-shape.x3d"]["uses"] == 1
 
 
-def test_census_of_a_scalar_chain_is_not_baked():
-    root = ET.fromstring(
+def _scalar_to(field):
+    return ET.fromstring(
         "<X3D><Scene><TimeSensor DEF='T'/><ScalarInterpolator DEF='S' key='0 1' keyValue='0 1'/>"
         "<Material DEF='M'/><ROUTE fromNode='T' fromField='fraction_changed' toNode='S' toField='set_fraction'/>"
-        "<ROUTE fromNode='S' fromField='value_changed' toNode='M' toField='set_transparency'/></Scene></X3D>")
-    rows, _ = bc.census(root)
-    assert [c for c, _ in rows] == ["keyframe-next", "keyframe-next"]
+        f"<ROUTE fromNode='S' fromField='value_changed' toNode='M' toField='{field}'/></Scene></X3D>")
+
+
+def test_census_scalar_chains():
+    assert [c for c, _ in bc.census(_scalar_to("set_transparency"))[0]] == ["baked", "baked"]       # -> opacity
+    assert [c for c, _ in bc.census(_scalar_to("set_shininess"))[0]] == ["keyframe-next", "keyframe-next"]

@@ -1,7 +1,7 @@
 {
  "schema": "x3dnv.usdconf-receipt/0.1",
  "name": "usdconf-20261202-reference",
- "date": "2026-12-02T15:23:57+00:00",
+ "date": "2026-12-02T15:38:23+00:00",
  "translator": "reference",
  "pack": "x3dnv.usdconf/0.1",
  "tools": {
@@ -10,7 +10,7 @@
   "pxr_from": "/Applications/Blender.app/Contents/Resources/5.3/python/lib/python3.13/site-packages/pxr"
  },
  "tally": {
-  "pass": 17,
+  "pass": 21,
   "lost": 2
  },
  "cases": [
@@ -774,6 +774,298 @@
     }
    ],
    "log": "{\"instances\": 1, \"animated\": []} 0 lost"
+  },
+  {
+   "id": "behaviour-color-diffuse-hsv",
+   "lane": "behaviour",
+   "covers": [
+    "ColorInterpolator",
+    "Material"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:diffuseColor",
+        "t": 0,
+        "approx": [
+         1,
+         0,
+         0
+        ],
+        "tol": 0.002
+       },
+       {
+        "kind": "attr",
+        "attr": "primvars:displayColor",
+        "t": 0,
+        "approx": [
+         [
+          1,
+          0,
+          0
+         ]
+        ],
+        "tol": 0.002
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[1.0, 0.0, 0.0] on /World/Looks/M/Surface",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:diffuseColor",
+        "t": 1,
+        "approx": [
+         1,
+         0,
+         1
+        ],
+        "tol": 0.002
+       },
+       {
+        "kind": "attr",
+        "attr": "primvars:displayColor",
+        "t": 1,
+        "approx": [
+         [
+          1,
+          0,
+          1
+         ]
+        ],
+        "tol": 0.002
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[1.0, 0.0, 1.0] on /World/Looks/M/Surface",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:diffuseColor",
+        "t": 2,
+        "approx": [
+         0,
+         0,
+         1
+        ],
+        "tol": 0.002
+       },
+       {
+        "kind": "attr",
+        "attr": "primvars:displayColor",
+        "t": 2,
+        "approx": [
+         [
+          0,
+          0,
+          1
+         ]
+        ],
+        "tol": 0.002
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[0.0, 0.0, 1.0] on /World/Looks/M/Surface",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"M\", \"fields\": [\"diffuseColor\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-color-emissive-grey-endpoint",
+   "lane": "behaviour",
+   "covers": [
+    "ColorInterpolator",
+    "PhysicalMaterial"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:emissiveColor",
+        "t": 0,
+        "approx": [
+         0,
+         0,
+         0
+        ],
+        "tol": 0.002
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[0.0, 0.0, 0.0] on /World/Looks/P/Surface",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:emissiveColor",
+        "t": 1,
+        "approx": [
+         0.25,
+         0.5,
+         0.25
+        ],
+        "tol": 0.002
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[0.25, 0.5, 0.25] on /World/Looks/P/Surface",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:emissiveColor",
+        "t": 2,
+        "approx": [
+         0,
+         1,
+         0
+        ],
+        "tol": 0.002
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[0.0, 1.0, 0.0] on /World/Looks/P/Surface",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"P\", \"fields\": [\"emissiveColor\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-scalar-transparency",
+   "lane": "behaviour",
+   "covers": [
+    "ScalarInterpolator"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "Shader",
+      "attr": "inputs:opacity",
+      "t": 0,
+      "approx": 1.0,
+      "tol": 0.0001
+     },
+     "ok": true,
+     "why": "[1.0] on /World/Looks/M/Surface",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "Shader",
+      "attr": "inputs:opacity",
+      "t": 1,
+      "approx": 0.5,
+      "tol": 0.0001
+     },
+     "ok": true,
+     "why": "[0.5] on /World/Looks/M/Surface",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "Shader",
+      "attr": "inputs:opacity",
+      "t": 2,
+      "approx": 0.0,
+      "tol": 0.0001
+     },
+     "ok": true,
+     "why": "[0.0] on /World/Looks/M/Surface",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"M\", \"fields\": [\"opacity\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-color-shared-material",
+   "lane": "behaviour",
+   "covers": [
+    "Appearance"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "api": "MaterialBindingAPI",
+      "min": 2
+     },
+     "ok": true,
+     "why": "2 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:diffuseColor",
+        "t": 1,
+        "approx": [
+         1,
+         0,
+         1
+        ],
+        "tol": 0.002
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[1.0, 0.0, 1.0] on /World/Looks/M/Surface",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"M\", \"fields\": [\"diffuseColor\"], \"frames\": 49}]} 0 lost"
   }
  ]
 }

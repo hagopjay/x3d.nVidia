@@ -12,14 +12,14 @@
 | x3d.poc | hagopjay/x3d.poc | be52344 |
 | x3d.STEM | hagsmac/x3d.STEM | ad58aa9 |
 
-828 unique `.x3d` files (sha256), 1 not parseable as XML; **222 have ROUTEs**, 13521 ROUTEs in all. 71 files would have every ROUTE baked; 153 at least one. 211 files use DEF/USE (carried as instanceable references).
+828 unique `.x3d` files (sha256), 1 not parseable as XML; **222 have ROUTEs**, 13521 ROUTEs in all. 81 files would have every ROUTE baked; 158 at least one. 94 files use DEF/USE (carried as instanceable references).
 
 ## Where each ROUTE lands
 
 | Class | ROUTEs | Share | Meaning |
 |---|---|---|---|
-| baked | 6711 | 49.6 % | baked by the behaviour lane today (per-frame time samples) |
-| keyframe-next | 4104 | 30.4 % | USD can hold it as time samples; the lane does not bake it yet (Phase 2 step 3) |
+| baked | 8928 | 66.0 % | baked by the behaviour lane today (per-frame time samples) |
+| keyframe-next | 1887 | 14.0 % | USD can hold it as time samples; the lane does not bake it yet (Phase 2 step 3) |
 | physics | 1644 | 12.2 % | simulation outputs and inputs: UsdPhysics holds state, not event wiring |
 | event-logic | 395 | 2.9 % | event utilities (filters, toggles, triggers, sequencers): needs a runtime graph (CMI gap) |
 | sensor | 343 | 2.5 % | user or environment input: needs a runtime graph (AOUSD CMI gap) |
@@ -28,16 +28,16 @@
 | script | 28 | 0.2 % | Script: code, not data (CMI gap; OmniGraph script node at best) |
 | other | 21 | 0.2 % | unclassified: see patterns |
 
-Robustness: leaving out the 5 largest files (they hold 3291 ROUTEs), the baked share is 49.1 % and keyframe-next 29.2 %.
+Robustness: leaving out the 5 largest files (they hold 3291 ROUTEs), the baked share is 62.7 % and keyframe-next 15.6 %.
 
 ## By source
 
 | Source | baked | keyframe-next | physics | event-logic | sensor | follower | clock | script | other |
 |---|---|---|---|---|---|---|---|---|---|
-| behaviour-gallery | 1326 | 1799 | 0 | 329 | 238 | 177 | 43 | 7 | 15 |
-| x3d.demo | 5316 | 2236 | 130 | 54 | 100 | 4 | 40 | 21 | 6 |
+| behaviour-gallery | 2621 | 504 | 0 | 329 | 238 | 177 | 43 | 7 | 15 |
+| x3d.demo | 6232 | 1320 | 130 | 54 | 100 | 4 | 40 | 21 | 6 |
 | physx-bridge | 12 | 1 | 1514 | 0 | 0 | 0 | 0 | 0 | 0 |
-| x3d.poc | 57 | 68 | 0 | 12 | 5 | 0 | 11 | 0 | 0 |
+| x3d.poc | 63 | 62 | 0 | 12 | 5 | 0 | 11 | 0 | 0 |
 | x3d.STEM | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 ## Most common patterns per class
@@ -48,29 +48,33 @@ Robustness: leaving out the 5 largest files (they hold 3291 ROUTEs), the baked s
 |---|---|
 | `TimeSensor.fraction_changed -> PositionInterpolator.set_fraction` | 2539 |
 | `PositionInterpolator.value_changed -> Transform.set_translation` | 1609 |
+| `TimeSensor.fraction_changed -> ColorInterpolator.set_fraction` | 619 |
 | `PositionInterpolator.value_changed -> Transform.set_scale` | 608 |
 | `TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction` | 592 |
+| `ColorInterpolator.value_changed -> PhysicalMaterial.emissiveColor` | 532 |
+| `ColorInterpolator.value_changed -> PhysicalMaterial.baseColor` | 514 |
 | `OrientationInterpolator.value_changed -> Transform.set_rotation` | 478 |
 | `PositionInterpolator.value_changed -> Transform.scale` | 372 |
 | `PositionInterpolator.value_changed -> Transform.translation` | 318 |
+| `ColorInterpolator.value_changed -> Material.set_diffuseColor` | 202 |
 | `OrientationInterpolator.value_changed -> Transform.rotation` | 195 |
 
 **keyframe-next**
 
 | Pattern (fromType.field → toType.field) | Count |
 |---|---|
-| `TimeSensor.fraction_changed -> ColorInterpolator.set_fraction` | 628 |
-| `ColorInterpolator.value_changed -> PhysicalMaterial.emissiveColor` | 532 |
-| `ColorInterpolator.value_changed -> PhysicalMaterial.baseColor` | 514 |
 | `BooleanSequencer.value_changed -> Transform.visible` | 212 |
 | `TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction` | 209 |
-| `ColorInterpolator.value_changed -> Material.set_diffuseColor` | 202 |
 | `OrientationInterpolator.value_changed -> HAnimJoint.set_rotation` | 186 |
 | `TimeSensor.fraction_changed -> BooleanSequencer.set_fraction` | 183 |
 | `TimeSensor.fraction_changed -> IntegerSequencer.set_fraction` | 167 |
 | `IntegerSequencer.value_changed -> Switch.set_whichChoice` | 156 |
-| `TimeSensor.fraction_changed -> ScalarInterpolator.set_fraction` | 143 |
-| `ColorInterpolator.value_changed -> UnlitMaterial.set_emissiveColor` | 141 |
+| `TimeSensor.fraction_changed -> PositionInterpolator.set_fraction` | 85 |
+| `TimeSensor.fraction_changed -> ScalarInterpolator.set_fraction` | 62 |
+| `ScalarInterpolator.value_changed -> SpotLight.set_intensity` | 56 |
+| `PositionInterpolator.value_changed -> HAnimJoint.set_translation` | 54 |
+| `TimeSensor.fraction_changed -> ComposedShader.uCycle` | 42 |
+| `TimeSensor.fraction_changed -> CoordinateInterpolator.set_fraction` | 33 |
 
 **physics**
 

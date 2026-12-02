@@ -75,7 +75,7 @@
   {
    "x3d": "Material",
    "lane": "scene",
-   "usd": "diffuseColor -> `displayColor` or `UsdPreviewSurface.inputs:diffuseColor`"
+   "usd": "`UsdShade.Material` + `UsdPreviewSurface` (diffuseColor, emissiveColor, opacity = 1 \u2212 transparency) when DEF'd, bound with `MaterialBindingAPI`; otherwise `primvars:displayColor` (loom)"
   },
   {
    "x3d": "RigidBodyCollection",
@@ -203,9 +203,8 @@
   },
   {
    "x3d": "PhysicalMaterial",
-   "lane": "later",
-   "status": "out of Phase 1",
-   "usd": "hint: `UsdPreviewSurface` (metallic/roughness split from one texture); done in the DREAM Lab plugin (blog, 21 Jul 2026)"
+   "lane": "behaviour",
+   "usd": "`UsdPreviewSurface`: baseColor \u2192 diffuseColor, metallic, roughness, emissiveColor, opacity (when DEF'd); textures not yet (the DREAM Lab plugin splits metallicRoughness, blog 21 Jul 2026)"
   },
   {
    "x3d": "ImageTexture",
@@ -251,6 +250,21 @@
    "lane": "behaviour",
    "status": "lost",
    "usd": "no core USD equivalent; live sensors and event ROUTEs need a runtime graph (OmniGraph action graph), reported lost"
+  },
+  {
+   "x3d": "ColorInterpolator",
+   "lane": "behaviour",
+   "usd": "per-frame `timeSamples` of `UsdPreviewSurface` `inputs:diffuseColor` / `inputs:emissiveColor` (diffuse mirrored to `primvars:displayColor`); HSV interpolation as X_ITE 16.7.0 (shorter hue path, grey endpoint borrows the hue)"
+  },
+  {
+   "x3d": "ScalarInterpolator",
+   "lane": "behaviour",
+   "usd": "to Material transparency: `inputs:opacity` = 1 \u2212 value, per-frame samples; other scalar targets not baked yet"
+  },
+  {
+   "x3d": "UnlitMaterial",
+   "lane": "behaviour",
+   "usd": "`UsdPreviewSurface` with diffuseColor 0 and emissiveColor = X3D emissiveColor (when DEF'd)"
   }
  ],
  "notes": [

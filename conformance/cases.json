@@ -1,6 +1,6 @@
 {
  "schema": "x3dnv.usdconf/0.1",
- "about": "Translator-neutral checks of an X3D -> OpenUSD translator. Each case is one X3D file in cases/. Assertions read only USD facts (prim types, applied API schemas, attribute values, stage metadata, the world bounding box), never prim names or paths, so any translator can be graded. 'bbox' compares sizes in X3D's frame: the extent along the stage's declared upAxis must equal the X3D Y size, and the other two (sorted) must equal X3D X and Z (sorted). A 'probe' case never fails: it records whether the translator carried the node ('carried') or not ('lost'). 'center_at' samples the stage at t seconds (startTimeCode + t * timeCodesPerSecond) and checks the world bounding-box centre along X3D's x axis, which is x in both Y-up and Z-up conversions.",
+ "about": "Translator-neutral checks of an X3D -> OpenUSD translator. Each case is one X3D file in cases/. Assertions read only USD facts (prim types, applied API schemas, attribute values, stage metadata, the world bounding box), never prim names or paths, so any translator can be graded. 'bbox' compares sizes in X3D's frame: the extent along the stage's declared upAxis must equal the X3D Y size, and the other two (sorted) must equal X3D X and Z (sorted). A 'probe' case never fails: it records whether the translator carried the node ('carried') or not ('lost'). 'center_at' samples the stage at t seconds (startTimeCode + t * timeCodesPerSecond) and checks the world bounding-box centre along X3D's x axis, which is x in both Y-up and Z-up conversions. An 'attr' assertion with 't' reads the attribute at that time (seconds).",
  "cases": [
   {
    "id": "scene-transform-its",
@@ -481,6 +481,231 @@
       0
      ],
      "tol": 1e-05
+    }
+   ]
+  },
+  {
+   "id": "behaviour-color-diffuse-hsv",
+   "lane": "behaviour",
+   "covers": [
+    "ColorInterpolator",
+    "Material"
+   ],
+   "asserts": [
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:diffuseColor",
+       "t": 0,
+       "approx": [
+        1,
+        0,
+        0
+       ],
+       "tol": 0.002
+      },
+      {
+       "kind": "attr",
+       "attr": "primvars:displayColor",
+       "t": 0,
+       "approx": [
+        [
+         1,
+         0,
+         0
+        ]
+       ],
+       "tol": 0.002
+      }
+     ]
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:diffuseColor",
+       "t": 1,
+       "approx": [
+        1,
+        0,
+        1
+       ],
+       "tol": 0.002
+      },
+      {
+       "kind": "attr",
+       "attr": "primvars:displayColor",
+       "t": 1,
+       "approx": [
+        [
+         1,
+         0,
+         1
+        ]
+       ],
+       "tol": 0.002
+      }
+     ]
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:diffuseColor",
+       "t": 2,
+       "approx": [
+        0,
+        0,
+        1
+       ],
+       "tol": 0.002
+      },
+      {
+       "kind": "attr",
+       "attr": "primvars:displayColor",
+       "t": 2,
+       "approx": [
+        [
+         0,
+         0,
+         1
+        ]
+       ],
+       "tol": 0.002
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behaviour-color-emissive-grey-endpoint",
+   "lane": "behaviour",
+   "covers": [
+    "ColorInterpolator",
+    "PhysicalMaterial"
+   ],
+   "asserts": [
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:emissiveColor",
+       "t": 0,
+       "approx": [
+        0,
+        0,
+        0
+       ],
+       "tol": 0.002
+      }
+     ]
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:emissiveColor",
+       "t": 1,
+       "approx": [
+        0.25,
+        0.5,
+        0.25
+       ],
+       "tol": 0.002
+      }
+     ]
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:emissiveColor",
+       "t": 2,
+       "approx": [
+        0,
+        1,
+        0
+       ],
+       "tol": 0.002
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "behaviour-scalar-transparency",
+   "lane": "behaviour",
+   "covers": [
+    "ScalarInterpolator"
+   ],
+   "asserts": [
+    {
+     "kind": "attr",
+     "type": "Shader",
+     "attr": "inputs:opacity",
+     "t": 0,
+     "approx": 1.0,
+     "tol": 0.0001
+    },
+    {
+     "kind": "attr",
+     "type": "Shader",
+     "attr": "inputs:opacity",
+     "t": 1,
+     "approx": 0.5,
+     "tol": 0.0001
+    },
+    {
+     "kind": "attr",
+     "type": "Shader",
+     "attr": "inputs:opacity",
+     "t": 2,
+     "approx": 0.0,
+     "tol": 0.0001
+    }
+   ]
+  },
+  {
+   "id": "behaviour-color-shared-material",
+   "lane": "behaviour",
+   "covers": [
+    "Appearance"
+   ],
+   "asserts": [
+    {
+     "kind": "count",
+     "api": "MaterialBindingAPI",
+     "min": 2
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:diffuseColor",
+       "t": 1,
+       "approx": [
+        1,
+        0,
+        1
+       ],
+       "tol": 0.002
+      }
+     ]
     }
    ]
   }

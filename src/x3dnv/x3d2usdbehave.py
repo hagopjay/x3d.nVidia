@@ -2,6 +2,11 @@
 
     PYTHONPATH=src:<pxr> python -m x3dnv.x3d2usdbehave SCENE.x3d OUT.usda --loom PATH_TO_x3d.loom [--fps 24] [--report R.json]
 
+Also: ColorInterpolator -> Material diffuseColor / PhysicalMaterial baseColor / *emissiveColor, and
+ScalarInterpolator -> transparency, baked onto a UsdShade Material (UsdPreviewSurface) per DEF'd X3D material, bound
+to every Shape that uses it (diffuse is mirrored to primvars:displayColor). Colours interpolate in HSV as X_ITE
+16.7.0 does (shorter hue path; a grey endpoint borrows the other hue).
+
 Three passes:
   1. pre    strip TimeSensor / *Interpolator / ROUTE (loom refuses them) and turn every USE into a placeholder
             Group carrying MetadataString x3d_USE, so loom writes the static scene;
@@ -28,6 +33,7 @@ import copy
 import importlib.util
 import json
 import math
+import re
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -35,6 +41,13 @@ from pathlib import Path
 import numpy as np
 
 BEHAVIOUR = ("TimeSensor", "ROUTE")
+MATERIALS = ("Material", "PhysicalMaterial", "UnlitMaterial")
+INTERPOLATORS = ("PositionInterpolator", "OrientationInterpolator", "ColorInterpolator", "ScalarInterpolator")
+# X3D material field -> UsdPreviewSurface input (colours); transparency is written as opacity = 1 - transparency
+MATERIAL_FIELDS = {"diffuseColor": "diffuseColor", "set_diffuseColor": "diffuseColor",
+                   "baseColor": "diffuseColor", "set_baseColor": "diffuseColor",
+                   "emissiveColor": "emissiveColor", "set_emissiveColor": "emissiveColor",
+                   "transparency": "opacity", "set_transparency": "opacity"}
 ANIMATED_FIELDS = {"translation": "translation", "set_translation": "translation", "rotation": "rotation",
                    "set_rotation": "rotation", "scale": "scale", "set_scale": "scale"}
 
@@ -56,6 +69,27 @@ def pre(root: ET.Element):
     """Return (static_root, behaviour) where behaviour lists the stripped nodes and ROUTEs, in document order."""
     root = copy.deepcopy(root)
     nodes, routes, uses = {}, [], []
+    defs = {e.get("DEF"): e for e in root.iter() if e.get("DEF")}
+    res = lambda e: defs.get(e.get("USE"), e) if e.get("USE") else e  # noqa: E731
+    # tag every Shape with its material's DEF (through USE), so pass 3 can bind a UsdShade material to its prim
+    for shape in [e for e in root.iter() if e.tag == "Shape"]:
+        app = next((res(c) for c in shape if c.tag == "Appearance"), None)
+        mat = next((res(c) for c in app if c.tag in MATERIALS), None) if app is not None else None
+        if mat is not None and mat.get("DEF"):
+            ET.SubElement(shape, "MetadataString", {"name": "x3d_material", "value": f'"{mat.get("DEF")}"'})
+    parents = {c: p for p in root.iter() for c in p}
+    # a USE inside a Shape or Appearance (shared appearance, material, geometry) has no prim of its own in USD:
+    # copy the DEF'd node in place; the Shape tag above keeps the link to the shared material
+    for e in list(root.iter()):
+        if e.get("USE") and parents.get(e) is not None and parents[e].tag in ("Shape", "Appearance") \
+                and e.get("USE") in defs:
+            c = copy.deepcopy(defs[e.get("USE")])
+            c.attrib.pop("DEF", None)
+            if e.get("containerField"):
+                c.set("containerField", e.get("containerField"))
+            p = parents[e]
+            p.insert(list(p).index(e), c)
+            p.remove(e)
     parents = {c: p for p in root.iter() for c in p}
     n_use = 0
     for e in list(root.iter()):
@@ -118,7 +152,7 @@ def trs(t, q, s):
 def interp(tag, a, frac):
     keys = _f(a.get("key"), default=[])
     kv = _f(a.get("keyValue"), default=[])
-    width = 4 if tag == "OrientationInterpolator" else 3
+    width = {"OrientationInterpolator": 4, "ScalarInterpolator": 1}.get(tag, 3)
     vals = [kv[i:i + width] for i in range(0, len(kv), width)]
     if not keys or len(vals) != len(keys):
         raise ValueError(f"{tag}: {len(keys)} keys vs {len(vals)} values")
@@ -136,7 +170,58 @@ def interp(tag, a, frac):
         v0, v1 = vals[i], vals[i + 1]
     if tag == "OrientationInterpolator":
         return ("q", slerp(quat_from_aa(v0), quat_from_aa(v1), u))
+    if tag == "ColorInterpolator":
+        return ("c", hsv_lerp(v0, v1, u))
+    if tag == "ScalarInterpolator":
+        return ("s", v0[0] + u * (v1[0] - v0[0]))
     return ("v", np.array(v0) + u * (np.array(v1) - np.array(v0)))
+
+
+def rgb_to_hsv(c):
+    """X_ITE 16.7.0 Color3.getHSV: h in radians [0, 2 pi), s and v in [0, 1]; grey has h = s = 0."""
+    r, g, b = c
+    mx, mn = max(c), min(c)
+    d = mx - mn
+    if mx == 0 or d == 0:
+        return [0.0, 0.0, mx]
+    if r == mx:
+        h = (g - b) / d
+    elif g == mx:
+        h = 2 + (b - r) / d
+    else:
+        h = 4 + (r - g) / d
+    h *= math.pi / 3
+    return [h + 2 * math.pi if h < 0 else h, d / mx, mx]
+
+
+def hsv_to_rgb(h, s, v):
+    s, v = max(s, 0.0), max(v, 0.0)
+    if s == 0:
+        return [v, v, v]
+    h = (h / (math.pi / 3)) % 6
+    i = int(math.floor(h))
+    f = h - i
+    p, q, t = v * (1 - s), v * (1 - s * f), v * (1 - s * (1 - f))
+    return [(v, t, p), (q, v, p), (p, v, t), (p, q, v), (t, p, v), (v, p, q)][i]
+
+
+def hsv_lerp(c0, c1, u):
+    """X3D ColorInterpolator interpolates in HSV (X3D Interpolation component). Like X_ITE 16.7.0 Color3.lerp, the hue
+    takes the shorter way round, and a grey endpoint borrows the other endpoint's hue."""
+    ha, sa, va = rgb_to_hsv(c0)
+    hb, sb, vb = rgb_to_hsv(c1)
+    if sa == 0:
+        ha = hb
+    if sb == 0:
+        hb = ha
+    rng = abs(hb - ha)
+    if rng <= math.pi:
+        h = ha + u * (hb - ha)
+    else:
+        step = (2 * math.pi - rng) * u
+        h = ha - step if ha < hb else ha + step
+        h = h + 2 * math.pi if h < 0 else (h - 2 * math.pi if h > 2 * math.pi else h)
+    return hsv_to_rgb(h, sa + u * (sb - sa), va + u * (vb - va))
 
 
 # --------------------------------------------------------------------------- pass 3
@@ -152,27 +237,38 @@ def chains(nodes, routes, defs):
     """The bakeable chains: TimeSensor.fraction_changed -> Position|OrientationInterpolator.set_fraction, whose
     value_changed reaches Transform.set_translation|set_rotation|set_scale.
 
-    Returns (fraction_of {interp DEF: TimeSensor DEF}, tracks {Transform DEF: {field: interp DEF}}, used route indices).
-    A fraction ROUTE counts as used only when its interpolator drives at least one Transform field."""
+    Also ColorInterpolator -> Material|PhysicalMaterial|UnlitMaterial colour fields, and ScalarInterpolator ->
+    transparency (written as opacity).
+
+    Returns (fraction_of {interp DEF: TimeSensor DEF}, tracks {Transform DEF: {field: interp DEF}}, used route indices,
+    mtracks {material DEF: {UsdPreviewSurface input: interp DEF}}).
+    A fraction ROUTE counts as used only when its interpolator drives at least one baked field."""
     fraction_of, frac_route = {}, {}
     for i, r in enumerate(routes):
         fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
         if nodes.get(fn, ("",))[0] == "TimeSensor" and ff == "fraction_changed" and \
-                nodes.get(tn, ("",))[0] in ("PositionInterpolator", "OrientationInterpolator") and \
-                tf in ("set_fraction", "fraction"):
+                nodes.get(tn, ("",))[0] in INTERPOLATORS and tf in ("set_fraction", "fraction"):
             fraction_of[tn] = fn
             frac_route.setdefault(tn, []).append(i)
-    tracks, used = {}, set()
+    tracks, mtracks, used = {}, {}, set()
     for i, r in enumerate(routes):
         fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
-        if fn in fraction_of and ff in ("value_changed", "value") and tf in ANIMATED_FIELDS and \
-                defs.get(tn) is not None and defs[tn].tag == "Transform":
+        if fn not in fraction_of or ff not in ("value_changed", "value") or defs.get(tn) is None:
+            continue
+        itag, ttag = nodes[fn][0], defs[tn].tag
+        if ttag == "Transform" and tf in ANIMATED_FIELDS and itag in ("PositionInterpolator", "OrientationInterpolator"):
             tracks.setdefault(tn, {})[ANIMATED_FIELDS[tf]] = fn
-            used.add(i)
-            used.update(frac_route[fn])
-    driving = {i for f in tracks.values() for i in f.values()}
+        elif ttag in MATERIALS and tf in MATERIAL_FIELDS and \
+                (itag == "ColorInterpolator") == (MATERIAL_FIELDS[tf] != "opacity") and \
+                itag in ("ColorInterpolator", "ScalarInterpolator"):
+            mtracks.setdefault(tn, {})[MATERIAL_FIELDS[tf]] = fn
+        else:
+            continue
+        used.add(i)
+        used.update(frac_route[fn])
+    driving = {i for f in list(tracks.values()) + list(mtracks.values()) for i in f.values()}
     fraction_of = {k: v for k, v in fraction_of.items() if k in driving}
-    return fraction_of, tracks, used
+    return fraction_of, tracks, used, mtracks
 
 
 def _prim_by_def(stage, name):
@@ -185,8 +281,37 @@ def _prim_by_def(stage, name):
     return None
 
 
+def _write_material(stage, mdef, e):
+    """UsdShade Material + UsdPreviewSurface for one X3D material node, with its static values (X3D defaults).
+    Colours are written as X3D gives them; X3D 4.0 does not declare a colour space for them."""
+    from pxr import Gf, Sdf, UsdShade
+    from_x3d = lambda k, d: _f(e.get(k), 3, d)  # noqa: E731
+    looks = stage.DefinePrim("/World/Looks", "Scope")
+    name = re.sub(r"[^A-Za-z0-9_]", "_", mdef)
+    name = "_" + name if name[0].isdigit() else name
+    mat = UsdShade.Material.Define(stage, looks.GetPath().AppendChild(name))
+    mat.GetPrim().SetCustomDataByKey("x3d_node", e.tag)
+    mat.GetPrim().SetCustomDataByKey("x3d_DEF", mdef)
+    sh = UsdShade.Shader.Define(stage, mat.GetPath().AppendChild("Surface"))
+    sh.CreateIdAttr("UsdPreviewSurface")
+    if e.tag == "PhysicalMaterial":
+        diffuse = from_x3d("baseColor", [1, 1, 1])
+        sh.CreateInput("metallic", Sdf.ValueTypeNames.Float).Set(float(_f(e.get("metallic"), 1, [1])[0]))
+        sh.CreateInput("roughness", Sdf.ValueTypeNames.Float).Set(float(_f(e.get("roughness"), 1, [1])[0]))
+    elif e.tag == "UnlitMaterial":
+        diffuse = [0, 0, 0]
+    else:
+        diffuse = from_x3d("diffuseColor", [0.8, 0.8, 0.8])
+    emissive = from_x3d("emissiveColor", [1, 1, 1] if e.tag == "UnlitMaterial" else [0, 0, 0])
+    sh.CreateInput("diffuseColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*diffuse))
+    sh.CreateInput("emissiveColor", Sdf.ValueTypeNames.Color3f).Set(Gf.Vec3f(*emissive))
+    sh.CreateInput("opacity", Sdf.ValueTypeNames.Float).Set(1.0 - float(_f(e.get("transparency"), 1, [0])[0]))
+    mat.CreateSurfaceOutput().ConnectToSource(sh.ConnectableAPI(), "surface")
+    return mat, sh
+
+
 def post(stage, src_root, beh, fps):
-    from pxr import Gf, UsdGeom, Vt
+    from pxr import Gf, Sdf, UsdGeom, UsdShade, Vt
     report = {"instances": 0, "animated": [], "lost": [], "timeSensors": []}
 
     # (a) instancing
@@ -206,10 +331,26 @@ def post(stage, src_root, beh, fps):
         inst.SetInstanceable(True)
         report["instances"] += 1
 
+    # (a2) materials: a UsdShade Material with a UsdPreviewSurface per DEF'd X3D material, bound to its Shapes
+    defs = {e.get("DEF"): e for e in src_root.iter() if e.get("DEF")}
+    shaders, bound = {}, {}
+    for p in list(stage.Traverse()):
+        at = p.GetAttribute("x3d:meta:x3d_material")
+        if not at:
+            continue
+        mdef = list(at.Get())[0]
+        p.RemoveProperty(at.GetName())
+        p.SetCustomDataByKey("x3d_material", mdef)
+        if mdef not in shaders and defs.get(mdef) is not None:
+            shaders[mdef] = _write_material(stage, mdef, defs[mdef])
+        if mdef in shaders:
+            UsdShade.MaterialBindingAPI.Apply(p).Bind(shaders[mdef][0])
+            bound.setdefault(mdef, []).append(p)
+    report["materials"] = len(shaders)
+
     # (b) behaviour: resolve chains
     nodes, routes = beh["nodes"], beh["routes"]
-    defs = {e.get("DEF"): e for e in src_root.iter() if e.get("DEF")}
-    fraction_of, tracks, used = chains(nodes, routes, defs)
+    fraction_of, tracks, used, mtracks = chains(nodes, routes, defs)
     for i, r in enumerate(routes):
         if i not in used:
             report["lost"].append({"node": "ROUTE", "what": f"{r.get('fromNode')}.{r.get('fromField')} -> "
@@ -221,13 +362,40 @@ def post(stage, src_root, beh, fps):
             if float(a.get("startTime", 0) or 0) or a.get("stopTime") not in (None, "0", "0.0"):
                 report["lost"].append({"node": "TimeSensor", "DEF": name, "what": "startTime/stopTime not baked"})
             report["timeSensors"].append(row)
-        elif tag not in ("PositionInterpolator", "OrientationInterpolator") or name not in fraction_of:
+        elif tag not in INTERPOLATORS or name not in fraction_of:
             report["lost"].append({"node": tag, "DEF": name, "what": "not part of a bakeable chain"})
 
-    if tracks:
+    end = 0
+    if tracks or mtracks:
         stage.SetTimeCodesPerSecond(fps)
         stage.SetStartTimeCode(0)
-        end = 0
+    for mdef, fields in mtracks.items():
+        if mdef not in shaders:
+            report["lost"].append({"node": defs[mdef].tag, "DEF": mdef,
+                                   "what": "animated material on no converted Shape"})
+            continue
+        shader = shaders[mdef][1]
+        cyc = max(float(nodes[fraction_of[i]][1].get("cycleInterval", 1)) for i in fields.values())
+        frames = max(1, int(round(cyc * fps)))
+        end = max(end, frames)
+        for inp, idef in fields.items():
+            c = float(nodes[fraction_of[idef]][1].get("cycleInterval", 1))
+            colour = inp != "opacity"
+            a = shader.GetInput(inp) or shader.CreateInput(
+                inp, Sdf.ValueTypeNames.Color3f if colour else Sdf.ValueTypeNames.Float)
+            dc = [UsdGeom.Gprim(p).GetDisplayColorAttr() for p in bound.get(mdef, [])] \
+                if inp == "diffuseColor" else []
+            for f in range(frames + 1):
+                kind, v = interp(nodes[idef][0], nodes[idef][1], min(1.0, (f / fps) / c))
+                if colour:
+                    a.Set(Gf.Vec3f(*[float(x) for x in v]), f)
+                    for d in dc:
+                        d.Set(Vt.Vec3fArray([Gf.Vec3f(*[float(x) for x in v])]), f)
+                else:
+                    a.Set(float(1.0 - v), f)      # X3D transparency -> USD opacity
+        report["animated"].append({"DEF": mdef, "fields": sorted(fields), "frames": frames + 1})
+
+    if tracks:
         for tdef, fields in tracks.items():
             e = defs[tdef]
             if any(e.get(k) for k in ("center", "scaleOrientation")):
@@ -261,6 +429,7 @@ def post(stage, src_root, beh, fps):
                 m = trs(t, q, s)
                 op.Set(Gf.Matrix4d(*m.T.flatten().tolist()), f)
             report["animated"].append({"DEF": tdef, "fields": sorted(fields), "frames": frames + 1})
+    if tracks or mtracks:
         stage.SetEndTimeCode(end)
     layer = stage.GetRootLayer()
     cld = dict(layer.customLayerData or {})
