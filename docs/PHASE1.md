@@ -47,7 +47,7 @@ Phase 1 is the cheapest move, and the later phases build on it. Phase 2 is the O
 | D1 | Pinned node universe | `spec/x3d-node-index.json` | 4.0 IS and 4.1 CD node lists, with URLs and sha256 (259 → 266; 4.1 adds 7) |
 | D2 | Mapping spec | `spec/mapping.json` → `docs/X3D-USD-MAPPING.md` (generated) | Every one of the 266 nodes has a row: mapped / lost / out of scope / unmapped. Each mapped row names its USD target and the cases that measure it |
 | D3 | Conformance pack | `conformance/cases.json`, `conformance/cases/*.x3d`, `src/x3dnv/usdconf.py` | Assertions are translator-neutral: prim types, API schemas, attribute values, stage units, and a world bounding box that is independent of up axis. Any translator runs through `--cmd "… {in} {out}"` |
-| D4 | Reference receipt | `receipts/usdconf-<date>-reference.json` | Every case run with the reference converters, with pass/fail per assertion. A lane that cannot run (missing dependency) is recorded as `null`, never as a pass |
+| D4 | Reference receipt (done 1 Dec: 13/13 pass, DoubleAxisHinge probe lost) | `receipts/usdconf-<date>-reference.json` | Every case run with the reference converters, with pass/fail per assertion. A lane that cannot run (missing dependency) is recorded as `null`, never as a pass |
 | D5 | Gap ledger | `docs/X3D-USD-GAPS.md` | The 38 "feature X3D 4.0 lacks" rules (x3d_mcp parity) grouped into candidate additions (new node / new field / profile metadata), checked against the 7 nodes 4.1 already adds |
 | D6 | Outreach draft | `docs/outreach/dream-lab-draft.md` | Written, **not sent** (needs the owner's yes) |
 
