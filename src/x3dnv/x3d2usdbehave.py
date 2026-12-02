@@ -43,6 +43,9 @@ import numpy as np
 BEHAVIOUR = ("TimeSensor", "ROUTE")
 MATERIALS = ("Material", "PhysicalMaterial", "UnlitMaterial")
 INTERPOLATORS = ("PositionInterpolator", "OrientationInterpolator", "ColorInterpolator", "ScalarInterpolator")
+SEQUENCERS = ("BooleanSequencer", "IntegerSequencer")
+FRACTION_TARGETS = INTERPOLATORS + SEQUENCERS
+VISIBLE_TARGETS = ("Transform", "Group", "Shape", "Switch")
 # X3D material field -> UsdPreviewSurface input (colours); transparency is written as opacity = 1 - transparency
 MATERIAL_FIELDS = {"diffuseColor": "diffuseColor", "set_diffuseColor": "diffuseColor",
                    "baseColor": "diffuseColor", "set_baseColor": "diffuseColor",
@@ -60,7 +63,7 @@ def _f(s, n=None, default=None):
 
 
 def _is_behaviour(tag):
-    return tag in BEHAVIOUR or tag.endswith("Interpolator")
+    return tag in BEHAVIOUR or tag.endswith(("Interpolator", "Sequencer"))
 
 
 # --------------------------------------------------------------------------- pass 1
@@ -90,6 +93,21 @@ def pre(root: ET.Element):
             p = parents[e]
             p.insert(list(p).index(e), c)
             p.remove(e)
+    # Switch -> Group whose children are each wrapped in a Group "<DEF>__choice<i>"; pass 3 shows only whichChoice
+    switches = {}
+    for sw in [e for e in root.iter() if e.tag == "Switch" and not e.get("USE")]:
+        name = sw.get("DEF") or f"__switch{len(switches)}"
+        kids = [c for c in sw if not c.tag.startswith("Metadata") and not _is_behaviour(c.tag)]
+        switches[name] = (int(float(sw.get("whichChoice", "-1"))), len(kids))
+        sw.tag = "Group"
+        sw.set("DEF", name)
+        sw.attrib.pop("whichChoice", None)
+        for i, c in enumerate(kids):
+            g = ET.Element("Group", {"DEF": f"{name}__choice{i}"})
+            k = list(sw).index(c)
+            sw.remove(c)
+            g.append(c)
+            sw.insert(k, g)
     parents = {c: p for p in root.iter() for c in p}
     n_use = 0
     for e in list(root.iter()):
@@ -108,7 +126,7 @@ def pre(root: ET.Element):
             p.insert(list(p).index(e), ph)
             p.remove(e)
             uses.append(target)
-    return root, {"nodes": nodes, "routes": routes, "uses": uses}
+    return root, {"nodes": nodes, "routes": routes, "uses": uses, "switches": switches}
 
 
 # --------------------------------------------------------------------------- maths
@@ -177,6 +195,18 @@ def interp(tag, a, frac):
     return ("v", np.array(v0) + u * (np.array(v1) - np.array(v0)))
 
 
+def seq_value(tag, a, frac):
+    """Boolean/IntegerSequencer: a step function, keyValue[i] for key[i] <= fraction < key[i+1] (first value before
+    the first key, last value from the last key on)."""
+    keys = _f(a.get("key"), default=[])
+    raw = (a.get("keyValue") or "").replace(",", " ").split()
+    vals = [w.lower() == "true" for w in raw] if tag == "BooleanSequencer" else [int(float(w)) for w in raw]
+    if not keys or len(vals) != len(keys):
+        raise ValueError(f"{tag}: {len(keys)} keys vs {len(vals)} values")
+    i = max([j for j in range(len(keys)) if keys[j] <= frac] or [0])
+    return vals[i]
+
+
 def rgb_to_hsv(c):
     """X_ITE 16.7.0 Color3.getHSV: h in radians [0, 2 pi), s and v in [0, 1]; grey has h = s = 0."""
     r, g, b = c
@@ -241,16 +271,17 @@ def chains(nodes, routes, defs):
     transparency (written as opacity).
 
     Returns (fraction_of {interp DEF: TimeSensor DEF}, tracks {Transform DEF: {field: interp DEF}}, used route indices,
-    mtracks {material DEF: {UsdPreviewSurface input: interp DEF}}).
+    mtracks {material DEF: {UsdPreviewSurface input: interp DEF}},
+    vtracks {node DEF: ("visible" | "whichChoice", sequencer DEF)}).
     A fraction ROUTE counts as used only when its interpolator drives at least one baked field."""
     fraction_of, frac_route = {}, {}
     for i, r in enumerate(routes):
         fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
         if nodes.get(fn, ("",))[0] == "TimeSensor" and ff == "fraction_changed" and \
-                nodes.get(tn, ("",))[0] in INTERPOLATORS and tf in ("set_fraction", "fraction"):
+                nodes.get(tn, ("",))[0] in FRACTION_TARGETS and tf in ("set_fraction", "fraction"):
             fraction_of[tn] = fn
             frac_route.setdefault(tn, []).append(i)
-    tracks, mtracks, used = {}, {}, set()
+    tracks, mtracks, vtracks, used = {}, {}, {}, set()
     for i, r in enumerate(routes):
         fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
         if fn not in fraction_of or ff not in ("value_changed", "value") or defs.get(tn) is None:
@@ -262,13 +293,18 @@ def chains(nodes, routes, defs):
                 (itag == "ColorInterpolator") == (MATERIAL_FIELDS[tf] != "opacity") and \
                 itag in ("ColorInterpolator", "ScalarInterpolator"):
             mtracks.setdefault(tn, {})[MATERIAL_FIELDS[tf]] = fn
+        elif itag == "BooleanSequencer" and tf in ("visible", "set_visible") and ttag in VISIBLE_TARGETS:
+            vtracks[tn] = ("visible", fn)
+        elif itag == "IntegerSequencer" and tf in ("whichChoice", "set_whichChoice") and ttag == "Switch":
+            vtracks[tn] = ("whichChoice", fn)
         else:
             continue
         used.add(i)
         used.update(frac_route[fn])
     driving = {i for f in list(tracks.values()) + list(mtracks.values()) for i in f.values()}
+    driving |= {s for _, s in vtracks.values()}
     fraction_of = {k: v for k, v in fraction_of.items() if k in driving}
-    return fraction_of, tracks, used, mtracks
+    return fraction_of, tracks, used, mtracks, vtracks
 
 
 def _prim_by_def(stage, name):
@@ -350,7 +386,7 @@ def post(stage, src_root, beh, fps):
 
     # (b) behaviour: resolve chains
     nodes, routes = beh["nodes"], beh["routes"]
-    fraction_of, tracks, used, mtracks = chains(nodes, routes, defs)
+    fraction_of, tracks, used, mtracks, vtracks = chains(nodes, routes, defs)
     for i, r in enumerate(routes):
         if i not in used:
             report["lost"].append({"node": "ROUTE", "what": f"{r.get('fromNode')}.{r.get('fromField')} -> "
@@ -362,11 +398,28 @@ def post(stage, src_root, beh, fps):
             if float(a.get("startTime", 0) or 0) or a.get("stopTime") not in (None, "0", "0.0"):
                 report["lost"].append({"node": "TimeSensor", "DEF": name, "what": "startTime/stopTime not baked"})
             report["timeSensors"].append(row)
-        elif tag not in INTERPOLATORS or name not in fraction_of:
+        elif tag not in FRACTION_TARGETS or name not in fraction_of:
             report["lost"].append({"node": tag, "DEF": name, "what": "not part of a bakeable chain"})
 
     end = 0
-    if tracks or mtracks:
+    # static visibility: X3D visible FALSE, and each Switch's whichChoice
+    vis = lambda p, on, f=None: UsdGeom.Imageable(p).CreateVisibilityAttr().Set(  # noqa: E731
+        UsdGeom.Tokens.inherited if on else UsdGeom.Tokens.invisible, *([] if f is None else [f]))
+    for e in src_root.iter():
+        if e.get("DEF") and (e.get("visible") or "").lower() == "false" and e.tag in VISIBLE_TARGETS:
+            p = _prim_by_def(stage, e.get("DEF"))
+            if p is not None:
+                vis(p, False)
+    choice = {}
+    for sw, (wc, n) in beh["switches"].items():
+        choice[sw] = [_prim_by_def(stage, f"{sw}__choice{i}") for i in range(n)]
+        for i, p in enumerate(choice[sw]):
+            if p is not None:
+                p.SetCustomDataByKey("x3d_node", "Switch choice")
+                vis(p, i == wc)
+    report["switches"] = len(choice)
+
+    if tracks or mtracks or vtracks:
         stage.SetTimeCodesPerSecond(fps)
         stage.SetStartTimeCode(0)
     for mdef, fields in mtracks.items():
@@ -429,7 +482,20 @@ def post(stage, src_root, beh, fps):
                 m = trs(t, q, s)
                 op.Set(Gf.Matrix4d(*m.T.flatten().tolist()), f)
             report["animated"].append({"DEF": tdef, "fields": sorted(fields), "frames": frames + 1})
-    if tracks or mtracks:
+    for tdef, (kind, sdef) in vtracks.items():
+        c = float(nodes[fraction_of[sdef]][1].get("cycleInterval", 1))
+        frames = max(1, int(round(c * fps)))
+        end = max(end, frames)
+        targets = [_prim_by_def(stage, tdef)] if kind == "visible" else choice.get(tdef, [])
+        if not targets or any(p is None for p in targets):
+            report["lost"].append({"node": defs[tdef].tag, "DEF": tdef, "what": f"{kind} target not in the stage"})
+            continue
+        for f in range(frames + 1):
+            v = seq_value(nodes[sdef][0], nodes[sdef][1], min(1.0, (f / fps) / c))
+            for i, p in enumerate(targets):
+                vis(p, bool(v) if kind == "visible" else i == v, f)
+        report["animated"].append({"DEF": tdef, "fields": [kind], "frames": frames + 1})
+    if tracks or mtracks or vtracks:
         stage.SetEndTimeCode(end)
     layer = stage.GetRootLayer()
     cld = dict(layer.customLayerData or {})

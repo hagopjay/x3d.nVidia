@@ -1,6 +1,6 @@
 {
  "schema": "x3dnv.usdconf/0.1",
- "about": "Translator-neutral checks of an X3D -> OpenUSD translator. Each case is one X3D file in cases/. Assertions read only USD facts (prim types, applied API schemas, attribute values, stage metadata, the world bounding box), never prim names or paths, so any translator can be graded. 'bbox' compares sizes in X3D's frame: the extent along the stage's declared upAxis must equal the X3D Y size, and the other two (sorted) must equal X3D X and Z (sorted). A 'probe' case never fails: it records whether the translator carried the node ('carried') or not ('lost'). 'center_at' samples the stage at t seconds (startTimeCode + t * timeCodesPerSecond) and checks the world bounding-box centre along X3D's x axis, which is x in both Y-up and Z-up conversions. An 'attr' assertion with 't' reads the attribute at that time (seconds).",
+ "about": "Translator-neutral checks of an X3D -> OpenUSD translator. Each case is one X3D file in cases/. Assertions read only USD facts (prim types, applied API schemas, attribute values, stage metadata, the world bounding box), never prim names or paths, so any translator can be graded. 'bbox' compares sizes in X3D's frame: the extent along the stage's declared upAxis must equal the X3D Y size, and the other two (sorted) must equal X3D X and Z (sorted). A 'probe' case never fails: it records whether the translator carried the node ('carried') or not ('lost'). 'center_at' samples the stage at t seconds (startTimeCode + t * timeCodesPerSecond) and checks the world bounding-box centre along X3D's x axis, which is x in both Y-up and Z-up conversions. An 'attr' assertion with 't' reads the attribute at that time (seconds). 'visible_at' counts gprims whose computed visibility is not invisible at t (and the x centre of their bounds).",
  "cases": [
   {
    "id": "scene-transform-its",
@@ -706,6 +706,74 @@
        "tol": 0.002
       }
      ]
+    }
+   ]
+  },
+  {
+   "id": "behaviour-boolean-sequencer-visible",
+   "lane": "behaviour",
+   "covers": [
+    "BooleanSequencer"
+   ],
+   "asserts": [
+    {
+     "kind": "visible_at",
+     "t": 0,
+     "count": 2
+    },
+    {
+     "kind": "visible_at",
+     "t": 0.5,
+     "count": 2
+    },
+    {
+     "kind": "visible_at",
+     "t": 1.5,
+     "count": 1,
+     "center_x": 3.5
+    }
+   ]
+  },
+  {
+   "id": "behaviour-integer-sequencer-switch",
+   "lane": "behaviour",
+   "covers": [
+    "IntegerSequencer",
+    "Switch"
+   ],
+   "asserts": [
+    {
+     "kind": "visible_at",
+     "t": 0,
+     "count": 1,
+     "center_x": 0.5
+    },
+    {
+     "kind": "visible_at",
+     "t": 1,
+     "count": 1,
+     "center_x": 3.5
+    },
+    {
+     "kind": "visible_at",
+     "t": 1.8,
+     "count": 1,
+     "center_x": 6.5
+    }
+   ]
+  },
+  {
+   "id": "behaviour-switch-static",
+   "lane": "behaviour",
+   "covers": [
+    "Switch"
+   ],
+   "asserts": [
+    {
+     "kind": "visible_at",
+     "t": 0,
+     "count": 1,
+     "center_x": 3.5
     }
    ]
   }

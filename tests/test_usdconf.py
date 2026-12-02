@@ -155,3 +155,25 @@ def test_colour_case_rejects_rgb_blend(tmp_path):
                 if c["id"] == "behaviour-color-diffuse-hsv")
     ok = [usdconf.check(st, x)[0] for x in case["asserts"]]
     assert ok == [True, False, True]
+
+
+def test_sequencer_is_a_step_function():
+    from x3dnv.x3d2usdbehave import seq_value
+    a = {"key": "0 0.3333 0.6667", "keyValue": "0 1 2"}
+    assert [seq_value("IntegerSequencer", a, f) for f in (0, 0.3332, 0.3333, 0.66, 0.6667, 1)] == [0, 0, 1, 1, 2, 2]
+    b = {"key": "0.2 0.5", "keyValue": "true false"}
+    assert [seq_value("BooleanSequencer", b, f) for f in (0, 0.2, 0.49, 0.5, 1)] == [True, True, True, False, False]
+
+
+def test_visible_at_rejects_a_switch_written_with_every_choice_visible(tmp_path):
+    # negative control: a writer that turns Switch into a plain Group shows all three choices
+    st = Usd.Stage.CreateNew(str(tmp_path / "allvis.usda"))
+    for i, x in enumerate((0, 3, 6)):
+        m = UsdGeom.Mesh.Define(st, f"/World/Sw/C{i}")
+        m.CreatePointsAttr([Gf.Vec3f(x, 0, 0), Gf.Vec3f(x + 1, 0, 0), Gf.Vec3f(x, 1, 0)])
+        m.CreateFaceVertexCountsAttr([3])
+        m.CreateFaceVertexIndicesAttr([0, 1, 2])
+    case = next(c for c in json.loads((ROOT / "conformance/cases.json").read_text())["cases"]
+                if c["id"] == "behaviour-switch-static")
+    ok, why = usdconf.check(st, case["asserts"][0])
+    assert not ok and why.startswith("3 visible"), why

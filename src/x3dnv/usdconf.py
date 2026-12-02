@@ -144,7 +144,7 @@ def _value_anywhere(stage, value):
 
 
 def check(stage, a) -> tuple[bool, str]:
-    from pxr import Usd, UsdGeom
+    from pxr import Gf, Usd, UsdGeom
     k = a["kind"]
     if k == "count":
         n = sum(1 for _ in _prims(stage, a))
@@ -204,6 +204,21 @@ def check(stage, a) -> tuple[bool, str]:
             return False, "empty bounds"
         cx = float(r.GetMidpoint()[0])
         return math.isclose(cx, a["x"], abs_tol=a.get("tol", 1e-3)), f"centre x {cx:.5f} at time code {tc:g}"
+    if k == "visible_at":
+        # gprims whose computed visibility is not 'invisible' at t seconds: how many, and the x centre of their bounds
+        tc = Usd.TimeCode(stage.GetStartTimeCode() + a["t"] * stage.GetTimeCodesPerSecond())
+        cache = UsdGeom.BBoxCache(tc, [UsdGeom.Tokens.default_], useExtentsHint=False)
+        seen = [p for p in stage.Traverse(Usd.TraverseInstanceProxies()) if p.IsA(UsdGeom.Gprim)
+                and UsdGeom.Imageable(p).ComputeVisibility(tc) != UsdGeom.Tokens.invisible]
+        ok = len(seen) == a["count"]
+        cx = None
+        if seen and "center_x" in a:
+            r = Gf.Range3d()
+            for p in seen:
+                r.UnionWith(cache.ComputeWorldBound(p).ComputeAlignedRange())
+            cx = float(r.GetMidpoint()[0])
+            ok = ok and math.isclose(cx, a["center_x"], abs_tol=a.get("tol", 1e-3))
+        return ok, f"{len(seen)} visible" + (f", centre x {cx:.4f}" if cx is not None else "")
     if k == "def_kept":
         d = a["def"]
         for p in stage.Traverse():

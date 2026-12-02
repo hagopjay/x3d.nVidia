@@ -37,14 +37,14 @@
  "files_unique": 828,
  "parse_errors": 1,
  "files_with_routes": 222,
- "files_fully_baked": 81,
- "files_with_any_baked": 158,
+ "files_fully_baked": 91,
+ "files_with_any_baked": 168,
  "files_with_use": 94,
  "routes": 13521,
  "classes": {
-  "baked": 8928,
-  "keyframe-next": 1887,
+  "baked": 9660,
   "physics": 1644,
+  "keyframe-next": 1155,
   "event-logic": 395,
   "sensor": 343,
   "follower": 181,
@@ -56,16 +56,16 @@
   "behaviour-gallery": {
    "sensor": 238,
    "event-logic": 329,
-   "baked": 2621,
-   "keyframe-next": 504,
+   "baked": 3017,
+   "keyframe-next": 108,
    "clock": 43,
    "follower": 177,
    "script": 7,
    "other": 15
   },
   "x3d.demo": {
-   "baked": 6232,
-   "keyframe-next": 1320,
+   "baked": 6556,
+   "keyframe-next": 996,
    "clock": 40,
    "sensor": 100,
    "event-logic": 54,
@@ -81,17 +81,17 @@
   },
   "x3d.poc": {
    "sensor": 5,
-   "keyframe-next": 62,
-   "baked": 63,
+   "keyframe-next": 50,
+   "baked": 75,
    "clock": 11,
    "event-logic": 12
   },
   "x3d.STEM": {}
  },
  "classes_without_5_largest": {
-  "baked": 6410,
-  "keyframe-next": 1599,
+  "baked": 6854,
   "physics": 1164,
+  "keyframe-next": 1155,
   "event-logic": 391,
   "sensor": 342,
   "follower": 181,
@@ -142,62 +142,12 @@
     318
    ],
    [
-    "ColorInterpolator.value_changed -> Material.set_diffuseColor",
-    202
-   ],
-   [
-    "OrientationInterpolator.value_changed -> Transform.rotation",
-    195
-   ]
-  ],
-  "keyframe-next": [
-   [
     "BooleanSequencer.value_changed -> Transform.visible",
     212
    ],
    [
-    "TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction",
-    209
-   ],
-   [
-    "OrientationInterpolator.value_changed -> HAnimJoint.set_rotation",
-    186
-   ],
-   [
-    "TimeSensor.fraction_changed -> BooleanSequencer.set_fraction",
-    183
-   ],
-   [
-    "TimeSensor.fraction_changed -> IntegerSequencer.set_fraction",
-    167
-   ],
-   [
-    "IntegerSequencer.value_changed -> Switch.set_whichChoice",
-    156
-   ],
-   [
-    "TimeSensor.fraction_changed -> PositionInterpolator.set_fraction",
-    85
-   ],
-   [
-    "TimeSensor.fraction_changed -> ScalarInterpolator.set_fraction",
-    62
-   ],
-   [
-    "ScalarInterpolator.value_changed -> SpotLight.set_intensity",
-    56
-   ],
-   [
-    "PositionInterpolator.value_changed -> HAnimJoint.set_translation",
-    54
-   ],
-   [
-    "TimeSensor.fraction_changed -> ComposedShader.uCycle",
-    42
-   ],
-   [
-    "TimeSensor.fraction_changed -> CoordinateInterpolator.set_fraction",
-    33
+    "ColorInterpolator.value_changed -> Material.set_diffuseColor",
+    202
    ]
   ],
   "physics": [
@@ -232,6 +182,56 @@
    [
     "CollisionSensor.isActive -> PointLight.set_on",
     1
+   ]
+  ],
+  "keyframe-next": [
+   [
+    "TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction",
+    209
+   ],
+   [
+    "OrientationInterpolator.value_changed -> HAnimJoint.set_rotation",
+    186
+   ],
+   [
+    "TimeSensor.fraction_changed -> PositionInterpolator.set_fraction",
+    85
+   ],
+   [
+    "TimeSensor.fraction_changed -> ScalarInterpolator.set_fraction",
+    62
+   ],
+   [
+    "ScalarInterpolator.value_changed -> SpotLight.set_intensity",
+    56
+   ],
+   [
+    "PositionInterpolator.value_changed -> HAnimJoint.set_translation",
+    54
+   ],
+   [
+    "TimeSensor.fraction_changed -> ComposedShader.uCycle",
+    42
+   ],
+   [
+    "TimeSensor.fraction_changed -> CoordinateInterpolator.set_fraction",
+    33
+   ],
+   [
+    "CoordinateInterpolator.value_changed -> Coordinate.set_point",
+    30
+   ],
+   [
+    "ScalarInterpolator.value_changed -> ScalarInterpolator.set_fraction",
+    18
+   ],
+   [
+    "TimeSensor.fraction_changed -> CoordinateInterpolator2D.set_fraction",
+    17
+   ],
+   [
+    "ScalarInterpolator.value_changed -> ComposedShader.phase",
+    16
    ]
   ],
   "event-logic": [
@@ -593,8 +593,8 @@
    "routes": 58,
    "uses": 0,
    "classes": {
-    "baked": 13,
-    "keyframe-next": 33,
+    "baked": 45,
+    "keyframe-next": 1,
     "sensor": 2,
     "follower": 10
    }
@@ -653,8 +653,7 @@
    "routes": 68,
    "uses": 0,
    "classes": {
-    "baked": 15,
-    "keyframe-next": 48,
+    "baked": 63,
     "sensor": 1,
     "event-logic": 4
    }
@@ -666,8 +665,8 @@
    "routes": 106,
    "uses": 0,
    "classes": {
-    "baked": 14,
-    "keyframe-next": 92
+    "baked": 102,
+    "keyframe-next": 4
    }
   },
   {
@@ -691,9 +690,9 @@
    "classes": {
     "sensor": 1,
     "event-logic": 5,
-    "keyframe-next": 62,
-    "baked": 56,
-    "clock": 1
+    "baked": 110,
+    "clock": 1,
+    "keyframe-next": 8
    }
   },
   {
@@ -705,8 +704,7 @@
    "classes": {
     "sensor": 1,
     "event-logic": 6,
-    "keyframe-next": 84,
-    "baked": 33,
+    "baked": 117,
     "clock": 14
    }
   },
@@ -757,8 +755,7 @@
     "sensor": 6,
     "event-logic": 63,
     "clock": 6,
-    "baked": 36,
-    "keyframe-next": 20
+    "baked": 56
    }
   },
   {
@@ -770,8 +767,7 @@
    "classes": {
     "sensor": 32,
     "event-logic": 128,
-    "baked": 104,
-    "keyframe-next": 48
+    "baked": 152
    }
   },
   {
@@ -781,8 +777,8 @@
    "routes": 228,
    "uses": 0,
    "classes": {
-    "baked": 198,
-    "keyframe-next": 18,
+    "baked": 214,
+    "keyframe-next": 2,
     "sensor": 4,
     "event-logic": 8
    }
@@ -958,7 +954,7 @@
    "uses": 0,
    "classes": {
     "sensor": 1,
-    "keyframe-next": 2,
+    "baked": 2,
     "other": 1
    }
   },
@@ -995,9 +991,9 @@
    "classes": {
     "sensor": 4,
     "event-logic": 7,
-    "keyframe-next": 7,
-    "baked": 8,
-    "follower": 14
+    "baked": 12,
+    "follower": 14,
+    "keyframe-next": 3
    }
   },
   {
@@ -2799,8 +2795,7 @@
    "routes": 556,
    "uses": 0,
    "classes": {
-    "baked": 268,
-    "keyframe-next": 288
+    "baked": 556
    }
   },
   {
@@ -5867,8 +5862,8 @@
    "routes": 187,
    "uses": 0,
    "classes": {
-    "keyframe-next": 80,
-    "baked": 106,
+    "keyframe-next": 78,
+    "baked": 108,
     "sensor": 1
    }
   },
@@ -6118,7 +6113,7 @@
    "routes": 6,
    "uses": 0,
    "classes": {
-    "keyframe-next": 6
+    "baked": 6
    }
   },
   {
@@ -6128,7 +6123,7 @@
    "routes": 6,
    "uses": 0,
    "classes": {
-    "keyframe-next": 6
+    "baked": 6
    }
   },
   {
@@ -6138,7 +6133,7 @@
    "routes": 6,
    "uses": 0,
    "classes": {
-    "keyframe-next": 6
+    "baked": 6
    }
   },
   {
@@ -6148,7 +6143,7 @@
    "routes": 6,
    "uses": 0,
    "classes": {
-    "keyframe-next": 6
+    "baked": 6
    }
   },
   {
@@ -6554,7 +6549,7 @@
    "routes": 2,
    "uses": 0,
    "classes": {
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -6564,7 +6559,7 @@
    "routes": 2,
    "uses": 0,
    "classes": {
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -6574,7 +6569,7 @@
    "routes": 2,
    "uses": 0,
    "classes": {
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -6584,7 +6579,7 @@
    "routes": 2,
    "uses": 0,
    "classes": {
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -7136,7 +7131,7 @@
    "routes": 2,
    "uses": 0,
    "classes": {
-    "keyframe-next": 2
+    "baked": 2
    }
   },
   {
@@ -7635,8 +7630,7 @@
    "routes": 22,
    "uses": 5,
    "classes": {
-    "baked": 8,
-    "keyframe-next": 12,
+    "baked": 20,
     "sensor": 2
    }
   },

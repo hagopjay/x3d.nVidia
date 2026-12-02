@@ -81,7 +81,7 @@ def census(root):
         if e.get("DEF") and e.get("DEF") not in defs:
             defs[e.get("DEF")] = e
     _, beh = pre(root)
-    fraction_of, tracks, used, _ = chains(beh["nodes"], beh["routes"], defs)
+    fraction_of, tracks, used, *_ = chains(beh["nodes"], beh["routes"], defs)
     rows = []
     for i, r in enumerate(beh["routes"]):
         fe, te = defs.get(r.get("fromNode")), defs.get(r.get("toNode"))

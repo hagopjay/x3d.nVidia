@@ -1,7 +1,7 @@
 {
  "schema": "x3dnv.usdconf-receipt/0.1",
  "name": "usdconf-20261202-reference",
- "date": "2026-12-02T15:38:23+00:00",
+ "date": "2026-12-02T15:49:57+00:00",
  "translator": "reference",
  "pack": "x3dnv.usdconf/0.1",
  "tools": {
@@ -10,7 +10,7 @@
   "pxr_from": "/Applications/Blender.app/Contents/Resources/5.3/python/lib/python3.13/site-packages/pxr"
  },
  "tally": {
-  "pass": 21,
+  "pass": 24,
   "lost": 2
  },
  "cases": [
@@ -1066,6 +1066,118 @@
     }
    ],
    "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"M\", \"fields\": [\"diffuseColor\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-boolean-sequencer-visible",
+   "lane": "behaviour",
+   "covers": [
+    "BooleanSequencer"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "visible_at",
+      "t": 0,
+      "count": 2
+     },
+     "ok": true,
+     "why": "2 visible",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "visible_at",
+      "t": 0.5,
+      "count": 2
+     },
+     "ok": true,
+     "why": "2 visible",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "visible_at",
+      "t": 1.5,
+      "count": 1,
+      "center_x": 3.5
+     },
+     "ok": true,
+     "why": "1 visible, centre x 3.5000",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"Blink\", \"fields\": [\"visible\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-integer-sequencer-switch",
+   "lane": "behaviour",
+   "covers": [
+    "IntegerSequencer",
+    "Switch"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "visible_at",
+      "t": 0,
+      "count": 1,
+      "center_x": 0.5
+     },
+     "ok": true,
+     "why": "1 visible, centre x 0.5000",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "visible_at",
+      "t": 1,
+      "count": 1,
+      "center_x": 3.5
+     },
+     "ok": true,
+     "why": "1 visible, centre x 3.5000",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "visible_at",
+      "t": 1.8,
+      "count": 1,
+      "center_x": 6.5
+     },
+     "ok": true,
+     "why": "1 visible, centre x 6.5000",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"Sw\", \"fields\": [\"whichChoice\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "behaviour-switch-static",
+   "lane": "behaviour",
+   "covers": [
+    "Switch"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "visible_at",
+      "t": 0,
+      "count": 1,
+      "center_x": 3.5
+     },
+     "ok": true,
+     "why": "1 visible, centre x 3.5000",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": []} 0 lost"
   }
  ]
 }

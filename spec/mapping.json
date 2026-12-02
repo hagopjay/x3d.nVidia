@@ -265,6 +265,21 @@
    "x3d": "UnlitMaterial",
    "lane": "behaviour",
    "usd": "`UsdPreviewSurface` with diffuseColor 0 and emissiveColor = X3D emissiveColor (when DEF'd)"
+  },
+  {
+   "x3d": "BooleanSequencer",
+   "lane": "behaviour",
+   "usd": "held `visibility` token samples (`inherited` / `invisible`) on the target Transform, Group, Shape or Switch, one per frame (a step function of time)"
+  },
+  {
+   "x3d": "IntegerSequencer",
+   "lane": "behaviour",
+   "usd": "to Switch.whichChoice: held `visibility` samples on each choice prim, only the chosen one `inherited`"
+  },
+  {
+   "x3d": "Switch",
+   "lane": "behaviour",
+   "usd": "`Xform` with one child `Xform` per choice (`<DEF>__choice<i>`); whichChoice as `visibility` (USD has no switch node; a variant set would lose the animation)"
   }
  ],
  "notes": [
