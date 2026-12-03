@@ -1,0 +1,7756 @@
+{
+ "schema": "x3dnv.behaviour-corpus/0.1",
+ "date": "2026-12-02",
+ "tool": "tools/behaviour_corpus.py (rules: x3d2usdbehave.chains)",
+ "sources": [
+  {
+   "name": "behaviour-gallery",
+   "repo": "hagopjay/x3d-blender-io",
+   "commit": "ddb004b",
+   "dir": "behaviour"
+  },
+  {
+   "name": "x3d.demo",
+   "repo": "hagopjay/x3d.demo",
+   "commit": "56bc1cc",
+   "dir": "demo-blenderizer"
+  },
+  {
+   "name": "physx-bridge",
+   "repo": "local",
+   "commit": "23caf7e",
+   "dir": "x3d-physx-bridge"
+  },
+  {
+   "name": "x3d.poc",
+   "repo": "hagopjay/x3d.poc",
+   "commit": "be52344",
+   "dir": "x3d.poc"
+  },
+  {
+   "name": "x3d.STEM",
+   "repo": "hagsmac/x3d.STEM",
+   "commit": "ad58aa9",
+   "dir": "x3d.STEM"
+  }
+ ],
+ "files_unique": 828,
+ "parse_errors": 1,
+ "files_with_routes": 221,
+ "files_fully_baked": 101,
+ "files_with_any_baked": 174,
+ "files_with_use": 80,
+ "routes": 13520,
+ "classes": {
+  "baked": 10272,
+  "physics": 1644,
+  "keyframe-next": 543,
+  "event-logic": 395,
+  "sensor": 343,
+  "follower": 181,
+  "clock": 94,
+  "script": 27,
+  "other": 21
+ },
+ "by_source": {
+  "behaviour-gallery": {
+   "sensor": 238,
+   "event-logic": 329,
+   "baked": 3028,
+   "keyframe-next": 97,
+   "clock": 43,
+   "follower": 177,
+   "script": 7,
+   "other": 15
+  },
+  "x3d.demo": {
+   "baked": 7147,
+   "clock": 40,
+   "sensor": 100,
+   "event-logic": 54,
+   "physics": 130,
+   "keyframe-next": 405,
+   "script": 20,
+   "other": 6,
+   "follower": 4
+  },
+  "physx-bridge": {
+   "physics": 1514,
+   "baked": 12,
+   "keyframe-next": 1
+  },
+  "x3d.poc": {
+   "sensor": 5,
+   "baked": 85,
+   "keyframe-next": 40,
+   "clock": 11,
+   "event-logic": 12
+  },
+  "x3d.STEM": {}
+ },
+ "classes_without_5_largest": {
+  "baked": 7466,
+  "physics": 1164,
+  "keyframe-next": 543,
+  "event-logic": 391,
+  "sensor": 342,
+  "follower": 181,
+  "clock": 94,
+  "script": 27,
+  "other": 21
+ },
+ "top_patterns": {
+  "baked": [
+   [
+    "TimeSensor.fraction_changed -> PositionInterpolator.set_fraction",
+    2595
+   ],
+   [
+    "PositionInterpolator.value_changed -> Transform.set_translation",
+    1609
+   ],
+   [
+    "TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction",
+    779
+   ],
+   [
+    "TimeSensor.fraction_changed -> ColorInterpolator.set_fraction",
+    626
+   ],
+   [
+    "PositionInterpolator.value_changed -> Transform.set_scale",
+    608
+   ],
+   [
+    "ColorInterpolator.value_changed -> PhysicalMaterial.emissiveColor",
+    532
+   ],
+   [
+    "ColorInterpolator.value_changed -> PhysicalMaterial.baseColor",
+    514
+   ],
+   [
+    "OrientationInterpolator.value_changed -> Transform.set_rotation",
+    478
+   ],
+   [
+    "PositionInterpolator.value_changed -> Transform.scale",
+    372
+   ],
+   [
+    "PositionInterpolator.value_changed -> Transform.translation",
+    318
+   ],
+   [
+    "BooleanSequencer.value_changed -> Transform.visible",
+    212
+   ],
+   [
+    "ColorInterpolator.value_changed -> Material.set_diffuseColor",
+    202
+   ]
+  ],
+  "physics": [
+   [
+    "RigidBody.position -> Transform.set_translation",
+    825
+   ],
+   [
+    "RigidBody.orientation -> Transform.set_rotation",
+    804
+   ],
+   [
+    "PositionInterpolator.value_changed -> RigidBody.set_position",
+    6
+   ],
+   [
+    "CollisionSensor.contacts -> RigidBodyCollection.set_contacts",
+    3
+   ],
+   [
+    "RigidBody.position_changed -> Transform.set_translation",
+    2
+   ],
+   [
+    "RigidBody.orientation_changed -> Transform.set_rotation",
+    2
+   ],
+   [
+    "OrientationInterpolator.value_changed -> RigidBody.set_orientation",
+    1
+   ],
+   [
+    "CollisionSensor.isActive -> PointLight.set_on",
+    1
+   ]
+  ],
+  "keyframe-next": [
+   [
+    "TimeSensor.fraction_changed -> ComposedShader.uCycle",
+    42
+   ],
+   [
+    "TimeSensor.fraction_changed -> CoordinateInterpolator.set_fraction",
+    33
+   ],
+   [
+    "CoordinateInterpolator.value_changed -> Coordinate.set_point",
+    30
+   ],
+   [
+    "TimeSensor.fraction_changed -> PositionInterpolator.set_fraction",
+    29
+   ],
+   [
+    "TimeSensor.fraction_changed -> OrientationInterpolator.set_fraction",
+    22
+   ],
+   [
+    "TimeSensor.fraction_changed -> ScalarInterpolator.set_fraction",
+    21
+   ],
+   [
+    "ScalarInterpolator.value_changed -> ScalarInterpolator.set_fraction",
+    18
+   ],
+   [
+    "TimeSensor.fraction_changed -> CoordinateInterpolator2D.set_fraction",
+    17
+   ],
+   [
+    "ScalarInterpolator.value_changed -> ComposedShader.phase",
+    16
+   ],
+   [
+    "CoordinateInterpolator2D.value_changed -> TextureCoordinate.set_point",
+    16
+   ],
+   [
+    "ScalarInterpolator.value_changed -> ComposedShader.u_time",
+    16
+   ],
+   [
+    "ScalarInterpolator.value_changed -> PositionInterpolator.set_fraction",
+    15
+   ]
+  ],
+  "event-logic": [
+   [
+    "BooleanToggle.toggle_changed -> Transform.visible",
+    66
+   ],
+   [
+    "TimeTrigger.triggerTime -> TimeSensor.startTime",
+    49
+   ],
+   [
+    "BooleanFilter.inputTrue -> BooleanToggle.set_boolean",
+    46
+   ],
+   [
+    "BooleanToggle.toggle_changed -> TimeSensor.enabled",
+    40
+   ],
+   [
+    "BooleanFilter.inputNegate -> TimeSensor.enabled",
+    35
+   ],
+   [
+    "TimeSensor.isActive -> BooleanFilter.set_boolean",
+    24
+   ],
+   [
+    "BooleanFilter.inputNegate -> Transform.visible",
+    24
+   ],
+   [
+    "BooleanTrigger.triggerTrue -> Viewpoint.set_bind",
+    18
+   ],
+   [
+    "BooleanFilter.inputTrue -> TimeTrigger.set_boolean",
+    17
+   ],
+   [
+    "BooleanFilter.inputTrue -> Inline.set_load",
+    15
+   ],
+   [
+    "BooleanFilter.inputNegate -> TimeTrigger.set_boolean",
+    13
+   ],
+   [
+    "BooleanToggle.toggle -> Transform.visible",
+    5
+   ]
+  ],
+  "sensor": [
+   [
+    "TouchSensor.isActive -> BooleanFilter.set_boolean",
+    57
+   ],
+   [
+    "ProximitySensor.isActive -> Transform.visible",
+    52
+   ],
+   [
+    "ProximitySensor.enterTime -> TimeSensor.startTime",
+    28
+   ],
+   [
+    "ProximitySensor.enterTime -> TimeSensor.set_startTime",
+    23
+   ],
+   [
+    "TouchSensor.touchTime -> BooleanTrigger.set_triggerTime",
+    21
+   ],
+   [
+    "ProximitySensor.isActive -> BooleanFilter.set_boolean",
+    20
+   ],
+   [
+    "TouchSensor.touchTime -> TimeSensor.startTime",
+    16
+   ],
+   [
+    "TouchSensor.touchTime -> TimeSensor.stopTime",
+    16
+   ],
+   [
+    "ProximitySensor.enterTime -> AudioClip.startTime",
+    12
+   ],
+   [
+    "ProximitySensor.exitTime -> AudioClip.stopTime",
+    12
+   ],
+   [
+    "PlaneSensor.translation_changed -> PositionChaser.set_destination",
+    11
+   ],
+   [
+    "TouchSensor.touchTime -> TimeSensor.set_startTime",
+    11
+   ]
+  ],
+  "follower": [
+   [
+    "PositionChaser.value_changed -> Transform.translation",
+    77
+   ],
+   [
+    "PositionChaser.value_changed -> PositionChaser.set_destination",
+    58
+   ],
+   [
+    "OrientationChaser.value_changed -> Transform.rotation",
+    7
+   ],
+   [
+    "Transform.translation_changed -> PositionChaser.set_destination",
+    6
+   ],
+   [
+    "Transform.rotation_changed -> OrientationChaser.set_destination",
+    5
+   ],
+   [
+    "PositionDamper.value_changed -> Transform.translation",
+    5
+   ],
+   [
+    "Transform.translation -> PositionDamper.set_destination",
+    4
+   ],
+   [
+    "PositionInterpolator.value_changed -> PositionChaser.set_destination",
+    2
+   ],
+   [
+    "PositionInterpolator2D.value_changed -> PositionChaser2D.set_destination",
+    1
+   ],
+   [
+    "PositionChaser2D.value_changed -> TextureTransform.translation",
+    1
+   ],
+   [
+    "ColorInterpolator.value_changed -> ColorChaser.set_destination",
+    1
+   ],
+   [
+    "ColorChaser.value_changed -> PhysicalMaterial.emissiveColor",
+    1
+   ]
+  ],
+  "clock": [
+   [
+    "TimeSensor.isActive -> Transform.visible",
+    39
+   ],
+   [
+    "Viewpoint.bindTime -> TimeSensor.set_startTime",
+    24
+   ],
+   [
+    "TimeSensor.elapsedTime -> ComposedShader.time",
+    17
+   ],
+   [
+    "TimeSensor.isActive -> Viewpoint.set_bind",
+    4
+   ],
+   [
+    "TimeSensor.isActive -> ParticleSystem.set_enabled",
+    4
+   ],
+   [
+    "TimeSensor.elapsedTime -> ComposedShader.elapsed",
+    3
+   ],
+   [
+    "TimeSensor.isActive -> PointLight.on",
+    1
+   ],
+   [
+    "TimeSensor.elapsedTime -> TimeSensor.startTime",
+    1
+   ],
+   [
+    "TimeSensor.cycleTime -> TimeSensor.startTime",
+    1
+   ]
+  ],
+  "script": [
+   [
+    "Script.line -> Text.string",
+    3
+   ],
+   [
+    "Script.points -> Coordinate.set_point",
+    3
+   ],
+   [
+    "TimeSensor.fraction_changed -> Script.set_fraction",
+    2
+   ],
+   [
+    "TimeSensor.time -> Script.set_time",
+    2
+   ],
+   [
+    "KeySensor.keyPress -> Script.set_press",
+    1
+   ],
+   [
+    "KeySensor.keyRelease -> Script.set_release",
+    1
+   ],
+   [
+    "StringSensor.enteredText -> Script.set_line",
+    1
+   ],
+   [
+    "StringSensor.finalText -> Script.set_line",
+    1
+   ],
+   [
+    "EspduTransform.articulationParameterValue0_changed -> Script.set_azimuth",
+    1
+   ],
+   [
+    "EspduTransform.articulationParameterValue1_changed -> Script.set_elevation",
+    1
+   ],
+   [
+    "Script.turret_changed -> Transform.set_rotation",
+    1
+   ],
+   [
+    "Script.gun_changed -> Transform.set_rotation",
+    1
+   ]
+  ],
+  "other": [
+   [
+    "HAnimJoint.rotation_changed -> Transform.rotation",
+    1
+   ],
+   [
+    "HAnimJoint.translation_changed -> Transform.translation",
+    1
+   ],
+   [
+    "HAnimJoint.scale_changed -> Transform.scale",
+    1
+   ],
+   [
+    "HAnimJoint.center_changed -> Transform.center",
+    1
+   ],
+   [
+    "HAnimSite.translation_changed -> Transform.translation",
+    1
+   ],
+   [
+    "HAnimSite.rotation_changed -> Transform.rotation",
+    1
+   ],
+   [
+    "HAnimSegment.centerOfMass_changed -> Transform.scale",
+    1
+   ],
+   [
+    "HAnimSegment.mass_changed -> ScalarInterpolator.set_fraction",
+    1
+   ],
+   [
+    "ComposedShader.uTime_changed -> ScalarInterpolator.set_fraction",
+    1
+   ],
+   [
+    "ComposedShader.uTint_changed -> Material.diffuseColor",
+    1
+   ],
+   [
+    "ComposedShader.uSteps_changed -> Switch.whichChoice",
+    1
+   ],
+   [
+    "ComposedShader.uOffset_changed -> Transform.translation",
+    1
+   ]
+  ]
+ },
+ "files": [
+  {
+   "source": "behaviour-gallery",
+   "path": "counter.x3d",
+   "sha256": "79a183b9ade038e2",
+   "routes": 5,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "event-logic": 4
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-01-pendulum-wave/gallery-01-pendulum-wave.x3d",
+   "sha256": "53dd0c7133d31383",
+   "routes": 93,
+   "uses": 0,
+   "classes": {
+    "sensor": 16,
+    "event-logic": 17,
+    "baked": 60
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-02-disco-floor/gallery-02-disco-floor.x3d",
+   "sha256": "a3879dc354c7e72c",
+   "routes": 329,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4,
+    "baked": 322,
+    "sensor": 1,
+    "event-logic": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-03-rube-goldberg/gallery-03-rube-goldberg.x3d",
+   "sha256": "edbbd7e68265ec8a",
+   "routes": 109,
+   "uses": 0,
+   "classes": {
+    "event-logic": 31,
+    "sensor": 1,
+    "baked": 60,
+    "clock": 13,
+    "keyframe-next": 4
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-04-jellyfish-swarm/gallery-04-jellyfish-swarm.x3d",
+   "sha256": "4b83388b8882dc3e",
+   "routes": 92,
+   "uses": 0,
+   "classes": {
+    "sensor": 12,
+    "baked": 70,
+    "follower": 10
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-05-spin-the-planet/gallery-05-spin-the-planet.x3d",
+   "sha256": "461a08dc23c9c073",
+   "routes": 58,
+   "uses": 0,
+   "classes": {
+    "baked": 46,
+    "sensor": 2,
+    "follower": 10
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-06-solar-gauntlet/gallery-06-solar-gauntlet.x3d",
+   "sha256": "2975e049c76f2d19",
+   "routes": 56,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4,
+    "sensor": 20,
+    "baked": 32
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-07-spirograph/gallery-07-spirograph.x3d",
+   "sha256": "dcb6168d8bdc8cd8",
+   "routes": 206,
+   "uses": 0,
+   "classes": {
+    "baked": 206
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-08-spirograph-chain/gallery-08-spirograph-chain.x3d",
+   "sha256": "fa250fbe6a84d9a0",
+   "routes": 306,
+   "uses": 0,
+   "classes": {
+    "baked": 188,
+    "follower": 118
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-09-clockwork-bird/gallery-09-clockwork-bird.x3d",
+   "sha256": "c03207c4a2b5f015",
+   "routes": 30,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4,
+    "baked": 20,
+    "sensor": 1,
+    "event-logic": 2,
+    "clock": 3
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-10-ferris-wheel/gallery-10-ferris-wheel.x3d",
+   "sha256": "619ff5457cb221b5",
+   "routes": 68,
+   "uses": 0,
+   "classes": {
+    "baked": 63,
+    "sensor": 1,
+    "event-logic": 4
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-11-day-night-village/gallery-11-day-night-village.x3d",
+   "sha256": "b9820bff19495e4f",
+   "routes": 106,
+   "uses": 0,
+   "classes": {
+    "baked": 104,
+    "keyframe-next": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-12-kaleidoscope/gallery-12-kaleidoscope.x3d",
+   "sha256": "645fc022493cee71",
+   "routes": 415,
+   "uses": 0,
+   "classes": {
+    "baked": 410,
+    "sensor": 1,
+    "event-logic": 4
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-13-countdown-launch/gallery-13-countdown-launch.x3d",
+   "sha256": "74a73f2335132fd1",
+   "routes": 125,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "event-logic": 5,
+    "baked": 110,
+    "clock": 1,
+    "keyframe-next": 8
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-14-slot-machine/gallery-14-slot-machine.x3d",
+   "sha256": "92c202b77f0a6fd6",
+   "routes": 138,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "event-logic": 6,
+    "baked": 117,
+    "clock": 14
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-15-bead-puppet/gallery-15-bead-puppet.x3d",
+   "sha256": "ee06b7665b16870a",
+   "routes": 22,
+   "uses": 0,
+   "classes": {
+    "sensor": 2,
+    "follower": 12,
+    "baked": 8
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-16-haunted-gallery/gallery-16-haunted-gallery.x3d",
+   "sha256": "b872ca07b25f46df",
+   "routes": 132,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4,
+    "sensor": 64,
+    "event-logic": 16,
+    "baked": 48
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-17-ripple-city/gallery-17-ripple-city.x3d",
+   "sha256": "5d90faa6a91d95b2",
+   "routes": 655,
+   "uses": 0,
+   "classes": {
+    "baked": 650,
+    "sensor": 1,
+    "event-logic": 4
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-18-newtons-cradle/gallery-18-newtons-cradle.x3d",
+   "sha256": "83b91c59036e414b",
+   "routes": 131,
+   "uses": 0,
+   "classes": {
+    "sensor": 6,
+    "event-logic": 63,
+    "clock": 6,
+    "baked": 56
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-19-step-sequencer/gallery-19-step-sequencer.x3d",
+   "sha256": "aa4b1f7ab0fd4490",
+   "routes": 312,
+   "uses": 0,
+   "classes": {
+    "sensor": 32,
+    "event-logic": 128,
+    "baked": 152
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/gallery-20-living-garden/gallery-20-living-garden.x3d",
+   "sha256": "a08fb83f18d01029",
+   "routes": 228,
+   "uses": 0,
+   "classes": {
+    "baked": 216,
+    "sensor": 4,
+    "event-logic": 8
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/hello-switch/hello-switch.x3d",
+   "sha256": "d466e2c904f8e230",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "event-logic": 3
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/orrery/orrery.x3d",
+   "sha256": "7f783d421e5eee9e",
+   "routes": 42,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 13,
+    "follower": 2,
+    "baked": 12,
+    "sensor": 4,
+    "event-logic": 11
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/piano/piano.x3d",
+   "sha256": "b9558902fc360c74",
+   "routes": 32,
+   "uses": 0,
+   "classes": {
+    "sensor": 12,
+    "event-logic": 9,
+    "baked": 4,
+    "script": 7
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "demos/workbench/workbench.x3d",
+   "sha256": "72fde31973b81db3",
+   "routes": 18,
+   "uses": 0,
+   "classes": {
+    "sensor": 10,
+    "follower": 5,
+    "event-logic": 2,
+    "keyframe-next": 1
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "door.x3d",
+   "sha256": "cf69be7cbd366671",
+   "routes": 3,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "loop-20s.x3d",
+   "sha256": "0ca37ceb7b64397d",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "loops-3-5-7.x3d",
+   "sha256": "c79fd7f811dac9b2",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "near-still.x3d",
+   "sha256": "8f6c17bcdd3b1e00",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-coord.x3d",
+   "sha256": "ed0a10589aa01fe7",
+   "routes": 11,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "keyframe-next": 10
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-drag.x3d",
+   "sha256": "290c876849e32c10",
+   "routes": 12,
+   "uses": 0,
+   "classes": {
+    "sensor": 12
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-hanim.x3d",
+   "sha256": "1132b42cacd43084",
+   "routes": 24,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 6,
+    "keyframe-next": 9,
+    "other": 8
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-proximity.x3d",
+   "sha256": "4591831b96a6d659",
+   "routes": 17,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4,
+    "sensor": 11,
+    "baked": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-shader.x3d",
+   "sha256": "6e9991487856dbf3",
+   "routes": 18,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "keyframe-next": 12,
+    "other": 4,
+    "event-logic": 1
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-spline.x3d",
+   "sha256": "f4f56489aafd35c3",
+   "routes": 20,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "keyframe-next": 15,
+    "other": 2,
+    "follower": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-switch.x3d",
+   "sha256": "c097254beae390af",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 2,
+    "other": 1
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-timer.x3d",
+   "sha256": "f4c186a20d97f1f0",
+   "routes": 19,
+   "uses": 0,
+   "classes": {
+    "sensor": 5,
+    "clock": 5,
+    "baked": 8,
+    "event-logic": 1
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe-turn.x3d",
+   "sha256": "4f0901d9a7cc0728",
+   "routes": 9,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 8
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "probe.x3d",
+   "sha256": "d74040c25c819537",
+   "routes": 40,
+   "uses": 0,
+   "classes": {
+    "sensor": 4,
+    "event-logic": 7,
+    "baked": 12,
+    "follower": 14,
+    "keyframe-next": 3
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "route-demo.x3d",
+   "sha256": "070e9950a1e63be4",
+   "routes": 22,
+   "uses": 0,
+   "classes": {
+    "baked": 16,
+    "clock": 1,
+    "sensor": 4,
+    "event-logic": 1
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "snake.x3d",
+   "sha256": "b7326d924f71130f",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 2,
+    "follower": 4
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "timer-only.x3d",
+   "sha256": "6b41097f2710e772",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "touch-still.x3d",
+   "sha256": "5c666d3999ae8b41",
+   "routes": 3,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 2
+   }
+  },
+  {
+   "source": "behaviour-gallery",
+   "path": "turntable.x3d",
+   "sha256": "1263aed2b2906696",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v1/worlds/kings-chamber-atlas-mesh.x3d",
+   "sha256": "0106b902e8ef5339",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v1/worlds/kings-chamber-atlas.x3d",
+   "sha256": "01e064af7d808a97",
+   "routes": 0,
+   "uses": 1,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v1/worlds/kings-chamber.x3d",
+   "sha256": "af0c193c51a80693",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v1/worlds/reading-room-atlas-mesh.x3d",
+   "sha256": "1ddda0653e540e89",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v1/worlds/reading-room-atlas.x3d",
+   "sha256": "71ffa8013f087ab7",
+   "routes": 0,
+   "uses": 1,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v1/worlds/reading-room.x3d",
+   "sha256": "86b63ab5433850af",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium-atlas-mesh.x3d",
+   "sha256": "b8f339ad5f2a49cd",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium-atlas.x3d",
+   "sha256": "aeb31a6b8b761848",
+   "routes": 0,
+   "uses": 1,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium-clean.x3d",
+   "sha256": "937da238d9c88c1d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium-clean24.x3d",
+   "sha256": "d11dc99dea3f4763",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium.x3d",
+   "sha256": "3463cbcf520e1cfe",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/atlas-bridge/v2/worlds/scriptorium24.x3d",
+   "sha256": "f6f50185f43dd168",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-baked-light/v1/gallery.x3d",
+   "sha256": "30dd1755ca2e9809",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-every-engine/v1/assets/orrery.x3d",
+   "sha256": "9374fd438a0e6f64",
+   "routes": 70,
+   "uses": 0,
+   "classes": {
+    "baked": 70
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen0/orrery.x3d",
+   "sha256": "4bdf7c90c0d5fed3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen1/orrery.x3d",
+   "sha256": "1e9c27c396f4fa89",
+   "routes": 48,
+   "uses": 0,
+   "classes": {
+    "baked": 48
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen2/orrery.x3d",
+   "sha256": "37aedece0872c17c",
+   "routes": 48,
+   "uses": 0,
+   "classes": {
+    "baked": 48
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen3/orrery.x3d",
+   "sha256": "94e009efc4a9142a",
+   "routes": 48,
+   "uses": 0,
+   "classes": {
+    "baked": 48
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen4/orrery.x3d",
+   "sha256": "d87a1ef71789712c",
+   "routes": 70,
+   "uses": 0,
+   "classes": {
+    "baked": 70
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen5/orrery.x3d",
+   "sha256": "8a0003c86924252a",
+   "routes": 70,
+   "uses": 0,
+   "classes": {
+    "baked": 70
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen6/orrery.x3d",
+   "sha256": "567f23758efa4644",
+   "routes": 70,
+   "uses": 0,
+   "classes": {
+    "baked": 70
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-flywheel-forge/v1/gens/gen7/orrery.x3d",
+   "sha256": "3d499aee1ecc412b",
+   "routes": 70,
+   "uses": 0,
+   "classes": {
+    "baked": 70
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-crawl/v1/assets/crawl.x3d",
+   "sha256": "f7d27d410d798438",
+   "routes": 54,
+   "uses": 0,
+   "classes": {
+    "baked": 54
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-crawl/v2/assets/crawl.x3d",
+   "sha256": "12c3d01a2c3db342",
+   "routes": 48,
+   "uses": 0,
+   "classes": {
+    "baked": 48
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-crawl/v3/assets/crawl.x3d",
+   "sha256": "03c423511d15136b",
+   "routes": 48,
+   "uses": 0,
+   "classes": {
+    "baked": 48
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-fall/v1/assets/fall.x3d",
+   "sha256": "464669810ca3d752",
+   "routes": 64,
+   "uses": 0,
+   "classes": {
+    "baked": 64
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-fall/v2/assets/fall.x3d",
+   "sha256": "53fbd73b0e6bbb83",
+   "routes": 64,
+   "uses": 0,
+   "classes": {
+    "baked": 64
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-fall/v3/assets/fall.x3d",
+   "sha256": "5fe48ccc7b88a12e",
+   "routes": 64,
+   "uses": 0,
+   "classes": {
+    "baked": 64
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-numbers/v1/assets/numbers.x3d",
+   "sha256": "e12472e4385ee7f0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-numbers/v2/assets/observatory.x3d",
+   "sha256": "00760f89c15e963d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-numbers/v4/assets/giza.x3d",
+   "sha256": "43a2be7590ecbd70",
+   "routes": 0,
+   "uses": 5,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-numbers/v4/assets/sky.x3d",
+   "sha256": "bddce51568e92bed",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-numbers/v5/assets/instruments.x3d",
+   "sha256": "2df0f2f29f910008",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-giza-numbers/v6/assets/celestial.x3d",
+   "sha256": "8100a5b38919f6ee",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-instancing/v1/scenes/grove-A-collection-instances.x3d",
+   "sha256": "0558f66803e9a3c6",
+   "routes": 0,
+   "uses": 70,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-instancing/v1/scenes/grove-B-realised-shared-meshes.x3d",
+   "sha256": "fffedb57236767aa",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-instancing/v1/scenes/grove-C-realised-single-user.x3d",
+   "sha256": "e9a24b0a8afef84f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-instancing/v1/scenes/grove-main-before.x3d",
+   "sha256": "3baff7c3840bcd33",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-route/v1/scenes/route-demo.x3d",
+   "sha256": "5b69e65d3b154605",
+   "routes": 22,
+   "uses": 0,
+   "classes": {
+    "baked": 16,
+    "clock": 1,
+    "sensor": 4,
+    "event-logic": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-splat/v1/scenes/still-life-mesh.x3d",
+   "sha256": "4078566bf3457a53",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-splat/v1/scenes/still-life-splats.x3d",
+   "sha256": "16cd0221f94acd8f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-tour/v1/assets/bounce-gears.x3d",
+   "sha256": "91954d7b2ab5bfa6",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "baked": 10
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-tour/v1/assets/crystals-fireflies.x3d",
+   "sha256": "14b9ba5f03676624",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-tour/v1/assets/rigidbody-tower.x3d",
+   "sha256": "b73441cb38e12689",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-tour/v1/assets/still-life.x3d",
+   "sha256": "ce224478161f0af6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-walking-twin/v1/assets/twin.x3d",
+   "sha256": "8a60ca48ba95ccd9",
+   "routes": 44,
+   "uses": 0,
+   "classes": {
+    "baked": 44
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/annotation-standard.x3d",
+   "sha256": "04f34529824c4593",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/annotation.x3d",
+   "sha256": "2b84108c49e6d5bb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/ellipsoid-earth.x3d",
+   "sha256": "e0244629159d3f92",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/ellipsoid-moon.x3d",
+   "sha256": "c7e0547aa31a1f27",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/geolod-no-origin.x3d",
+   "sha256": "38e8a700231759e3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/geolod-origin.x3d",
+   "sha256": "e438e19b1a0a24c3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/lights-after.x3d",
+   "sha256": "e509c59affbd71b0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/lights-before.x3d",
+   "sha256": "1ee6a27cc57b697a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/lod-control.x3d",
+   "sha256": "01e8e617aa79f40b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/lod-scaled.x3d",
+   "sha256": "98ffdff76cba1225",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/nurbs-weights-premultiplied.x3d",
+   "sha256": "bcadfc42e891e57f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/nurbs-weights.x3d",
+   "sha256": "66c83525ce4949d3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/profile-tables-fixed.x3d",
+   "sha256": "72936e713c137e5b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/profile-tables.x3d",
+   "sha256": "2feb56a381795167",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/quaternion-wxyz.x3d",
+   "sha256": "4d962a1976c457d4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/quaternion-xyzw.x3d",
+   "sha256": "6c759b994c743b75",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/repair-0-written.x3d",
+   "sha256": "b5eaef4dd5b02aca",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/repair-1-validator.x3d",
+   "sha256": "a4475d0710ad780c",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/repair-2-render.x3d",
+   "sha256": "ea4e431582bf8c5d",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/stars-splats.x3d",
+   "sha256": "be2ab7dd82f14762",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/stars-view.x3d",
+   "sha256": "aa9fdfba7af8cd32",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/stilllife-splats-24k.x3d",
+   "sha256": "f64ab37f4ab7c92a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/stilllife-stage.x3d",
+   "sha256": "858415160ce9bcd3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blender-x3d-io/v1/scenes/stilllife-x3d40.x3d",
+   "sha256": "2cbf9392fe3e29b1",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/bim/roundtrip.x3d",
+   "sha256": "a02d4c7214bb6b8c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/bim/scene.x3d",
+   "sha256": "f27b81385671b2a5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/federation/roundtrip.x3d",
+   "sha256": "0956d0cf21035d97",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/federation/scene.x3d",
+   "sha256": "53f23630cce57a31",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/federation/source.x3d",
+   "sha256": "56ed7e444c71c0d3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/foundry/roundtrip.x3d",
+   "sha256": "2c80245de0854ede",
+   "routes": 68,
+   "uses": 0,
+   "classes": {
+    "baked": 66,
+    "clock": 1,
+    "sensor": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/foundry/scene.x3d",
+   "sha256": "0e17d13620766b20",
+   "routes": 58,
+   "uses": 0,
+   "classes": {
+    "baked": 54,
+    "clock": 1,
+    "sensor": 2,
+    "event-logic": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/hanim/roundtrip.x3d",
+   "sha256": "69cb5aba7b7e8583",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/hanim/scene.x3d",
+   "sha256": "d3307150319b439e",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/roundtrip.x3d",
+   "sha256": "a4e0d0dd0fc5dfe9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/scene.x3d",
+   "sha256": "70b4e0f10d24a12b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/shared-reference.x3d",
+   "sha256": "6e93de38ce911bb4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/instances/single-user-reference.x3d",
+   "sha256": "aa622f513d5a994e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/materials/roundtrip.x3d",
+   "sha256": "664f9f9d7cc21ac8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/materials/scene.x3d",
+   "sha256": "b1707e65c7472490",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/usd/roundtrip.x3d",
+   "sha256": "67ea52a3cd586bc5",
+   "routes": 62,
+   "uses": 0,
+   "classes": {
+    "baked": 62
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/usd/scene.x3d",
+   "sha256": "3a1cde92cb11e761",
+   "routes": 56,
+   "uses": 0,
+   "classes": {
+    "baked": 56
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/x3d_ingress/roundtrip.x3d",
+   "sha256": "050721daba560f69",
+   "routes": 26,
+   "uses": 0,
+   "classes": {
+    "baked": 26
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/x3d_ingress/scene.x3d",
+   "sha256": "c994a4ebc1803e9f",
+   "routes": 26,
+   "uses": 0,
+   "classes": {
+    "baked": 26
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/blenderizer-nexus/v1/observatory/assets/x3d_ingress/source.x3d",
+   "sha256": "1fefa34966a63930",
+   "routes": 4,
+   "uses": 1,
+   "classes": {
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v1/scenes/asterion.x3d",
+   "sha256": "3d99bf0b2fbadcc9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v1/scenes/prismatica-aurora-cathedral.x3d",
+   "sha256": "09d74c998d887821",
+   "routes": 0,
+   "uses": 1208,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-phys-drop.x3d",
+   "sha256": "475dc54bb082c90d",
+   "routes": 8,
+   "uses": 0,
+   "classes": {
+    "physics": 8
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-phys-hinge.x3d",
+   "sha256": "2a569af3fb9f0345",
+   "routes": 4,
+   "uses": 2,
+   "classes": {
+    "physics": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-boundary.x3d",
+   "sha256": "054d1132dbbcfa1d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-cartoon.x3d",
+   "sha256": "dbdfa2cfc7c12d41",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-edge.x3d",
+   "sha256": "d29cb2b56bf2e221",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-iso-r0.x3d",
+   "sha256": "8bd26b390a14e725",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-iso.x3d",
+   "sha256": "3b9c71c9048f9b0a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-plain.x3d",
+   "sha256": "e0aead74553546bb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-shaded-r0.x3d",
+   "sha256": "fbfbae8ae8c6842c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-shaded.x3d",
+   "sha256": "69fcf0d1a397127b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-silhouette.x3d",
+   "sha256": "c0956ce049f0f096",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-tonemapped-r0.x3d",
+   "sha256": "5ffecb138e1a6271",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/bridge-blenderizer/v2/lab-scenes/_demo-vol-tonemapped.x3d",
+   "sha256": "63d17a250d35a53e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/capture-3d/v1/out/capture-scene.x3d",
+   "sha256": "19ab9f672f9436cb",
+   "routes": 90,
+   "uses": 0,
+   "classes": {
+    "baked": 90
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/capture-3d/v1/out/mcap-scene.x3d",
+   "sha256": "af443c822a8cfa76",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "baked": 10
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/cesium-twin/v1/data/confluence-geo.x3d",
+   "sha256": "db8ae26f5c1b031d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/confluence-ifc/v1/snapshot/scene-0.x3d",
+   "sha256": "59b11f25afb18d70",
+   "routes": 0,
+   "uses": 630,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/chord.x3d",
+   "sha256": "ed55ac764807637f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/circlepacking.x3d",
+   "sha256": "a7b834c4d5e280a8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/conetree.x3d",
+   "sha256": "98e9d5399e61e27f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/elastic.x3d",
+   "sha256": "f56ec218d3b79b26",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/forcegraph.x3d",
+   "sha256": "680b7f295864b4ae",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/globe.x3d",
+   "sha256": "b90773342cfe5b19",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/heatmap.x3d",
+   "sha256": "93006272da94cf26",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/particles.x3d",
+   "sha256": "c15af6d5f64e4649",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/radial.x3d",
+   "sha256": "4b2f1387de914cbc",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/relief.x3d",
+   "sha256": "ae3783506c9dbf61",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/sankey.x3d",
+   "sha256": "f08106f29e435c50",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/scatter.x3d",
+   "sha256": "106d740ae4cafce5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/spacetime.x3d",
+   "sha256": "e2c8ae47d687084e",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/timeseries.x3d",
+   "sha256": "13e56294210a24ac",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/treemap.x3d",
+   "sha256": "fe96329ef97cc764",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v1/scenes/violin.x3d",
+   "sha256": "a27802596e9fc8eb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/chord.x3d",
+   "sha256": "2706db625bf01198",
+   "routes": 40,
+   "uses": 0,
+   "classes": {
+    "baked": 40
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/circlepacking.x3d",
+   "sha256": "2c437ae1dafe9191",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/conetree.x3d",
+   "sha256": "32646642bfd16eef",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/forcegraph.x3d",
+   "sha256": "6e949416707edf8b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/globe.x3d",
+   "sha256": "27611367cbb2462c",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "baked": 10
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/living.x3d",
+   "sha256": "e7f72e0400b08312",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/radial.x3d",
+   "sha256": "f4d623d285ed195f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/relief.x3d",
+   "sha256": "1d214dc910e633a5",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/sankey.x3d",
+   "sha256": "d15cff15aecca7a5",
+   "routes": 150,
+   "uses": 0,
+   "classes": {
+    "baked": 150
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/spacetime.x3d",
+   "sha256": "9857f9d31771d196",
+   "routes": 7,
+   "uses": 0,
+   "classes": {
+    "baked": 7
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/timeseries.x3d",
+   "sha256": "d440bf091ac772ba",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2/scenes/violin.x3d",
+   "sha256": "797ca3ce38667238",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/chord.x3d",
+   "sha256": "af1f431cb8382a10",
+   "routes": 40,
+   "uses": 0,
+   "classes": {
+    "baked": 40
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/circlepacking.x3d",
+   "sha256": "2ac8f85245b848dc",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/conetree.x3d",
+   "sha256": "52c409a41b0b9b7c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/forcegraph.x3d",
+   "sha256": "d23f6ab8cee8d7eb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/globe.x3d",
+   "sha256": "58a05e0d0f3eb64c",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "baked": 10
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/heatmap.x3d",
+   "sha256": "286597748a9db2f9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/living.x3d",
+   "sha256": "89f218267c2a4877",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/particles.x3d",
+   "sha256": "7a0565e94f87fa51",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/radial.x3d",
+   "sha256": "9712ac85a3cf511b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/relief.x3d",
+   "sha256": "db34ac06a7cf40ed",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/sankey.x3d",
+   "sha256": "f383494391ea780c",
+   "routes": 150,
+   "uses": 0,
+   "classes": {
+    "baked": 150
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/scatter.x3d",
+   "sha256": "b47b050acadbd3e9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/spacetime.x3d",
+   "sha256": "254fe93d85cd9ec5",
+   "routes": 7,
+   "uses": 0,
+   "classes": {
+    "baked": 7
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/timeseries.x3d",
+   "sha256": "a5fc25a10f6586b2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/treemap.x3d",
+   "sha256": "bab90b7cda6e97ac",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.1/scenes/violin.x3d",
+   "sha256": "6ce661afd39d2ef6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/chord.x3d",
+   "sha256": "bb6e1dc238ddcb25",
+   "routes": 40,
+   "uses": 0,
+   "classes": {
+    "baked": 40
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/circlepacking.x3d",
+   "sha256": "e99041404f533012",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/conetree.x3d",
+   "sha256": "0c188196bf8e4af3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/forcegraph.x3d",
+   "sha256": "f1eaa4914548ea41",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/globe.x3d",
+   "sha256": "c32e916ac640dc38",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "baked": 10
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/heatmap.x3d",
+   "sha256": "cf46eba648defab1",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/living.x3d",
+   "sha256": "ba7f725fa10ce925",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/particles.x3d",
+   "sha256": "4d5d7aaae9eb5185",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/radial.x3d",
+   "sha256": "f414dfa3294e98c9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/relief.x3d",
+   "sha256": "50bfe14a160aea5d",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/sankey.x3d",
+   "sha256": "12c510b7bbb890b6",
+   "routes": 150,
+   "uses": 0,
+   "classes": {
+    "baked": 150
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/scatter.x3d",
+   "sha256": "acaa9023c4ff8d02",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/spacetime.x3d",
+   "sha256": "1c9e0450e7e10dfd",
+   "routes": 7,
+   "uses": 0,
+   "classes": {
+    "baked": 7
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/timeseries.x3d",
+   "sha256": "5ec99d37ec7d6a50",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/treemap.x3d",
+   "sha256": "f4fad12ba18484cd",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/d3-bridge/v2.2/scenes/violin.x3d",
+   "sha256": "91b579944cd3820a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dance/v1/stage-4.1.x3d",
+   "sha256": "4f13e1252bf72cba",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/drone-flight-3d/v1/out/flight-scene.x3d",
+   "sha256": "0af36097279ad58a",
+   "routes": 13,
+   "uses": 32,
+   "classes": {
+    "baked": 13
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/darwin_wedgwood.x3d",
+   "sha256": "fdb195f616fc4579",
+   "routes": 0,
+   "uses": 5,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/habsburg.x3d",
+   "sha256": "f4b0e7c08fa57284",
+   "routes": 0,
+   "uses": 3,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/hyper-darwin_wedgwood.x3d",
+   "sha256": "e87c75431e6dafb6",
+   "routes": 1,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/hyper-habsburg.x3d",
+   "sha256": "be421c055a57605f",
+   "routes": 1,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/hyper-rothschild.x3d",
+   "sha256": "dd1e6eab72f43a6b",
+   "routes": 1,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/pocket-darwin_wedgwood.x3d",
+   "sha256": "e593be27429c6f79",
+   "routes": 28,
+   "uses": 7,
+   "classes": {
+    "baked": 22,
+    "keyframe-next": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/pocket-habsburg.x3d",
+   "sha256": "b0f3783a4c81fa56",
+   "routes": 24,
+   "uses": 7,
+   "classes": {
+    "baked": 18,
+    "keyframe-next": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/pocket-rothschild.x3d",
+   "sha256": "8d8b2f8fcc221a36",
+   "routes": 52,
+   "uses": 7,
+   "classes": {
+    "baked": 46,
+    "keyframe-next": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/rothschild.x3d",
+   "sha256": "089d283154f278a8",
+   "routes": 0,
+   "uses": 5,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/hyper-darwin_wedgwood.x3d",
+   "sha256": "d2a94e7d2fde38e6",
+   "routes": 1,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/hyper-habsburg.x3d",
+   "sha256": "1e72bb389e68f609",
+   "routes": 1,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/hyper-rothschild.x3d",
+   "sha256": "cba5c8e5f36d0503",
+   "routes": 1,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/pocket-darwin_wedgwood.x3d",
+   "sha256": "c90559d46c3609cd",
+   "routes": 28,
+   "uses": 7,
+   "classes": {
+    "baked": 22,
+    "keyframe-next": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/pocket-habsburg.x3d",
+   "sha256": "5224ed070c17df1d",
+   "routes": 24,
+   "uses": 7,
+   "classes": {
+    "baked": 18,
+    "keyframe-next": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/dynasty-loom/v1/theme/documentary-night/pocket-rothschild.x3d",
+   "sha256": "89ff1821d021ca35",
+   "routes": 52,
+   "uses": 7,
+   "classes": {
+    "baked": 46,
+    "keyframe-next": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/assets/blender/blender.x3d",
+   "sha256": "7a7f099cff77099b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/angkor-swapped.x3d",
+   "sha256": "3d97e686ecab6454",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/clean.x3d",
+   "sha256": "a01d1c0434e3e2d0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/cylinder-shaft.x3d",
+   "sha256": "c641c397b273c901",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/giza-swapped.x3d",
+   "sha256": "8e23fc4d0cf4790c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/scaled-shaft.x3d",
+   "sha256": "e9d5f0b25268f462",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/secret-tunnel.x3d",
+   "sha256": "4ebc5db0fd815048",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/two-geometries.x3d",
+   "sha256": "221181bb038e21df",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v1/cases/two-materials.x3d",
+   "sha256": "8b379cde462ee9b4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v2/assets/blender/blender.x3d",
+   "sha256": "744e496a4fdda257",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v4/context/heritage-context.x3d",
+   "sha256": "8233b313e1ffedc0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/fault-lab/v5/context/heritage-context.x3d",
+   "sha256": "3d579e3137520fe3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/futures-profile-3d/v1/out/futures-scene.x3d",
+   "sha256": "001702b14d9b0fec",
+   "routes": 556,
+   "uses": 0,
+   "classes": {
+    "baked": 556
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t.x3d",
+   "sha256": "eb39a0d7869cdae8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0.x3d",
+   "sha256": "c6b75f6d4932bb27",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_0.x3d",
+   "sha256": "57c11a462dce6f16",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_0_0.x3d",
+   "sha256": "34b8d7741b77f77f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_0_1.x3d",
+   "sha256": "18ca8d76cd0b8c8f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_1.x3d",
+   "sha256": "a8aaff86d9296bfc",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_1_0.x3d",
+   "sha256": "c9979ac1118e69a6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_1_1.x3d",
+   "sha256": "4b8511a758a1fd76",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_2.x3d",
+   "sha256": "1cd6c4137ef55564",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_0_2_0.x3d",
+   "sha256": "6459a2e67b634f2c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1.x3d",
+   "sha256": "4644ca5f9fabdddb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_0.x3d",
+   "sha256": "c49e36a06f0f7a1f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_0_0.x3d",
+   "sha256": "52e33e4484055b90",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_0_1.x3d",
+   "sha256": "98ae0d7c8e33c194",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1.x3d",
+   "sha256": "55df9eaafcdf1ba5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0.mesh.x3d",
+   "sha256": "ad75e2d999f07ac7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0.x3d",
+   "sha256": "33f2fe8286703cd6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_0.x3d",
+   "sha256": "d34767cf64c52506",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_1.x3d",
+   "sha256": "a08dd7e2819756ea",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2.mesh.x3d",
+   "sha256": "02fdc18990681a0e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2.x3d",
+   "sha256": "3d6d52793902bf34",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_0.x3d",
+   "sha256": "9a988971a9e73123",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1.mesh.x3d",
+   "sha256": "646863003ca19483",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1.x3d",
+   "sha256": "024600f1213e1ef8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_0.x3d",
+   "sha256": "5068ab3fd3fd45cf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_1.x3d",
+   "sha256": "efc0f2d6b224e000",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_2.mesh.x3d",
+   "sha256": "3e7607001f31a3a5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_2.x3d",
+   "sha256": "ebb4e3f0eb1d359c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_2_0.x3d",
+   "sha256": "22355612791b7d23",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_2_1.x3d",
+   "sha256": "b28913d123a2f6b1",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_2_2.x3d",
+   "sha256": "c507f4dce9d75ca9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_2_3.x3d",
+   "sha256": "2785e62550da2b04",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3.mesh.x3d",
+   "sha256": "d2e37ee344a9ec60",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3.x3d",
+   "sha256": "2497edf7bc7a6ef5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_0.x3d",
+   "sha256": "260f1664a4d37d51",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_1.x3d",
+   "sha256": "1568c63aafc1e051",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2.mesh.x3d",
+   "sha256": "04e672aca1d5ae81",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2.x3d",
+   "sha256": "06132cad8d9e50fc",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0.mesh.x3d",
+   "sha256": "4cd08bb21388b65f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0.x3d",
+   "sha256": "25a3e4ae897874de",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_0.x3d",
+   "sha256": "08e0d56f332c94c9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_1.x3d",
+   "sha256": "e4b3bcd186615fef",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_2.x3d",
+   "sha256": "768a7927fde80f13",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3.mesh.x3d",
+   "sha256": "4a7728ca7852a3a7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3.x3d",
+   "sha256": "0b8133c43583c577",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_0.x3d",
+   "sha256": "11048ebbae146d4f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_1.x3d",
+   "sha256": "f51e8ba92eca384d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_2.x3d",
+   "sha256": "e1da33361e417d42",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_3.mesh.x3d",
+   "sha256": "5a02adf5b8843217",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_3.x3d",
+   "sha256": "87f5ade08432460e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_3_0.x3d",
+   "sha256": "bfc8bb108746b22e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_3_1.x3d",
+   "sha256": "80c1ad3b91f0ef7a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_3_2.x3d",
+   "sha256": "6f47fe6c1633191c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_0_3_3_3.x3d",
+   "sha256": "6b677a85d65eb8d3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1.mesh.x3d",
+   "sha256": "aedab4a8f31570fa",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1.x3d",
+   "sha256": "54f78f031ab7b0aa",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_0.x3d",
+   "sha256": "0fd82339d053d844",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_1.x3d",
+   "sha256": "dfe5d9208872404c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2.mesh.x3d",
+   "sha256": "098e4b39c17af04c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2.x3d",
+   "sha256": "7e79c451a657eda2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_0.x3d",
+   "sha256": "89fb51a940420ee8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_1.x3d",
+   "sha256": "e2cd80ba7ad70086",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_2.mesh.x3d",
+   "sha256": "3aa369548965ef62",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_2.x3d",
+   "sha256": "944a59c236d4e7a0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_2_0.x3d",
+   "sha256": "64b49a0f9156c523",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_2_1.x3d",
+   "sha256": "dde6024ff5308dc9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_2_2.x3d",
+   "sha256": "e6e9f730cb7f2bea",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_2_3.x3d",
+   "sha256": "ad225c53bde99701",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_2_3.x3d",
+   "sha256": "071e660a6daf5923",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_1_3.x3d",
+   "sha256": "b72155d66d9d0e44",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2.mesh.x3d",
+   "sha256": "3c51c6be6398fdba",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2.x3d",
+   "sha256": "0f2af485269aba28",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_0.x3d",
+   "sha256": "aed8c0be6be10109",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1.mesh.x3d",
+   "sha256": "cd3694e85895d0e8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1.x3d",
+   "sha256": "41fb1c435258a12b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_0.x3d",
+   "sha256": "e22c4ec09e31f0a1",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_1.mesh.x3d",
+   "sha256": "361d6da11548b2c6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_1.x3d",
+   "sha256": "dda8f2b6b3ddc084",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_1_0.x3d",
+   "sha256": "0fbc564d6a97aa33",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_1_1.x3d",
+   "sha256": "fae7e5a6d49e6a97",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_1_2.x3d",
+   "sha256": "1abfe35b0bd2a3f0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_1_3.x3d",
+   "sha256": "943886a15bcadd12",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_2.x3d",
+   "sha256": "e967345042578193",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_3.mesh.x3d",
+   "sha256": "3c99af187010c84d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_3.x3d",
+   "sha256": "298dc367a248fd53",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_3_0.x3d",
+   "sha256": "11226bfc36478860",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_3_1.x3d",
+   "sha256": "959db8f7561416d5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_3_2.x3d",
+   "sha256": "0555edfbc07cd4d3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_1_3_3.x3d",
+   "sha256": "f5cdac48e359ca5c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_2.x3d",
+   "sha256": "ae1e339733bf65ae",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_2_3.x3d",
+   "sha256": "2c828d9bf790cd8c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3.mesh.x3d",
+   "sha256": "552e95d93430d1ae",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3.x3d",
+   "sha256": "737abbe517d9177e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0.mesh.x3d",
+   "sha256": "37001b45a9d34ff3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0.x3d",
+   "sha256": "88f8fbe88642dae5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_0.mesh.x3d",
+   "sha256": "b69a3054a39ef128",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_0.x3d",
+   "sha256": "a51ce61f6ead902e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_0_0.x3d",
+   "sha256": "970ea5f9294ce459",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_0_1.x3d",
+   "sha256": "f88e514f204eea0d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_0_2.x3d",
+   "sha256": "94f110b25c95ca7d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_0_3.x3d",
+   "sha256": "56ad395c6fb13803",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_1.x3d",
+   "sha256": "2546a661abdd1e47",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_2.mesh.x3d",
+   "sha256": "d00fdf9c35130e72",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_2.x3d",
+   "sha256": "fecee206b6c1e734",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_2_0.x3d",
+   "sha256": "5a38fb1753ba371d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_2_1.x3d",
+   "sha256": "fe42a2518227f98f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_2_2.x3d",
+   "sha256": "ab8ef8a85b399cb6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_2_3.x3d",
+   "sha256": "e3e820dfba77e134",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_0_3.x3d",
+   "sha256": "b5145ecc328f5b00",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_1.x3d",
+   "sha256": "a79180306243842b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_2.x3d",
+   "sha256": "be5d585a0490e161",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_2_3_3.x3d",
+   "sha256": "55d87344df3adda3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_1_3_3.x3d",
+   "sha256": "3580bb77df9f44a0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_2.x3d",
+   "sha256": "0c65c305781b44f7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3.mesh.x3d",
+   "sha256": "88d506c5baf71f14",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3.x3d",
+   "sha256": "def28d3ff3d712da",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_0.mesh.x3d",
+   "sha256": "d842c4272bc30fee",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_0.x3d",
+   "sha256": "54dae64c774d6b40",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_0_0.x3d",
+   "sha256": "a7b7f135f19537d0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_0_1.x3d",
+   "sha256": "ce3972bc22034265",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_0_2.x3d",
+   "sha256": "b00af37b51f45900",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_0_3.x3d",
+   "sha256": "093f89d94177ab75",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_1.mesh.x3d",
+   "sha256": "b7eb7790a4833d9d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_1.x3d",
+   "sha256": "f15bc9c8ffdda006",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_1_0.x3d",
+   "sha256": "320c6f822be403ab",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_1_1.x3d",
+   "sha256": "c8c4ec1269bbc269",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_1_2.x3d",
+   "sha256": "97f060cc5b6aa140",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_1_3.x3d",
+   "sha256": "8a3ccd756db1215a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_2.x3d",
+   "sha256": "d8defd910d7be164",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_2_3_3.x3d",
+   "sha256": "92896694ea13740c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3.mesh.x3d",
+   "sha256": "0b241aaf0176e97e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3.x3d",
+   "sha256": "4b81d7de402f2bb9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0.mesh.x3d",
+   "sha256": "fb32e65a8427f70e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0.x3d",
+   "sha256": "9fe522844f8f3e72",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_0.x3d",
+   "sha256": "4e3565fe7af4a835",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_1.x3d",
+   "sha256": "99985e179e02f243",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_2.mesh.x3d",
+   "sha256": "977e82ffbbc6ba79",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_2.x3d",
+   "sha256": "f48e93ed20150318",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_2_0.x3d",
+   "sha256": "95fe408c17ee57e3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_2_1.x3d",
+   "sha256": "7cc97d74ee55036b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_2_2.x3d",
+   "sha256": "694d49a88c4f414b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_2_3.x3d",
+   "sha256": "789e1547f28bcd88",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_0_3.x3d",
+   "sha256": "35ba443301765c6b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_1.x3d",
+   "sha256": "b913fbb7136fa1e9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2.mesh.x3d",
+   "sha256": "8ef02fcddf9bb31d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2.x3d",
+   "sha256": "9ca5adc3286d960a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_0.mesh.x3d",
+   "sha256": "ae23f272ae79f042",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_0.x3d",
+   "sha256": "16307889b74cb556",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_0_0.x3d",
+   "sha256": "36aceddb6bf0d134",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_0_1.x3d",
+   "sha256": "dc7d95016d328435",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_0_2.x3d",
+   "sha256": "0553f81ddc9dc408",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_0_3.x3d",
+   "sha256": "4ae6d4acb6f37915",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_1.x3d",
+   "sha256": "90e14e8e33fdec23",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_2.x3d",
+   "sha256": "7b2b245994b97fbf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_2_3.x3d",
+   "sha256": "5ce77df2ddd27382",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_0_3_3.x3d",
+   "sha256": "97d158bfee5166f5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_1_1.x3d",
+   "sha256": "25f5734d89ca65b7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_2.x3d",
+   "sha256": "9e5cfe6b53f3d4cb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_1_2_0.x3d",
+   "sha256": "056c0130aa086a58",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2.x3d",
+   "sha256": "38162f7645f7e999",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_0.x3d",
+   "sha256": "9b71091a92a59c53",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_0_0.x3d",
+   "sha256": "61c844b4ba23ce96",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_0_1.x3d",
+   "sha256": "9f3366c1f6d5b34c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_1.x3d",
+   "sha256": "de37f534c4d0676c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_1_0.x3d",
+   "sha256": "94693307b175b094",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_1_1.x3d",
+   "sha256": "9b54e4be4c9e622f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_2.x3d",
+   "sha256": "0607cadad3294184",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_2_2_0.x3d",
+   "sha256": "1ec8703e923666e3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3.x3d",
+   "sha256": "47b49bfde700935e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_0.x3d",
+   "sha256": "63ab54dc1e3beb44",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_0_0.x3d",
+   "sha256": "52e6977bf6156abf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_0_1.x3d",
+   "sha256": "2cb21c3d3aecbf07",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_1.x3d",
+   "sha256": "98363f49756ccb8a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_1_0.x3d",
+   "sha256": "47464af8c2272786",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_1_1.x3d",
+   "sha256": "cff4603d270d0b27",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_2.x3d",
+   "sha256": "a3c2ce6dc4685e96",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/converted/t_3_2_0.x3d",
+   "sha256": "e63821098561b2ad",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/drillfield-geo.x3d",
+   "sha256": "b7a8e0862004dd75",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/root.x3d",
+   "sha256": "c541cbeba8775cb3",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_282_396.mesh.x3d",
+   "sha256": "2d9d2b6a3f165eec",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_282_397.mesh.x3d",
+   "sha256": "c3ee833c91440b7c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_282_397.x3d",
+   "sha256": "e4b18ff9bd218209",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_282_398.mesh.x3d",
+   "sha256": "c239c707fb58d6f4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_282_398.x3d",
+   "sha256": "a12a084f8ab8587b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_282_399.mesh.x3d",
+   "sha256": "3d7321cb7c2c0f6e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_283_396.mesh.x3d",
+   "sha256": "c57a5ee862b35c7b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_283_397.mesh.x3d",
+   "sha256": "1566a5e257ad325f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_283_397.x3d",
+   "sha256": "41c902865e80f828",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_283_398.mesh.x3d",
+   "sha256": "5f90c4720f0b9317",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_283_398.x3d",
+   "sha256": "4d6fe3c6740d87c7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_283_399.mesh.x3d",
+   "sha256": "b3cc8f8e3c8b1cf6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_284_396.mesh.x3d",
+   "sha256": "919dedf2b481d3ff",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_284_397.mesh.x3d",
+   "sha256": "cf7ef90ae2c9838e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_284_397.x3d",
+   "sha256": "e874de4d60368cda",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_284_398.mesh.x3d",
+   "sha256": "b841182a2dfeac78",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_284_398.x3d",
+   "sha256": "9b347ea2354d0ea2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_284_399.mesh.x3d",
+   "sha256": "0da03ae866ae891e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_285_396.mesh.x3d",
+   "sha256": "4a5f9d53aa96574b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_285_397.mesh.x3d",
+   "sha256": "3fda550e38d28b53",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_285_398.mesh.x3d",
+   "sha256": "59c56d210d3a80bf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z10_285_399.mesh.x3d",
+   "sha256": "8d8bc7c5c04735d8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_564_794.mesh.x3d",
+   "sha256": "42a63e3ae2afedc4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_564_795.mesh.x3d",
+   "sha256": "60a5a2b1da545728",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_564_796.mesh.x3d",
+   "sha256": "dcd23e3e8cf81295",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_564_797.mesh.x3d",
+   "sha256": "6214e4debb9112db",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_565_794.mesh.x3d",
+   "sha256": "0d583052e59049c8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_565_795.mesh.x3d",
+   "sha256": "69fe142a53ec7b07",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_565_796.mesh.x3d",
+   "sha256": "0f2e448f90978408",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_565_797.mesh.x3d",
+   "sha256": "8d9b4d4b59a84505",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_566_794.mesh.x3d",
+   "sha256": "876a96600841ab3a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_566_795.mesh.x3d",
+   "sha256": "cc12c2395350e034",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_566_795.x3d",
+   "sha256": "5680c446708f80a9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_566_796.mesh.x3d",
+   "sha256": "0540b3dd5d78977b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_566_797.mesh.x3d",
+   "sha256": "1bf30bf5828a6d59",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_567_794.mesh.x3d",
+   "sha256": "8aa8b7ecf0255095",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_567_795.mesh.x3d",
+   "sha256": "1704d5f1419a3646",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_567_796.mesh.x3d",
+   "sha256": "576396609219dfd7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_567_797.mesh.x3d",
+   "sha256": "70abb2a90dda11fb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_568_794.mesh.x3d",
+   "sha256": "5b45e28034f4190e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_568_795.mesh.x3d",
+   "sha256": "eb088522c5a7ec63",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_568_796.mesh.x3d",
+   "sha256": "030c54796ce384f4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_568_797.mesh.x3d",
+   "sha256": "1dce1a223784a79b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_569_794.mesh.x3d",
+   "sha256": "702866688f9d1fea",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_569_795.mesh.x3d",
+   "sha256": "b37de9808497140c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_569_796.mesh.x3d",
+   "sha256": "0d4bbbe5db795a0c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z11_569_797.mesh.x3d",
+   "sha256": "879b990e6e60988b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1132_1590.mesh.x3d",
+   "sha256": "59d12a4b206cfb3e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1132_1590.x3d",
+   "sha256": "63eb790a8561b370",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1132_1591.mesh.x3d",
+   "sha256": "820915bfd58d8cdf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1132_1591.x3d",
+   "sha256": "44522a2ebcfe6da0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1133_1590.mesh.x3d",
+   "sha256": "e18d704c1b55a0e3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1133_1590.x3d",
+   "sha256": "e2b4a0ba3540d241",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1133_1591.mesh.x3d",
+   "sha256": "54a63f0cde0378d8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z12_1133_1591.x3d",
+   "sha256": "2782ee40ed8fc445",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2264_3180.mesh.x3d",
+   "sha256": "8f2eafea30e75c17",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2264_3181.mesh.x3d",
+   "sha256": "a3d60110d5eb622b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2264_3182.mesh.x3d",
+   "sha256": "35d0657129868e3d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2264_3183.mesh.x3d",
+   "sha256": "66b0aac174091223",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2265_3180.mesh.x3d",
+   "sha256": "6f95b6a05f7dfb4d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2265_3181.mesh.x3d",
+   "sha256": "68991fe200f24bcf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2265_3181.x3d",
+   "sha256": "3be57ce0eab4b9e6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2265_3182.mesh.x3d",
+   "sha256": "8ec000ff11459696",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2265_3182.x3d",
+   "sha256": "b4d764692fe01980",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2265_3183.mesh.x3d",
+   "sha256": "19a7ed7be8d255e8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2266_3180.mesh.x3d",
+   "sha256": "aa9d523f7dc6aedb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2266_3181.mesh.x3d",
+   "sha256": "106e1c2f7b13c41a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2266_3181.x3d",
+   "sha256": "f5387bf63e25dac8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2266_3182.mesh.x3d",
+   "sha256": "ea3ffff57c37d6ce",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2266_3182.x3d",
+   "sha256": "dc8cbcaff45c5352",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2266_3183.mesh.x3d",
+   "sha256": "1c90ddc1cab09f1c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2267_3180.mesh.x3d",
+   "sha256": "840760e0db9e7e52",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2267_3181.mesh.x3d",
+   "sha256": "ed20b77cf0a3b4f8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2267_3182.mesh.x3d",
+   "sha256": "9310d818fabb0b21",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z13_2267_3183.mesh.x3d",
+   "sha256": "1f4801a746ef5777",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4530_6362.mesh.x3d",
+   "sha256": "cbcbc6831ca4b451",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4530_6363.mesh.x3d",
+   "sha256": "2c259aece3f02e2a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4530_6364.mesh.x3d",
+   "sha256": "7f433ebb9e127f4f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4530_6365.mesh.x3d",
+   "sha256": "11a5dad1e861f223",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4531_6362.mesh.x3d",
+   "sha256": "6d51a25f6dfc1570",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4531_6363.mesh.x3d",
+   "sha256": "48c3efd521945020",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4531_6363.x3d",
+   "sha256": "3671371a2e2c9cc5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4531_6364.mesh.x3d",
+   "sha256": "3d0461296946a82a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4531_6364.x3d",
+   "sha256": "2bc3c988f30b817f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4531_6365.mesh.x3d",
+   "sha256": "730facce88a8ba0a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4531_6365.x3d",
+   "sha256": "29455da19acbadb8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4532_6362.mesh.x3d",
+   "sha256": "e40f87abe7b2dfb4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4532_6363.mesh.x3d",
+   "sha256": "bc0e7deb4ccca484",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4532_6363.x3d",
+   "sha256": "2edd582cc7f6311f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4532_6364.mesh.x3d",
+   "sha256": "06122e12f971266f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4532_6364.x3d",
+   "sha256": "4023c692515b2598",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4532_6365.mesh.x3d",
+   "sha256": "ab49d7584d30d3ae",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4532_6365.x3d",
+   "sha256": "94766ae657e64d63",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4533_6362.mesh.x3d",
+   "sha256": "f58edf0ab9791573",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4533_6363.mesh.x3d",
+   "sha256": "704a96c4ad01764c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4533_6364.mesh.x3d",
+   "sha256": "70667cdecff1662e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z14_4533_6365.mesh.x3d",
+   "sha256": "a9f04ce03c9c1bf1",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9062_12726.mesh.x3d",
+   "sha256": "b5af236c9a147336",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9062_12727.mesh.x3d",
+   "sha256": "a72016b7237cf260",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9062_12728.mesh.x3d",
+   "sha256": "1916ac5dade84c71",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9062_12729.mesh.x3d",
+   "sha256": "f1edfb2b04a3e802",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9062_12730.mesh.x3d",
+   "sha256": "adf4d1aeadc4079b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9062_12731.mesh.x3d",
+   "sha256": "0d72e3ac06f88342",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9063_12726.mesh.x3d",
+   "sha256": "e23e0c04e9dba104",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9063_12727.mesh.x3d",
+   "sha256": "60ca732b01064aa7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9063_12728.mesh.x3d",
+   "sha256": "12f9831d0b91fe10",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9063_12729.mesh.x3d",
+   "sha256": "2a0eb51adb027bb3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9063_12730.mesh.x3d",
+   "sha256": "f03f66508613fe9f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9063_12731.mesh.x3d",
+   "sha256": "0ab996ec15d8b377",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9064_12726.mesh.x3d",
+   "sha256": "96f41072ce73b24d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9064_12727.mesh.x3d",
+   "sha256": "b3d56971d06e6090",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9064_12728.mesh.x3d",
+   "sha256": "04cf5ca702ad574e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9064_12729.mesh.x3d",
+   "sha256": "8e5573d0af4ceabd",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9064_12730.mesh.x3d",
+   "sha256": "457bd989924f6a57",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9064_12731.mesh.x3d",
+   "sha256": "db1fb434d1c01526",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9065_12726.mesh.x3d",
+   "sha256": "5406c3f53b08f592",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9065_12727.mesh.x3d",
+   "sha256": "bcebc7cfe865226e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9065_12728.mesh.x3d",
+   "sha256": "4d655ab39792ce21",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9065_12729.mesh.x3d",
+   "sha256": "a5acbdf962f7a234",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9065_12730.mesh.x3d",
+   "sha256": "f5847d8b79bab0c0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z15_9065_12731.mesh.x3d",
+   "sha256": "550f19fe760e8e35",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_33_48.mesh.x3d",
+   "sha256": "be9411c4ff5e82da",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_33_49.mesh.x3d",
+   "sha256": "f06977c182ae9861",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_33_50.mesh.x3d",
+   "sha256": "5fbace41443d1fc5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_33_51.mesh.x3d",
+   "sha256": "dab49cd120eff636",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_34_48.mesh.x3d",
+   "sha256": "eb1d073f368a8db4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_34_49.mesh.x3d",
+   "sha256": "5845a1fa93d94703",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_34_50.mesh.x3d",
+   "sha256": "ae07ebb6366f4d53",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_34_51.mesh.x3d",
+   "sha256": "58750d8f71c4cb77",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_35_48.mesh.x3d",
+   "sha256": "9713d8d399ee9030",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_35_49.mesh.x3d",
+   "sha256": "c28cbae925398a94",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_35_49.x3d",
+   "sha256": "b53a10b38c1eb6c6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_35_50.mesh.x3d",
+   "sha256": "dddf33afbb909b72",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_35_51.mesh.x3d",
+   "sha256": "add75e86725971f4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_36_48.mesh.x3d",
+   "sha256": "9522bd6507cd9930",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_36_49.mesh.x3d",
+   "sha256": "e8e48c5961ae8f91",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_36_50.mesh.x3d",
+   "sha256": "4ebef1f7bcbab28e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_36_51.mesh.x3d",
+   "sha256": "4cc8dce69f15b26e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_37_48.mesh.x3d",
+   "sha256": "80ba444ab543e25d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_37_49.mesh.x3d",
+   "sha256": "acc5c578dc22df53",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_37_50.mesh.x3d",
+   "sha256": "001518b6b39b1c72",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z7_37_51.mesh.x3d",
+   "sha256": "4a421da6c44aa1b5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z8_70_98.mesh.x3d",
+   "sha256": "bed5bf02c7432174",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z8_70_99.mesh.x3d",
+   "sha256": "43bced7302e2840a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z8_70_99.x3d",
+   "sha256": "5e7ce54ab02694df",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z8_71_98.mesh.x3d",
+   "sha256": "78fe741e62c4f375",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z8_71_99.mesh.x3d",
+   "sha256": "009fa9acf7b9c51f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z8_71_99.x3d",
+   "sha256": "8d01ac2146cf1425",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_140_198.mesh.x3d",
+   "sha256": "539340b4eafd1588",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_140_199.mesh.x3d",
+   "sha256": "4b8856293752098f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_141_198.mesh.x3d",
+   "sha256": "563053f873953f17",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_141_198.x3d",
+   "sha256": "6c1dacd43bbb76f8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_141_199.mesh.x3d",
+   "sha256": "9fb1ac15a5b786cd",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_141_199.x3d",
+   "sha256": "50510bb98efbbd07",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_142_198.mesh.x3d",
+   "sha256": "f03686e9111397ed",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_142_198.x3d",
+   "sha256": "a749dbddc5a0a001",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_142_199.mesh.x3d",
+   "sha256": "a5382207ef491d03",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_142_199.x3d",
+   "sha256": "217659f885a304ef",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_143_198.mesh.x3d",
+   "sha256": "be94eb52744b6d9b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/geotiling/v1/tiles/z9_143_199.mesh.x3d",
+   "sha256": "9c084c7a8a64fc9c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/giza-osiris-hall/v1/giza-osiris-hall.x3d",
+   "sha256": "39c5d18d50acd34d",
+   "routes": 22,
+   "uses": 0,
+   "classes": {
+    "baked": 22
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/giza-osiris-hall/v2/giza-osiris-hall-v2.x3d",
+   "sha256": "877aff00acd595f7",
+   "routes": 27,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 26
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/giza-osiris-hall/v3/giza-atlas-v3.x3d",
+   "sha256": "59bce411babf21fe",
+   "routes": 27,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 26
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/giza-osiris-hall/v4-horizon/horizon.x3d",
+   "sha256": "6d38b98a8ea63d4c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/giza-osiris-hall/v5/horizon.x3d",
+   "sha256": "75a0ef316359fa69",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/giza-osiris-hall/v6/giza-vi.x3d",
+   "sha256": "5ddfb099d4da8157",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/giza-osiris-hall/v6.3/giza-vi.x3d",
+   "sha256": "6ff6ea8faee93674",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-demiurge-webgpu/v1/data/bird/earth-clouds.x3d",
+   "sha256": "d64dc55edc75c841",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-demiurge-webgpu/v1/data/bird/earth-moon.x3d",
+   "sha256": "196f3025a92eff7b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-demiurge-webgpu/v1/data/bird/earth-planet.x3d",
+   "sha256": "b24062bfcf607d43",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-demiurge-webgpu/v1/data/bird/village.x3d",
+   "sha256": "d6411188a2219b71",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-demiurge-webgpu/v1/data/bird/villagers.x3d",
+   "sha256": "422a47b4d35a5809",
+   "routes": 102,
+   "uses": 9,
+   "classes": {
+    "baked": 102
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-gyroscope-webgpu/v1/gobbler3.x3d",
+   "sha256": "0772caea04e80d03",
+   "routes": 72,
+   "uses": 20,
+   "classes": {
+    "baked": 12,
+    "clock": 12,
+    "keyframe-next": 44,
+    "sensor": 1,
+    "event-logic": 3
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/drillfield/drillfield.x3d",
+   "sha256": "19ccc474ad549496",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 6,
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/drillfield/sky.x3d",
+   "sha256": "3bedba5f88b518c0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/giza/giza-nest.x3d",
+   "sha256": "69028d26bcbb9874",
+   "routes": 45,
+   "uses": 0,
+   "classes": {
+    "baked": 39,
+    "sensor": 1,
+    "event-logic": 1,
+    "keyframe-next": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/giza/sky.x3d",
+   "sha256": "05bc48dd2a12e7c0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/materials/materials.x3d",
+   "sha256": "5b974696860d957e",
+   "routes": 9,
+   "uses": 0,
+   "classes": {
+    "baked": 9
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/materials/sky.x3d",
+   "sha256": "409b790df4264098",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/pantheon/pantheon.x3d",
+   "sha256": "f85bccbaee0d9887",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/data/worlds/pantheon/sky.x3d",
+   "sha256": "393d9adc716ebcc2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/source/bird.x3d",
+   "sha256": "904ce6a3541cd372",
+   "routes": 428,
+   "uses": 160,
+   "classes": {
+    "baked": 330,
+    "clock": 14,
+    "keyframe-next": 50,
+    "sensor": 14,
+    "event-logic": 20
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler-worlds-within/v1/source/giza-nest.x3d",
+   "sha256": "1c836dc08d632bc4",
+   "routes": 45,
+   "uses": 0,
+   "classes": {
+    "baked": 39,
+    "sensor": 1,
+    "event-logic": 1,
+    "keyframe-next": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/gobbler3-webgpu/v1/gobbler3.x3d",
+   "sha256": "1fd1be536c4d66a6",
+   "routes": 64,
+   "uses": 18,
+   "classes": {
+    "baked": 12,
+    "clock": 11,
+    "keyframe-next": 37,
+    "sensor": 1,
+    "event-logic": 3
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/heritage-facade/v1/facade.x3d",
+   "sha256": "9d7cac704d9575bb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/heritage-geo/v1/burruss-geo.x3d",
+   "sha256": "b13ac7b42642e35c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/heritage-geo/v1/giza-provenance-twin.x3d",
+   "sha256": "cdad13067c7aad47",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/heritage-geo/v2/burruss-geo.x3d",
+   "sha256": "6bcdc4667c53e371",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/heritage-geo/v2/giza-provenance-twin.x3d",
+   "sha256": "0f2809b241413227",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/heritage-geo/v3/burruss-geo.x3d",
+   "sha256": "28328483b204ce54",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/heritage-geo/v3/giza-provenance-twin.x3d",
+   "sha256": "831a19670ded75fa",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/hypergraph/v1/hypergraph.x3d",
+   "sha256": "32b7e1efae4490ae",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/hypergraph/v2/hypergraph.x3d",
+   "sha256": "7c4a19c6d58719b6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/hypergraph/v3/hypergraph.x3d",
+   "sha256": "831439bd0d7aaf49",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/landscape-of-consciousness/v1/assets/landscape.x3d",
+   "sha256": "031daefea651c738",
+   "routes": 200,
+   "uses": 2405,
+   "classes": {
+    "sensor": 20,
+    "event-logic": 10,
+    "baked": 162,
+    "keyframe-next": 6,
+    "script": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/landscape-of-consciousness/v2/assets/landscape.x3d",
+   "sha256": "f768f8ef25c91e9f",
+   "routes": 200,
+   "uses": 2405,
+   "classes": {
+    "sensor": 20,
+    "event-logic": 10,
+    "baked": 162,
+    "keyframe-next": 6,
+    "script": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/library-hall-webgpu/v1/hall.x3d",
+   "sha256": "82ba4f79a31ff459",
+   "routes": 187,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 64,
+    "baked": 122,
+    "sensor": 1
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/live-dis/v1/scene/live-dis.x3d",
+   "sha256": "9d7452ae161631d1",
+   "routes": 14,
+   "uses": 0,
+   "classes": {
+    "other": 6,
+    "script": 4,
+    "keyframe-next": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/live-dis/v1/scene/models/helicopter.x3d",
+   "sha256": "2e5f17141ef73596",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/live-dis/v1/scene/models/ship.x3d",
+   "sha256": "a485decd692ac3d2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/live-dis/v1/scene/models/unknown.x3d",
+   "sha256": "f97c9f1e6f168889",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/live-dis/v1/tests/fixtures/probe-scene.x3d",
+   "sha256": "f0fbc7fee70e8708",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/llm-trace-3d/v1/out/trace-scene.x3d",
+   "sha256": "afab9ae18aa46455",
+   "routes": 38,
+   "uses": 0,
+   "classes": {
+    "baked": 38
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/loomsong/v1/worlds/ode.x3d",
+   "sha256": "b43ad7c041d14ab2",
+   "routes": 41,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 41
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/loomsong/v1/worlds/turca.x3d",
+   "sha256": "64f6f459ac4fad3b",
+   "routes": 46,
+   "uses": 1,
+   "classes": {
+    "keyframe-next": 46
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/lumen-interference-xite/v1/lumen-interference.x3d",
+   "sha256": "6ec549c2a6a7e396",
+   "routes": 9,
+   "uses": 0,
+   "classes": {
+    "script": 9
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/manifold/v1/scenes/manifold.x3d",
+   "sha256": "813c89bacb88e81b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/marble-atlas/v1/worlds/atlas-studio.x3d",
+   "sha256": "0824e89375669120",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/marble-atlas/v1/worlds/labels-correct.x3d",
+   "sha256": "aea06c571eb48447",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/marble-atlas/v1/worlds/labels-fov-horizontal.x3d",
+   "sha256": "2b2727299ec5f170",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/marble-atlas/v1/worlds/labels-pose-inverted.x3d",
+   "sha256": "15699eb232ae973c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/marble-atlas/v1/worlds/labels-rdf-unconverted.x3d",
+   "sha256": "fce666bc9ef595ca",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/masonic-lodge/v1/giza-lodge.x3d",
+   "sha256": "c1506b1c4e3c1f62",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/masonic-lodge/v2/giza-lodge.x3d",
+   "sha256": "4f089901739fc00d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/masonic-lodge/v3/giza-lodge.x3d",
+   "sha256": "0657243d9f1ce7d6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/masonic-lodge/v4/giza-lodge.x3d",
+   "sha256": "aee5c99210cc447a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/material-odyssey-webgpu/v1/odyssey.x3d",
+   "sha256": "523fa5633c6e9b48",
+   "routes": 289,
+   "uses": 424,
+   "classes": {
+    "baked": 280,
+    "keyframe-next": 9
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/math-concept-graph/v1/concept-graph.x3d",
+   "sha256": "3a53a5641486c8e5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/math-concept-graph/v2/concept-graph.x3d",
+   "sha256": "622a069d63c4d5a6",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/math-concept-graph/v3/concept-graph.x3d",
+   "sha256": "e67f99b0bfa134eb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/medical-provenance/v4/hanim-skeleton.x3d",
+   "sha256": "0460de05566c8440",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/medical-provenance/v5/scene/compare.x3d",
+   "sha256": "0a891eb7b781ed65",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/medical-provenance/v6/scene/ct-segments.x3d",
+   "sha256": "8ddc8efe6eb17cf3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/medical-provenance/v6/scene/ct-volume.x3d",
+   "sha256": "f48ab23024b785fb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/medical-provenance/v7/scene/ct-organ.x3d",
+   "sha256": "e820380a45570e20",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/enso-1997-98.x3d",
+   "sha256": "7311764e24ce47dd",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/enso-2010-11.x3d",
+   "sha256": "d910a5f680adbf91",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/enso-2015-16.x3d",
+   "sha256": "0adb18aad7aa6d6e",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/enso-2026.x3d",
+   "sha256": "2b7eab45b7677b42",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/mesh-1997-12.x3d",
+   "sha256": "db2de9326e93ea22",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/mesh-2010-12.x3d",
+   "sha256": "68effd3f1c9bf397",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/mesh-2015-12.x3d",
+   "sha256": "52debaf75f9f9e56",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/obrian-enso/v1/scenes/mesh-2026-10.x3d",
+   "sha256": "d5686ae7cac0cf5a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ontology-constellation/v1/ontology-constellation.x3d",
+   "sha256": "708ee7f4fde0dc75",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ontology-lab/v2/companion/examples/fault-F1-repaired.x3d",
+   "sha256": "54c82e2d90572d1f",
+   "routes": 2,
+   "uses": 6,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/open3d-ml-bridge/v1/assets/open3d-segmentation.x3d",
+   "sha256": "57d1f3a1814eb358",
+   "routes": 0,
+   "uses": 16,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/open3d-ml-bridge/v2/assets/open3d-rohbau.x3d",
+   "sha256": "6b05219df7b5dd6d",
+   "routes": 0,
+   "uses": 48,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/orderbook-3d/v1/out/orderbook-scene.x3d",
+   "sha256": "5dd2f739415ab31e",
+   "routes": 92,
+   "uses": 654,
+   "classes": {
+    "baked": 92
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/otel-trace-3d/v1/out/hotrod-scene.x3d",
+   "sha256": "40ae81b9544a3954",
+   "routes": 190,
+   "uses": 0,
+   "classes": {
+    "baked": 190
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/otel-trace-3d/v1/out/otel-demo-scene.x3d",
+   "sha256": "f2a6ad687acc810a",
+   "routes": 90,
+   "uses": 0,
+   "classes": {
+    "baked": 90
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/otel-trace-3d/v1/out/petclinic-scene.x3d",
+   "sha256": "d7538cb2acfa9bd5",
+   "routes": 40,
+   "uses": 0,
+   "classes": {
+    "baked": 40
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/haul/v1/assets/trailer.x3d",
+   "sha256": "e8f46821d4d03eb7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/haul/v1/assets/truck.x3d",
+   "sha256": "973b478c6f3959a9",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/haul/v1/levels/level1.x3d",
+   "sha256": "fda67edc399f5a24",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/haul/v1/levels/level2.x3d",
+   "sha256": "a41ac381d48e3e7f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/haul/v1/levels/level3.x3d",
+   "sha256": "a09b6993c9500236",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/haul/v1/levels/level4.x3d",
+   "sha256": "dbf351abc71d0d7b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/haul/v1/levels/level5.x3d",
+   "sha256": "327488bffd26e671",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/slab/v1/assets/skier.x3d",
+   "sha256": "703c99c819500db2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/slab/v1/levels/level1.x3d",
+   "sha256": "47207b0327ca1dbb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/slab/v1/levels/level2.x3d",
+   "sha256": "058e3b1afda4e3a4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/slab/v1/levels/level3.x3d",
+   "sha256": "b0d68a56bd62d73c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/thermal/v1/assets/glider.x3d",
+   "sha256": "80f85603e0489045",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/thermal/v1/levels/ridge-day.x3d",
+   "sha256": "f053990770524878",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/playcanvas/tidewright/v1/levels/spring-melt.x3d",
+   "sha256": "3af6e5c76ed2e77a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/avalanche/builtin.x3d",
+   "sha256": "dccac6bde9480933",
+   "routes": 160,
+   "uses": 0,
+   "classes": {
+    "baked": 160
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/avalanche/cannon.x3d",
+   "sha256": "5385db20f36eb96c",
+   "routes": 160,
+   "uses": 0,
+   "classes": {
+    "baked": 160
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/avalanche/live.x3d",
+   "sha256": "23e1cc4461ecd101",
+   "routes": 90,
+   "uses": 0,
+   "classes": {
+    "physics": 90
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/avalanche/rapier.x3d",
+   "sha256": "bc5550d5c143a8be",
+   "routes": 160,
+   "uses": 0,
+   "classes": {
+    "baked": 160
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/cradle/builtin.x3d",
+   "sha256": "eeeaecaf9d625ad0",
+   "routes": 20,
+   "uses": 0,
+   "classes": {
+    "baked": 20
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/cradle/cannon.x3d",
+   "sha256": "f39a815d56706adb",
+   "routes": 20,
+   "uses": 0,
+   "classes": {
+    "baked": 20
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/cradle/live.x3d",
+   "sha256": "faf56034ffc8cb50",
+   "routes": 12,
+   "uses": 10,
+   "classes": {
+    "physics": 12
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/cradle/rapier.x3d",
+   "sha256": "dda4cefbe7533b5c",
+   "routes": 20,
+   "uses": 0,
+   "classes": {
+    "baked": 20
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/gate/builtin.x3d",
+   "sha256": "b5897a3f188442b5",
+   "routes": 12,
+   "uses": 0,
+   "classes": {
+    "baked": 12
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/gate/cannon.x3d",
+   "sha256": "5f1a51303895b21c",
+   "routes": 12,
+   "uses": 0,
+   "classes": {
+    "baked": 12
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/gate/live.x3d",
+   "sha256": "b4db1fc7ae969b67",
+   "routes": 16,
+   "uses": 4,
+   "classes": {
+    "physics": 16
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/rigid-engines/v1/data/gate/rapier.x3d",
+   "sha256": "1f6f7f369abafc2f",
+   "routes": 12,
+   "uses": 0,
+   "classes": {
+    "baked": 12
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/salon-two-centuries/v1/assets/salon.x3d",
+   "sha256": "a295ff90fdce9a8c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/salon-two-centuries/v2/assets/salon.x3d",
+   "sha256": "32eee47f9808364c",
+   "routes": 24,
+   "uses": 0,
+   "classes": {
+    "sensor": 24
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/segment-sphere/v1/assets/segment-sphere.x3d",
+   "sha256": "632e93ad78a2c756",
+   "routes": 3,
+   "uses": 656,
+   "classes": {
+    "script": 3
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/spring-bone/v1/spring-lab.x3d",
+   "sha256": "0318006f6053bfaa",
+   "routes": 13,
+   "uses": 0,
+   "classes": {
+    "baked": 10,
+    "sensor": 3
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/spring-bone/v1/x3d/SpringBone.x3d",
+   "sha256": "b88900e531bc60b0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/stem/v1/chirp/scenes/chirp.x3d",
+   "sha256": "9c922d5138b3e687",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/stem/v1/electron-cloud/scenes/cloud.x3d",
+   "sha256": "d2892785a229afc2",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/stem/v1/living-heart/scenes/heart.x3d",
+   "sha256": "38623cff17187a49",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/stem/v1/turing-garden/scenes/garden.x3d",
+   "sha256": "8cc6bd9e3a54787d",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/stem/v1/vortex-sound/scenes/vortex.x3d",
+   "sha256": "14c20b0a4796aa96",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/atlas.x3d",
+   "sha256": "6a4337213103d5fd",
+   "routes": 0,
+   "uses": 21,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/bauhaus.x3d",
+   "sha256": "4096ad35d7a53862",
+   "routes": 0,
+   "uses": 13,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/blueprint.x3d",
+   "sha256": "89aeda430952c4c2",
+   "routes": 0,
+   "uses": 21,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/brass.x3d",
+   "sha256": "b2c5c8ab6a97028a",
+   "routes": 72,
+   "uses": 8,
+   "classes": {
+    "baked": 72
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/ink-wash.x3d",
+   "sha256": "159375d7ebbcc5b5",
+   "routes": 0,
+   "uses": 6,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/manuscript.x3d",
+   "sha256": "57177d456473ea76",
+   "routes": 0,
+   "uses": 15,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/maquette.x3d",
+   "sha256": "06863155333aeb33",
+   "routes": 0,
+   "uses": 10,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/neon-noir.x3d",
+   "sha256": "35a47fa94a310885",
+   "routes": 72,
+   "uses": 12,
+   "classes": {
+    "baked": 72
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/risograph.x3d",
+   "sha256": "4f9ed51920cb6352",
+   "routes": 0,
+   "uses": 13,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/terracotta.x3d",
+   "sha256": "3e0d83941fa558a4",
+   "routes": 0,
+   "uses": 10,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/thermal.x3d",
+   "sha256": "9685d6b9e53f4182",
+   "routes": 2,
+   "uses": 10,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/style-loom/v1/worlds/viridis-lab.x3d",
+   "sha256": "b573bdba058bcbf1",
+   "routes": 0,
+   "uses": 17,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v1/01-cannonball.x3d",
+   "sha256": "15a63cfcfbaf3947",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v1/03-billiards.x3d",
+   "sha256": "9a647270e095d7db",
+   "routes": 64,
+   "uses": 0,
+   "classes": {
+    "baked": 64
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v1/05-bead-xpbd.x3d",
+   "sha256": "708bf0aee6466512",
+   "routes": 16,
+   "uses": 0,
+   "classes": {
+    "baked": 16
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v2/10-jelly.x3d",
+   "sha256": "71d2948b399a984c",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 6
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v2/14-cloth.x3d",
+   "sha256": "48a1b7dbc06a0842",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v2/20-water.x3d",
+   "sha256": "533ed920e1d5f738",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4,
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v3/03-billiards-fixed.x3d",
+   "sha256": "4ee9a4288395b80e",
+   "routes": 64,
+   "uses": 0,
+   "classes": {
+    "baked": 64
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v3/06-pendulum-engines.x3d",
+   "sha256": "1ca479e29245e4d1",
+   "routes": 8,
+   "uses": 0,
+   "classes": {
+    "baked": 8
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v4/11-hashing.x3d",
+   "sha256": "04ee4a0f03545c60",
+   "routes": 800,
+   "uses": 400,
+   "classes": {
+    "baked": 800
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v4/17-smoke-tunnel.x3d",
+   "sha256": "4dec9cec34560d08",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v4/25-double-pendulum.x3d",
+   "sha256": "0897d602b56e1234",
+   "routes": 24,
+   "uses": 0,
+   "classes": {
+    "baked": 16,
+    "keyframe-next": 8
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v5/15-cloth-selfcollision.x3d",
+   "sha256": "a180f2a1252da94d",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v5/18-flip-slosh.x3d",
+   "sha256": "22dd1bac336275d1",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 2,
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v5/22-rigid-lab.x3d",
+   "sha256": "0236ace39400358a",
+   "routes": 18,
+   "uses": 0,
+   "classes": {
+    "baked": 18
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v6/19-ode-integrators.x3d",
+   "sha256": "cd19594034cc48e9",
+   "routes": 12,
+   "uses": 0,
+   "classes": {
+    "baked": 12
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v6/23-sweep-and-prune.x3d",
+   "sha256": "0e1cfaa6bcd01e29",
+   "routes": 800,
+   "uses": 0,
+   "classes": {
+    "baked": 800
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/ten-minute-physics/v6/24-morton-bvh.x3d",
+   "sha256": "f7e56dbe34197a10",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 2,
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/tether-firehose/v4/data/physics-ledger.x3d",
+   "sha256": "30dae46841ec2ca0",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/three-pathtracer/v1/scenes/e1-pbr-grid.x3d",
+   "sha256": "5f1149831d16cf6e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/three-pathtracer/v1/scenes/e2-cornell-box.x3d",
+   "sha256": "033a7a4065cc9765",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/three-pathtracer/v1/scenes/e3-light-ladder.x3d",
+   "sha256": "50f2086e9799bc2a",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/timeline-theatre-gsap/v1/scenes/gsap-orbit.x3d",
+   "sha256": "2d983bb791ad2830",
+   "routes": 12,
+   "uses": 0,
+   "classes": {
+    "baked": 12
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/timeline-theatre-gsap/v1/scenes/stage.x3d",
+   "sha256": "e7418cf80736501e",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/timeline-theatre-gsap/v1/scenes/theatre-box.x3d",
+   "sha256": "9bcc18a7c4fe876e",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "baked": 10
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/timeline-theatre-gsap/v2/scenes/stage.x3d",
+   "sha256": "5414ead13b10de3c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/webgpu-compute/v1/compute/fixtures/hanim-chain.x3d",
+   "sha256": "47e852aaf5f41d4d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/webgpu-compute/v1/compute/fixtures/nurbs-patches.x3d",
+   "sha256": "7f6f700cdc53a987",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/webgpu-compute/v1/compute/fixtures/particles-cone-wind.x3d",
+   "sha256": "5bea3fc14f5d3ecf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/webgpu-compute/v1/compute/fixtures/splats-disc.x3d",
+   "sha256": "b3786b2637a2574b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/webgpu-compute/v1/compute/fixtures/volume-mip.x3d",
+   "sha256": "450b1c334fa8b84f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/webgpu-compute/v1/compute/fixtures/volume-opacity.x3d",
+   "sha256": "d7a1aeb91c1b22f3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-giza-flight/v1/giza-tour.x3d",
+   "sha256": "610a60cef72c2d50",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-web/v1/scenes/01_primitives.x3d",
+   "sha256": "81cd3cb58180e7fa",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-web/v1/scenes/02_indexed_face_sets.x3d",
+   "sha256": "ea2488dcc3af1603",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-web/v1/scenes/03_def_use_switch.x3d",
+   "sha256": "6540c6946c6b5b6d",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-web/v1/scenes/04_lines_and_points.x3d",
+   "sha256": "6e0d28a733d59d73",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-web/v1/scenes/05_still_life.x3d",
+   "sha256": "304742c2fe748dbd",
+   "routes": 0,
+   "uses": 3,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-web/v1/scenes/06_terrain.x3d",
+   "sha256": "a45abdb5a7bc73d4",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wgpu-web/v1/scenes/07_strips_and_fans.x3d",
+   "sha256": "ce9d98239cd30156",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wire-lab/v3/worlds/counter.x3d",
+   "sha256": "52320943c2561258",
+   "routes": 5,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "event-logic": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wire-lab/v3/worlds/door.x3d",
+   "sha256": "6e5f20754da5cb40",
+   "routes": 3,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/wire-lab/v3/worlds/snake.x3d",
+   "sha256": "5def90f6679ef847",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "baked": 2,
+    "follower": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/x3d-gltf-one-behaviour/v1/scenes/axes-tumble.x3d",
+   "sha256": "ba1819e3bdd62abd",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/x3d-gltf-one-behaviour/v1/scenes/colour-wrap.x3d",
+   "sha256": "0055430bba049717",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/x3d-gltf-one-behaviour/v1/scenes/fade-and-tint.x3d",
+   "sha256": "56a6beb2c66da300",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/x3d-gltf-one-behaviour/v1/scenes/glow-click.x3d",
+   "sha256": "161bcfbedc805140",
+   "routes": 3,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/x3d-gltf-one-behaviour/v1/scenes/one-clock-two-targets.x3d",
+   "sha256": "1f84bbd2329800c7",
+   "routes": 4,
+   "uses": 0,
+   "classes": {
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/x3d-gltf-one-behaviour/v1/scenes/switch-cycle.x3d",
+   "sha256": "a01cd339896ea12d",
+   "routes": 2,
+   "uses": 0,
+   "classes": {
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/x3d-gltf-one-behaviour/v1/scenes/two-buttons.x3d",
+   "sha256": "1e60b6264ad39ece",
+   "routes": 6,
+   "uses": 0,
+   "classes": {
+    "sensor": 2,
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/xray-binary/v1/assets/city-baked.x3d",
+   "sha256": "ec3a3cfd6e3b5dcf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/xray-binary/v1/assets/xray-binary.x3d",
+   "sha256": "24cfebd1a3a76685",
+   "routes": 24,
+   "uses": 0,
+   "classes": {
+    "baked": 24
+   }
+  },
+  {
+   "source": "x3d.demo",
+   "path": "docs/demos/xray-binary/v1/data/xray.x3d",
+   "sha256": "a7a8e87794209df5",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "tools/assurance/controls/malformed/scenes/a.x3d",
+   "sha256": "be51243862d70682",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.demo",
+   "path": "tools/assurance/controls/malformed/scenes/b.x3d",
+   "sha256": "7af5dd01f19e7b34",
+   "parse_error": "no element found: line 2, column 0"
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/demos/dominoes-spiral.x3d",
+   "sha256": "0a1d9ccecadbff04",
+   "routes": 268,
+   "uses": 399,
+   "classes": {
+    "physics": 268
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/demos/galton-board.x3d",
+   "sha256": "533d674c5381c895",
+   "routes": 480,
+   "uses": 1478,
+   "classes": {
+    "physics": 480
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/demos/musicbox-twinkle.x3d",
+   "sha256": "a90a8ddc40e2cd26",
+   "routes": 23,
+   "uses": 182,
+   "classes": {
+    "baked": 2,
+    "physics": 21
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/demos/trebuchet-keep.x3d",
+   "sha256": "6c89f87b3e39b98e",
+   "routes": 270,
+   "uses": 433,
+   "classes": {
+    "physics": 270
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/experiments/machine-with-sound.x3d",
+   "sha256": "08b811190832e0f4",
+   "routes": 133,
+   "uses": 242,
+   "classes": {
+    "baked": 2,
+    "physics": 131
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/experiments/marble-minimal-friction2-zero.x3d",
+   "sha256": "e1c32a39517b8f88",
+   "routes": 3,
+   "uses": 19,
+   "classes": {
+    "physics": 3
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/experiments/ode-only-fields.x3d",
+   "sha256": "d8db650bff91fb43",
+   "routes": 1,
+   "uses": 7,
+   "classes": {
+    "physics": 1
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/experiments/race-ghost.x3d",
+   "sha256": "bba4bcf35adea077",
+   "routes": 22,
+   "uses": 124,
+   "classes": {
+    "keyframe-next": 1,
+    "physics": 21
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/experiments/race-main.x3d",
+   "sha256": "70580c8ba3d683ec",
+   "routes": 133,
+   "uses": 242,
+   "classes": {
+    "baked": 2,
+    "physics": 131
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/joints-and-sensors.x3d",
+   "sha256": "3adc2be8a841eb2b",
+   "routes": 25,
+   "uses": 53,
+   "classes": {
+    "baked": 2,
+    "physics": 23
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/marble-machine-build.x3d",
+   "sha256": "7c383bbede47f3eb",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/marble-machine.x3d",
+   "sha256": "10500eef2e392c40",
+   "routes": 133,
+   "uses": 242,
+   "classes": {
+    "baked": 2,
+    "physics": 131
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/marble-minimal.x3d",
+   "sha256": "6e2e8c4bff271d8a",
+   "routes": 3,
+   "uses": 19,
+   "classes": {
+    "physics": 3
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/bell.x3d",
+   "sha256": "f233c37fbc42124f",
+   "routes": 0,
+   "uses": 3,
+   "classes": {}
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/curve.x3d",
+   "sha256": "8d21bbe01e75ec38",
+   "routes": 0,
+   "uses": 2,
+   "classes": {}
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/dominoes.x3d",
+   "sha256": "73078c92dec627b8",
+   "routes": 20,
+   "uses": 22,
+   "classes": {
+    "physics": 20
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/elevator.x3d",
+   "sha256": "4013d3acd726f304",
+   "routes": 3,
+   "uses": 6,
+   "classes": {
+    "baked": 2,
+    "physics": 1
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/flipper.x3d",
+   "sha256": "04980d20606ce89f",
+   "routes": 2,
+   "uses": 8,
+   "classes": {
+    "physics": 2
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/funnel.x3d",
+   "sha256": "9a1aad6b9813731c",
+   "routes": 0,
+   "uses": 4,
+   "classes": {}
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/halfpipe.x3d",
+   "sha256": "e6d3d73ea7a09404",
+   "routes": 0,
+   "uses": 2,
+   "classes": {}
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/launcher.x3d",
+   "sha256": "58a6a60b0b2e5e56",
+   "routes": 2,
+   "uses": 10,
+   "classes": {
+    "physics": 2
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/pendulum.x3d",
+   "sha256": "56029102d2ca8378",
+   "routes": 2,
+   "uses": 8,
+   "classes": {
+    "physics": 2
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/ramp.x3d",
+   "sha256": "0530d7ae3cb7461b",
+   "routes": 0,
+   "uses": 2,
+   "classes": {}
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/seesaw.x3d",
+   "sha256": "d00a1b5e24300bdf",
+   "routes": 2,
+   "uses": 6,
+   "classes": {
+    "physics": 2
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/wheel.x3d",
+   "sha256": "cdf5fd4c3cb8ee17",
+   "routes": 2,
+   "uses": 8,
+   "classes": {
+    "physics": 2
+   }
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/xylophone.x3d",
+   "sha256": "9ae4041361ee9242",
+   "routes": 0,
+   "uses": 15,
+   "classes": {}
+  },
+  {
+   "source": "physx-bridge",
+   "path": "dist/scenes/pieces/zigzag.x3d",
+   "sha256": "16fa0dcd8e2c2f06",
+   "routes": 0,
+   "uses": 10,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/bench/live.x3d",
+   "sha256": "c5ebaaac2daccfa5",
+   "routes": 5,
+   "uses": 0,
+   "classes": {
+    "sensor": 1,
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/bridge/stilllife-x3d40.x3d",
+   "sha256": "1c33d87a06cf7960",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/drillfield/drillfield.x3d",
+   "sha256": "658316eeb72bc36e",
+   "routes": 10,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 6,
+    "baked": 4
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/hero/gobbler.x3d",
+   "sha256": "51571b421486e973",
+   "routes": 49,
+   "uses": 10,
+   "classes": {
+    "baked": 16,
+    "clock": 7,
+    "keyframe-next": 22,
+    "sensor": 1,
+    "event-logic": 3
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/hero/unwrap.x3d",
+   "sha256": "6c0b046076b1ca3b",
+   "routes": 41,
+   "uses": 1,
+   "classes": {
+    "baked": 30,
+    "sensor": 1,
+    "keyframe-next": 6,
+    "event-logic": 4
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/materials/materials.x3d",
+   "sha256": "c243f4921bc0b38d",
+   "routes": 9,
+   "uses": 0,
+   "classes": {
+    "baked": 9
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/annotation-standard.x3d",
+   "sha256": "a4b801e9a9ef06d2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/annotation.x3d",
+   "sha256": "063ed1c4ec79bd9b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/geolod-no-origin.x3d",
+   "sha256": "8d79ffc914e8b961",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/geolod-origin.x3d",
+   "sha256": "eb1262eb1dc3bbcc",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/nurbs-weights-premultiplied.x3d",
+   "sha256": "0586ae4cfebda8ce",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/nurbs-weights.x3d",
+   "sha256": "f4b2c6725b4a6c3c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/profile-tables-fixed.x3d",
+   "sha256": "a1fbd57d1abe3ae8",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/profile-tables.x3d",
+   "sha256": "6644865995a7efab",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/quaternion-wxyz.x3d",
+   "sha256": "353ab84ba22147ea",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/quaternion-xyzw.x3d",
+   "sha256": "027360329d4497de",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/repros/splat-url.x3d",
+   "sha256": "e0ff9e3c2437d216",
+   "routes": 0,
+   "uses": 1,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/splats/pantheon-stage-500k.x3d",
+   "sha256": "840f0eb657e87f1a",
+   "routes": 12,
+   "uses": 0,
+   "classes": {
+    "keyframe-next": 6,
+    "clock": 1,
+    "event-logic": 5
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/splats/pantheon-stage-light.x3d",
+   "sha256": "b36a24cdf141e780",
+   "routes": 5,
+   "uses": 0,
+   "classes": {
+    "clock": 3,
+    "baked": 2
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/planet-zoom.x3d",
+   "sha256": "cff7a969146a5601",
+   "routes": 22,
+   "uses": 5,
+   "classes": {
+    "baked": 20,
+    "sensor": 2
+   }
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-campus.x3d",
+   "sha256": "dd292825a4678c96",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-dsm.x3d",
+   "sha256": "24096feac80514df",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-globe-flat.x3d",
+   "sha256": "0d4ca6dcb255c388",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-globe.x3d",
+   "sha256": "a7a6d7fba3844079",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-region.x3d",
+   "sha256": "da54cb6f60d624bf",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-town-full.x3d",
+   "sha256": "b550804aec87456f",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-town.x3d",
+   "sha256": "f675735064e9b217",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/gifts/stars/stage-valley.x3d",
+   "sha256": "b3c5bbd4a7e7008c",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/shroud/x3d/shroud_cloth.x3d",
+   "sha256": "577b2b36c61a6ba1",
+   "routes": 0,
+   "uses": 12,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/shroud/x3d/shroud_formation.x3d",
+   "sha256": "1f26c67705b11162",
+   "routes": 0,
+   "uses": 1,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/shroud/x3d/shroud_lab.x3d",
+   "sha256": "11620f74c6501ff3",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/shroud/x3d/shroud_relief.x3d",
+   "sha256": "ed7cf779bf6bf9f7",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.poc",
+   "path": "assets/shroud/x3d/shroud_timeline.x3d",
+   "sha256": "24a1553696bb7a59",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.STEM",
+   "path": "studies/kerr2/scenes/kerr2.x3d",
+   "sha256": "256bb4fc82cadfe2",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.STEM",
+   "path": "studies/manifold/.work/moment-0.x3d",
+   "sha256": "6c5725f9a9c26d2b",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  },
+  {
+   "source": "x3d.STEM",
+   "path": "studies/manifold/.work/probe/probe.x3d",
+   "sha256": "d78e36183c202f72",
+   "routes": 0,
+   "uses": 0,
+   "classes": {}
+  }
+ ]
+}

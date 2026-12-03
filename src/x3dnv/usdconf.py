@@ -49,6 +49,10 @@ def reference_cmd(lane: str, loom: Path | None) -> list[str] | None:
         return [py, "-m", "x3dnv.x3d2usdphysics", "{in}", "{out}"]
     if lane == "splats":
         return [py, "-m", "x3dnv.splats", "{in}", "{out}"]
+    if lane in ("behaviour", "instancing", "lights", "hanim", "proto"):
+        if not loom:
+            return None
+        return [py, "-m", "x3dnv.x3d2usdbehave", "{in}", "{out}", "--loom", str(loom)]
     raise ValueError(lane)
 
 
@@ -139,8 +143,23 @@ def _value_anywhere(stage, value):
     return False
 
 
+_SKINNED = {}
+
+
+def _skinned(stage):
+    from pxr import Usd, UsdSkel
+    if not any(p.IsA(UsdSkel.Root) for p in stage.Traverse()):
+        return stage
+    key = id(stage)
+    if key not in _SKINNED:
+        flat = Usd.Stage.Open(stage.Flatten())
+        UsdSkel.BakeSkinning(flat.Traverse())
+        _SKINNED[key] = (stage, flat)        # hold the source too, so its id is not reused while cached
+    return _SKINNED[key][1]
+
+
 def check(stage, a) -> tuple[bool, str]:
-    from pxr import Usd, UsdGeom
+    from pxr import Gf, Usd, UsdGeom
     k = a["kind"]
     if k == "count":
         n = sum(1 for _ in _prims(stage, a))
@@ -152,7 +171,10 @@ def check(stage, a) -> tuple[bool, str]:
             at = p.GetAttribute(a["attr"])
             if not at or not at.HasValue():
                 continue
-            v = at.Get()
+            v = at.Get(Usd.TimeCode(stage.GetStartTimeCode() + a["t"] * stage.GetTimeCodesPerSecond())) \
+                if "t" in a else at.Get()
+            if v is None:
+                continue
             seen.append(v)
             if "len" in a and len(v) == a["len"]:
                 return True, f"len {len(v)} on {p.GetPath()}"
@@ -188,6 +210,37 @@ def check(stage, a) -> tuple[bool, str]:
         ok = math.isclose(size[ui], sy, abs_tol=tol) and all(
             math.isclose(g, w, abs_tol=tol) for g, w in zip(rest, sorted([sx, sz])))
         return ok, f"size {[round(s, 6) for s in size]} with upAxis {up}"
+    if k == "center_at":
+        # world bounding-box centre along X3D's x axis at t seconds (x is x in both Y-up and Z-up conversions).
+        # A stage with UsdSkel is graded on its skinned result (UsdSkel.BakeSkinning on an in-memory copy), so a
+        # translator may carry H-Anim as a skeleton or as plain animated Xforms.
+        stage = _skinned(stage)
+        tc = stage.GetStartTimeCode() + a["t"] * stage.GetTimeCodesPerSecond()
+        # gprims only: a Skeleton's own extent (its joint positions) is not geometry
+        cache = UsdGeom.BBoxCache(Usd.TimeCode(tc), [UsdGeom.Tokens.default_], useExtentsHint=False)
+        r = Gf.Range3d()
+        for p in stage.Traverse(Usd.TraverseInstanceProxies()):
+            if p.IsA(UsdGeom.Gprim):
+                r.UnionWith(cache.ComputeWorldBound(p).ComputeAlignedRange())
+        if r.IsEmpty():
+            return False, "empty bounds"
+        cx = float(r.GetMidpoint()[0])
+        return math.isclose(cx, a["x"], abs_tol=a.get("tol", 1e-3)), f"centre x {cx:.5f} at time code {tc:g}"
+    if k == "visible_at":
+        # gprims whose computed visibility is not 'invisible' at t seconds: how many, and the x centre of their bounds
+        tc = Usd.TimeCode(stage.GetStartTimeCode() + a["t"] * stage.GetTimeCodesPerSecond())
+        cache = UsdGeom.BBoxCache(tc, [UsdGeom.Tokens.default_], useExtentsHint=False)
+        seen = [p for p in stage.Traverse(Usd.TraverseInstanceProxies()) if p.IsA(UsdGeom.Gprim)
+                and UsdGeom.Imageable(p).ComputeVisibility(tc) != UsdGeom.Tokens.invisible]
+        ok = len(seen) == a["count"]
+        cx = None
+        if seen and "center_x" in a:
+            r = Gf.Range3d()
+            for p in seen:
+                r.UnionWith(cache.ComputeWorldBound(p).ComputeAlignedRange())
+            cx = float(r.GetMidpoint()[0])
+            ok = ok and math.isclose(cx, a["center_x"], abs_tol=a.get("tol", 1e-3))
+        return ok, f"{len(seen)} visible" + (f", centre x {cx:.4f}" if cx is not None else "")
     if k == "def_kept":
         d = a["def"]
         for p in stage.Traverse():

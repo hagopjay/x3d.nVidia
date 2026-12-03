@@ -1,0 +1,120 @@
+# X3D ⇄ OpenUSD: where Phases 1–2 ended, and Phase 3
+
+*2 Dec 2026. Closes the research line started in `docs/PHASE1.md` and `docs/STRATEGY-PHASE2.md` (PR #6).
+Each number below names its receipt. Status words: **verified** (a receipt or a test shows it), **inferred** (reasoned from verified facts), **not checked**.*
+
+## 1. Final state
+
+| | Phase 1 (1 Dec) | End of Phase 2 (2 Dec) | Source |
+|---|---|---|---|
+| Conformance cases | 14 | **31** (scene 5, physics 8, splats 1, behaviour 11, instancing 2, lights 1, hanim 1, proto 2) | `conformance/cases.json` |
+| Reference result | 13 / 13, 1 probe lost | **29 / 29 pass, 2 probes lost** (DoubleAxisHingeJoint, TouchSensor ROUTE) | `receipts/usdconf-20261202-reference.json` |
+| X3D nodes measured | 21 | **36** of 266 (4.1 CD); 9 specified, 5 lost, 4 later | `docs/X3D-USD-MAPPING.md` (generated) |
+| Tests | 49 | **64**, each new lane with a negative control that must fail | `tests/` |
+| ROUTEs bakeable into USD | — | **76.0 %** (10,272 of 13,520), **73.0 %** without the 5 largest files | `receipts/behaviour-corpus-20261202b.json` |
+
+The census moved as each step landed (same 828 files, verified):
+
+| Step | Baked share |
+|---|---|
+| Position/Orientation → Transform | 49.6 % |
+| + Color/Scalar → UsdShade materials | 66.0 % |
+| + Boolean/IntegerSequencer, Switch → visibility | 71.4 % |
+| + HAnimJoint → UsdSkel, Scalar/Color → light, PROTO expansion | **76.0 %** |
+
+What is left of the 13,520 ROUTEs (receipt `…20261202b`):
+
+| Class | ROUTEs | Share | Who can carry it |
+|---|---|---|---|
+| Physics wiring | 1,644 | 12.2 % | UsdPhysics holds the state; a simulator makes the events |
+| **Interaction** (sensors, event logic, followers, clock control, scripts, other) | **1,061** | **7.8 %** | nothing in core USD: the **AOUSD CMI gap** |
+| Keyframe-next | 543 | 4.0 % | USD time samples, not baked yet. Top patterns: ComposedShader uniforms (42), Coordinate­Interpolator → points (63), interpolator chains (18), 2D interpolators |
+
+Notes on the last step:
+- The ROUTE total fell by one (13,521 → 13,520) because PROTO bodies are now counted once per instance, not once per declaration.
+- Over the corpus, PROTO expansion ran with no errors: 1,291 instances in 5 files, and 8 ExternProtoDeclare named as lost. It also reached 25 humanoids and 1,073 lights.
+- That run is `pre()` only, not full conversion. The loom scene lane still refuses most primitives (Box, Sphere, IndexedFaceSet), so whole-scene conversion of the corpus is **not checked**.
+
+## 2. What the three closing steps built (2 Dec)
+
+**Lights.** These are the *lights* lane and the case `behaviour-scalar-light-intensity`.
+
+| X3D | USD |
+|---|---|
+| DirectionalLight | `DistantLight` |
+| PointLight | `SphereLight` with treatAsPoint |
+| SpotLight | `SphereLight` + `ShapingAPI`, cone angle = cutOffAngle |
+
+- `direction` becomes a rotation of the light's −Z, and `location` a translation.
+- intensity and color are written as given. Both are unit-free multipliers, and UsdLux adds exposure (default 0).
+- ScalarInterpolator → `inputs:intensity`, and ColorInterpolator → `inputs:color` (HSV).
+- ambientIntensity, attenuation, radius, beamWidth and global have no UsdLux input. They are kept as `x3d:light:*` attributes.
+- Negative control: a static light must fail.
+- **Not checked:** how bright a rendered USD light looks next to X3D. "Intensity 1 in both" is a convention, not a calibration.
+
+**H-Anim → UsdSkel.** This is the *hanim* lane.
+- An HAnimHumanoid becomes a `SkelRoot` holding a `Skeleton` and a `SkelAnimation`.
+- Each joint sits at its X3D `center`. With that choice the pivot cancels into a translation: `local = T(translation + center − parent centre) · R · S`.
+- Each segment's meshes are bound rigidly (one joint index, weight 1).
+- The case grades the **skinned** result through `UsdSkel.BakeSkinning`, so a translator that writes plain animated Xforms passes as well.
+- Negative control: rotating about the origin instead of the shoulder must fail.
+- Skin weights (skinCoord), sites and displacers are reported lost. The architecture thread confirmed on 2 Dec that S6 D3 has no USD or UsdSkel work: it is rigid per bone (one splat cloud per limb), judged in X_ITE and x3d.wgpu only. Rigid-only here matches it, and skinning is Phase 3 D5.
+- **Not checked:** the stage shown in usdview or Omniverse. The evidence is the BakeSkinning maths only.
+
+**PROTO.** This is `src/x3dnv/protos.py`.
+- Each ProtoInstance is expanded with x3d.wgpu's rules from `crates/x3d-scene/src/proto.rs`:
+  - a per-instance DEF prefix;
+  - IS takes the fieldValue, else the default;
+  - interface ROUTEs are rewritten;
+  - later roots are hidden.
+- So the browser engine and the USD path read a PROTO the same way.
+- Each instance root keeps `x3d_ProtoInstance` and its fieldValues as `x3d:meta` attributes.
+- Negative control: a writer that ignores fieldValues must fail.
+- **Not done:** USD class prims with per-instance overrides (Phase 3, D2).
+
+## 3. Answers the research set out to find
+
+1. **The "≈35 new X3D nodes for USD alignment" claim has no findable source** (`work/nvidia-assessment/REPORT.md`). What the sources do support:
+   - X3D 4.1 CD adds 7 nodes over 4.0.
+   - The 38 SimReady/Omniverse feature rules come to about 3 nodes plus 3 fields (`docs/X3D-USD-GAPS.md`).
+2. **Strategy: be the yardstick, not a second translator.** UND DREAM Lab (Ellingworth, Bergstrom, Brutzman) is building the C++ plugin for the AOUSD/Adobe file-format plugins. `usdconf --cmd` can grade it unchanged, and that is verified with external-tool and empty-stage controls.
+3. **Behaviour is the wedge.**
+   - Three ROUTEs in four (76 %) are a function of time, and USD carries them today.
+   - The genuine standards gap is narrow and named: 1,061 interaction ROUTEs. Their patterns are tabled in `docs/BEHAVIOUR-CMI-GAPS.md`.
+   - That table is the input AOUSD CMI needs.
+   - Bias: the corpus is this project's own, mostly auto-playing demos. Treat 7.8 % as a floor.
+
+## 4. Phase 3: from yardstick to standard input
+
+**Goal.** By the end of Phase 3, a translator built by someone else is graded by this pack, and the CMI gap list stands on an unbiased sample. Translator-neutral grading stays the rule: assertions read USD facts only.
+
+| # | Deliverable | Done when | Needs | Gate |
+|---|---|---|---|---|
+| D1 | **Unbiased census**: sample the Web3D example archive (4,000+ scenes) | receipt over ≥ 1,000 archive files; interaction share with a 95 % interval; gap table re-generated | download (~GBs) | owner's yes (download) |
+| D2 | **PROTO as USD classes**: each ProtoDeclare a `class` prim of its default expansion; each instance a reference to it, with IS-bound fields as overrides and instanceable when it has none | `proto-instances` still passes; new case: 100 identical instances share one prototype (`Usd.Stage.GetPrototypes()` = 1) | — | — |
+| D3 | **Keyframe tail**: CoordinateInterpolator → `points`, NormalInterpolator → `normals`, interpolator chains, 2D interpolators → texture transform | keyframe-next < 1 %; one case per target with a negative control | — | — |
+| D4 | **Light calibration**: one X3D scene and its USD rendered side by side, X_ITE against Storm/RTX, luminance compared | a measured ratio per light type; mapping rows cite it | Rosetta referee (`tools/rosetta_check.py`); RTX needs a GPU host | GPU host |
+| D5 | **Skinned H-Anim**: skinCoord weights → `jointIndices`/`jointWeights` per vertex | a skinned case with a rigid-binding control that must fail | a skinned fixture; the D3 figure `splat-hanim/figure-segments.x3d` (11 joints, rigid) can be copied in as a second rigid case | owner's yes to copy it |
+| D6 | **Grade an outside translator**: run the pack against the DREAM Lab plugin (or any second translator) and publish the receipt | a receipt with that translator's name and commit | their build, or a public release | owner's yes to send the outreach draft (`work/nvidia-phase1/dream-lab-draft.md`) |
+| D7 | **Interaction, for real**: author OmniGraph action graphs for the top 3 CMI patterns (TouchSensor → BooleanFilter, ProximitySensor → TimeSensor.startTime, Transform.visible) | `behaviour-probe-touch-route` flips from lost to carried in Kit | Kit 110 on a GPU host | owner's yes |
+| D8 | **NVIDIA's own grade**: Omniverse Asset Validator on every reference output | validator receipt per case; failures mapped to `X3D-USD-GAPS.md` rows | validator install | owner's yes (install) |
+
+**Order.**
+1. D2 and D3 first: CPU only, no gates, and they finish the converter.
+2. D1 next, since it re-weights everything else.
+3. D6 is the strategic one: the moment the yardstick grades someone else.
+4. D4, D7 and D8 share a GPU host, so batch them.
+
+**Out of scope for Phase 3:**
+- Splats: S6, architecture thread.
+- Nsight/Warp observatories.
+- A second MCP server.
+- The NIM self-healing loop beyond its last hop (that needs the key holder, `docs/handoff-keyed-agent.md`).
+
+## 5. Not checked, all phases
+
+- No output was opened in usdview, Omniverse or Isaac. Every claim rests on pxr reads, BakeSkinning and BBoxCache.
+- Colour space: colours are written raw, and X3D 4.0 declares none.
+- Light brightness parity (D4).
+- Whole-scene conversion of the corpus: the census is ROUTE-only.
+- The DREAM Lab plugin's actual output (D6).
