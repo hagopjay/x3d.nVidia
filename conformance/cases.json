@@ -776,6 +776,241 @@
      "center_x": 3.5
     }
    ]
+  },
+  {
+   "id": "lights-static",
+   "lane": "lights",
+   "covers": [
+    "DirectionalLight",
+    "PointLight",
+    "SpotLight"
+   ],
+   "asserts": [
+    {
+     "kind": "count",
+     "type": "DistantLight",
+     "min": 1,
+     "max": 1
+    },
+    {
+     "kind": "attr",
+     "type": "DistantLight",
+     "attr": "inputs:intensity",
+     "approx": 0.7,
+     "tol": 1e-06
+    },
+    {
+     "kind": "attr",
+     "type": "DistantLight",
+     "attr": "inputs:color",
+     "approx": [
+      1,
+      0.5,
+      0
+     ],
+     "tol": 1e-06
+    },
+    {
+     "kind": "count",
+     "type": "SphereLight",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "kind": "attr",
+     "type": "SphereLight",
+     "attr": "inputs:intensity",
+     "approx": 0.4,
+     "tol": 1e-06
+    },
+    {
+     "kind": "attr",
+     "type": "SphereLight",
+     "attr": "inputs:shaping:cone:angle",
+     "approx": 28.64789,
+     "tol": 0.001
+    }
+   ]
+  },
+  {
+   "id": "behaviour-scalar-light-intensity",
+   "lane": "behaviour",
+   "covers": [
+    "ScalarInterpolator",
+    "PointLight"
+   ],
+   "asserts": [
+    {
+     "kind": "attr",
+     "type": "SphereLight",
+     "attr": "inputs:intensity",
+     "t": 0,
+     "approx": 1.0,
+     "tol": 0.0001
+    },
+    {
+     "kind": "attr",
+     "type": "SphereLight",
+     "attr": "inputs:intensity",
+     "t": 1,
+     "approx": 0.5,
+     "tol": 0.0001
+    },
+    {
+     "kind": "attr",
+     "type": "SphereLight",
+     "attr": "inputs:intensity",
+     "t": 2,
+     "approx": 0.0,
+     "tol": 0.0001
+    }
+   ]
+  },
+  {
+   "id": "hanim-joint-rotation",
+   "lane": "hanim",
+   "covers": [
+    "HAnimHumanoid",
+    "HAnimJoint",
+    "HAnimSegment",
+    "OrientationInterpolator"
+   ],
+   "asserts": [
+    {
+     "kind": "center_at",
+     "t": 0,
+     "x": 2.0,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 0.5,
+     "x": 1.70711,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 1,
+     "x": 1.0,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 2,
+     "x": 0.0,
+     "tol": 0.002
+    }
+   ]
+  },
+  {
+   "id": "proto-instances",
+   "lane": "proto",
+   "covers": [],
+   "asserts": [
+    {
+     "kind": "count",
+     "type": "Mesh",
+     "min": 2,
+     "max": 2
+    },
+    {
+     "kind": "bbox",
+     "x3d_size": [
+      4,
+      1,
+      0
+     ],
+     "tol": 1e-05
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "attr": "primvars:displayColor",
+       "approx": [
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:diffuseColor",
+       "approx": [
+        0,
+        0,
+        1
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "attr": "primvars:displayColor",
+       "approx": [
+        [
+         1,
+         0,
+         0
+        ]
+       ]
+      },
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:diffuseColor",
+       "approx": [
+        1,
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "value_anywhere",
+     "value": "Pennant",
+     "severity": "warn"
+    }
+   ]
+  },
+  {
+   "id": "proto-route-interface",
+   "lane": "proto",
+   "covers": [],
+   "asserts": [
+    {
+     "kind": "center_at",
+     "t": 0,
+     "x": 1.5,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 0.5,
+     "x": 1.06066,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 1,
+     "x": 0.0,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 2,
+     "x": -1.5,
+     "tol": 0.002
+    }
+   ]
   }
  ]
 }

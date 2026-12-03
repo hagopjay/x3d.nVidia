@@ -97,6 +97,11 @@ What it means:
 3. **Orientation/PositionInterpolator → HAnimJoint** as UsdSkel animation (240). This touches the architect's S6 D3 (H-Anim splats), so coordinate first.
 4. ScalarInterpolator → opacity and other scalars; then Coordinate/Normal interpolators → `points`/`normals`.
 
+**Steps 3.3–3.5 and 2 done (2 Dec, last):**
+- HAnimJoint → UsdSkel (rigid), Scalar/Color → light intensity/colour, and PROTO expansion with x3d.wgpu's rules.
+- Census **76.0 % baked**. The pack has 31 cases; the reference passes 29 / 29 and 64 tests pass.
+- Results, the closing report and the Phase 3 spec are in [`docs/PHASE3.md`](PHASE3.md).
+
 ## 5. Coordination
 
 - **Splats belong to the architecture thread (S6).** That thread covers the x3d.wgpu renderer (D0), x3d.wgpu in the Rosetta chain (D1, which will touch `tools/rosetta_check.py` here), the smart GLB, H-Anim splats, SPZ and perception. This branch does not touch `src/x3dnv/splats.py` or splat cases beyond the original `splats-three`.

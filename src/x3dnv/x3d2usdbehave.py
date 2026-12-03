@@ -7,6 +7,10 @@ ScalarInterpolator -> transparency, baked onto a UsdShade Material (UsdPreviewSu
 to every Shape that uses it (diffuse is mirrored to primvars:displayColor). Colours interpolate in HSV as X_ITE
 16.7.0 does (shorter hue path; a grey endpoint borrows the other hue).
 
+Also (2 Dec): DirectionalLight / PointLight / SpotLight -> UsdLux (Scalar/ColorInterpolator -> intensity / color);
+HAnimHumanoid -> SkelRoot + Skeleton + SkelAnimation, segments bound rigidly to their joints; ProtoInstance expanded
+first by x3dnv.protos (x3d.wgpu's rules). See docs/PHASE3.md.
+
 Three passes:
   1. pre    strip TimeSensor / *Interpolator / ROUTE (loom refuses them) and turn every USE into a placeholder
             Group carrying MetadataString x3d_USE, so loom writes the static scene;
@@ -46,6 +50,11 @@ INTERPOLATORS = ("PositionInterpolator", "OrientationInterpolator", "ColorInterp
 SEQUENCERS = ("BooleanSequencer", "IntegerSequencer")
 FRACTION_TARGETS = INTERPOLATORS + SEQUENCERS
 VISIBLE_TARGETS = ("Transform", "Group", "Shape", "Switch")
+LIGHTS = ("DirectionalLight", "PointLight", "SpotLight")
+# X3D light field -> UsdLux input; fields with no UsdLux input are kept as custom x3d:light:<field> attributes
+LIGHT_FIELDS = {"intensity": "intensity", "set_intensity": "intensity", "color": "color", "set_color": "color"}
+LIGHT_KEPT = ("ambientIntensity", "attenuation", "radius", "beamWidth", "global")
+JOINT_TARGETS = ("Transform", "HAnimJoint")
 # X3D material field -> UsdPreviewSurface input (colours); transparency is written as opacity = 1 - transparency
 MATERIAL_FIELDS = {"diffuseColor": "diffuseColor", "set_diffuseColor": "diffuseColor",
                    "baseColor": "diffuseColor", "set_baseColor": "diffuseColor",
@@ -70,7 +79,20 @@ def _is_behaviour(tag):
 
 def pre(root: ET.Element):
     """Return (static_root, behaviour) where behaviour lists the stripped nodes and ROUTEs, in document order."""
+    from x3dnv import protos
     root = copy.deepcopy(root)
+    proto_notes = protos.expand(root)
+    src = copy.deepcopy(root)            # the expanded scene, with behaviour: what chains() and post() resolve DEFs in
+    humanoids = _hanim_pre(root)
+    lights = {}
+    parents = {c: p for p in root.iter() for c in p}
+    for e in [e for e in root.iter() if e.tag in LIGHTS and not e.get("USE")]:
+        name = e.get("DEF") or f"__light{len(lights)}"
+        lights[name] = (e.tag, dict(e.attrib))
+        g = ET.Element("Group", {"DEF": name})
+        p = parents[e]
+        p.insert(list(p).index(e), g)
+        p.remove(e)
     nodes, routes, uses = {}, [], []
     defs = {e.get("DEF"): e for e in root.iter() if e.get("DEF")}
     res = lambda e: defs.get(e.get("USE"), e) if e.get("USE") else e  # noqa: E731
@@ -126,7 +148,55 @@ def pre(root: ET.Element):
             p.insert(list(p).index(e), ph)
             p.remove(e)
             uses.append(target)
-    return root, {"nodes": nodes, "routes": routes, "uses": uses, "switches": switches}
+    return root, {"nodes": nodes, "routes": routes, "uses": uses, "switches": switches, "lights": lights,
+                  "humanoids": humanoids, "protos": proto_notes, "src": src}
+
+
+def _hanim_pre(root):
+    """Each HAnimHumanoid -> a Transform (its own translation/rotation/scale) holding one Group per HAnimSegment
+    ("<humanoid>__seg<k>"), so loom writes the segment geometry in humanoid space. The joint tree is returned for
+    post(), which retypes the Transform as a SkelRoot and binds each segment rigidly to its joint.
+    Skin (skinCoord weights), sites and the joints/segments USE lists are not carried and are reported."""
+    out = {}
+    parents = {c: p for p in root.iter() for c in p}
+    for hum in [e for e in root.iter() if e.tag == "HAnimHumanoid" and not e.get("USE")]:
+        name = hum.get("DEF") or f"__humanoid{len(out)}"
+        joints, segs, lost = [], {}, []
+
+        def joint(j, parent):
+            k = len(joints)
+            jn = re.sub(r"[^A-Za-z0-9_]", "_", j.get("name") or j.get("DEF") or f"joint{k}")
+            path = f"{joints[parent]['path']}/{jn}" if parent is not None else jn
+            joints.append({"path": path, "DEF": j.get("DEF"), "parent": parent, "attrib": dict(j.attrib)})
+            for c in j:
+                if c.tag == "HAnimJoint" and not c.get("USE"):
+                    joint(c, k)
+                elif c.tag == "HAnimSegment" and not c.get("USE"):
+                    g = f"{name}__seg{len(segs)}"
+                    segs[g] = (k, [x for x in c if x.tag not in ("Coordinate", "HAnimDisplacer")
+                                   and x.get("containerField", "children") == "children"])
+                elif c.tag == "HAnimSite" or c.tag.startswith("HAnimDisplacer"):
+                    lost.append({"node": c.tag, "DEF": c.get("DEF"), "what": "not carried (rigid joints only)"})
+
+        for c in hum:
+            cf = c.get("containerField", "")
+            if c.tag == "HAnimJoint" and not c.get("USE") and cf in ("skeleton", ""):
+                joint(c, None)
+            elif cf in ("skin", "skinCoord", "skinNormal") and not c.get("USE"):
+                lost.append({"node": c.tag, "DEF": c.get("DEF"),
+                             "what": f"humanoid {cf} not carried (skinning weights: S6 D3)"})
+        t = ET.Element("Transform", {"DEF": name})
+        for f in ("translation", "rotation", "scale", "center", "scaleOrientation"):
+            if hum.get(f):
+                t.set(f, hum.get(f))
+        for g, (_, kids) in segs.items():
+            ge = ET.SubElement(t, "Group", {"DEF": g})
+            ge.extend(copy.deepcopy(kids))
+        p = parents[hum]
+        p.insert(list(p).index(hum), t)
+        p.remove(hum)
+        out[name] = {"joints": joints, "segments": {g: v[0] for g, v in segs.items()}, "lost": lost}
+    return out
 
 
 # --------------------------------------------------------------------------- maths
@@ -287,12 +357,16 @@ def chains(nodes, routes, defs):
         if fn not in fraction_of or ff not in ("value_changed", "value") or defs.get(tn) is None:
             continue
         itag, ttag = nodes[fn][0], defs[tn].tag
-        if ttag == "Transform" and tf in ANIMATED_FIELDS and itag in ("PositionInterpolator", "OrientationInterpolator"):
+        if ttag in JOINT_TARGETS and tf in ANIMATED_FIELDS and \
+                itag in ("PositionInterpolator", "OrientationInterpolator"):
             tracks.setdefault(tn, {})[ANIMATED_FIELDS[tf]] = fn
         elif ttag in MATERIALS and tf in MATERIAL_FIELDS and \
                 (itag == "ColorInterpolator") == (MATERIAL_FIELDS[tf] != "opacity") and \
                 itag in ("ColorInterpolator", "ScalarInterpolator"):
             mtracks.setdefault(tn, {})[MATERIAL_FIELDS[tf]] = fn
+        elif ttag in LIGHTS and tf in LIGHT_FIELDS and \
+                itag == ("ColorInterpolator" if LIGHT_FIELDS[tf] == "color" else "ScalarInterpolator"):
+            mtracks.setdefault(tn, {})[LIGHT_FIELDS[tf]] = fn
         elif itag == "BooleanSequencer" and tf in ("visible", "set_visible") and ttag in VISIBLE_TARGETS:
             vtracks[tn] = ("visible", fn)
         elif itag == "IntegerSequencer" and tf in ("whichChoice", "set_whichChoice") and ttag == "Switch":
@@ -346,6 +420,143 @@ def _write_material(stage, mdef, e):
     return mat, sh
 
 
+def _write_lights(stage, lights, report):
+    """X3D lights -> UsdLux, as a child prim "Light" of the placeholder Group pre() left in the light's place.
+    DirectionalLight -> DistantLight; PointLight -> SphereLight (treatAsPoint); SpotLight -> SphereLight
+    (treatAsPoint) + ShapingAPI cone angle = cutOffAngle. Both shine down local -Z, so `direction` becomes a rotation
+    of -Z onto it, and `location` a translation. intensity and color are written as given: both are unit-free
+    multipliers in X3D and UsdLux (UsdLux adds exposure, default 0). on FALSE -> visibility invisible. Fields with no
+    UsdLux input (ambientIntensity, attenuation, radius, beamWidth, global) are kept as x3d:light:<field>."""
+    from pxr import Gf, Sdf, UsdGeom, UsdLux
+    out = {}
+    for name, (tag, a) in lights.items():
+        holder = _prim_by_def(stage, name)
+        if holder is None:
+            report["lost"].append({"node": tag, "DEF": name, "what": "light holder not in the stage"})
+            continue
+        path = holder.GetPath().AppendChild("Light")
+        light = UsdLux.DistantLight.Define(stage, path) if tag == "DirectionalLight" else \
+            UsdLux.SphereLight.Define(stage, path)
+        p = light.GetPrim()
+        p.SetCustomDataByKey("x3d_node", tag)
+        p.SetCustomDataByKey("x3d_DEF", name)
+        holder.SetCustomDataByKey("x3d_node", tag + " holder")
+        light.CreateIntensityAttr(float(_f(a.get("intensity"), 1, [1])[0]))
+        light.CreateColorAttr(Gf.Vec3f(*_f(a.get("color"), 3, [1, 1, 1])))
+        m = Gf.Matrix4d(1)
+        if tag != "PointLight":
+            d = Gf.Vec3d(*_f(a.get("direction"), 3, [0, 0, -1]))
+            if d.GetLength() > 1e-12:
+                m.SetRotateOnly(Gf.Rotation(Gf.Vec3d(0, 0, -1), d.GetNormalized()))
+        if tag != "DirectionalLight":
+            light.CreateTreatAsPointAttr(True)
+            m.SetTranslateOnly(Gf.Vec3d(*_f(a.get("location"), 3, [0, 0, 0])))
+        if m != Gf.Matrix4d(1):
+            UsdGeom.Xformable(p).AddTransformOp(UsdGeom.XformOp.PrecisionDouble).Set(m)
+        if tag == "SpotLight":
+            cut = float(_f(a.get("cutOffAngle"), 1, [math.pi / 4])[0])
+            UsdLux.ShapingAPI.Apply(p).CreateShapingConeAngleAttr(math.degrees(cut))
+        if (a.get("on") or "true").lower() == "false":
+            UsdGeom.Imageable(p).CreateVisibilityAttr(UsdGeom.Tokens.invisible)
+        for f in LIGHT_KEPT:
+            if a.get(f) is not None:
+                p.CreateAttribute(f"x3d:light:{f}", Sdf.ValueTypeNames.String, custom=True).Set(a.get(f))
+        out[name] = light
+    report["lights"] = len(out)
+    return out
+
+
+def _joint_local(a, parent_center):
+    """UsdSkel local transform of an X3D HAnimJoint, as (translation, quaternion wxyz, scale).
+
+    X3D:   M = T(translation) T(center) R S T(-center), and the joint's frame is its parent's.
+    USD:   put each skeleton joint at its X3D centre, W_usd(j) = W_x3d(j) T(center_j). Then the local transform
+           is T(-c_parent) M T(c_j) = T(translation + center - c_parent) R S: the centre pivot cancels into a
+           translation, which is what SkelAnimation's translations / rotations / scales hold.
+    Skinning with bind = W_usd at rest gives W_x3d(t) W_x3d(rest)^-1 p: exactly X3D's rigid segment motion."""
+    if a.get("scaleOrientation") and abs(_f(a["scaleOrientation"], 4)[3]) > 1e-12:
+        raise SystemExit(f"HAnimJoint {a.get('DEF') or a.get('name')}: scaleOrientation refused")
+    c = np.array(_f(a.get("center"), 3, [0, 0, 0]))
+    t = np.array(_f(a.get("translation"), 3, [0, 0, 0])) + c - parent_center
+    return t, quat_from_aa(_f(a.get("rotation"), 4, [0, 0, 1, 0])), np.array(_f(a.get("scale"), 3, [1, 1, 1]))
+
+
+def _write_skeletons(stage, humanoids, joint_tracks, nodes, fraction_of, fps, report):
+    """Each humanoid: its Transform prim becomes a SkelRoot holding a Skeleton (joints at their X3D centres) and,
+    when joints are animated, a SkelAnimation sampled once per frame (rotations by slerp). Every mesh under a
+    segment Group is bound rigidly to its joint (one joint index, weight 1). Returns the last time code written."""
+    from pxr import Gf, UsdGeom, UsdSkel, Vt
+    end = 0
+    for name, h in humanoids.items():
+        report["lost"] += h["lost"]
+        root = _prim_by_def(stage, name)
+        if root is None or not h["joints"]:
+            report["lost"].append({"node": "HAnimHumanoid", "DEF": name, "what": "no joints or not in the stage"})
+            continue
+        root.SetTypeName("SkelRoot")
+        root.SetCustomDataByKey("x3d_node", "HAnimHumanoid")
+        J = h["joints"]
+        centers = [np.array(_f(j["attrib"].get("center"), 3, [0, 0, 0])) for j in J]
+        pc = lambda k: centers[J[k]["parent"]] if J[k]["parent"] is not None else np.zeros(3)  # noqa: E731
+        mat = lambda t, q, s: Gf.Matrix4d(*trs(t, q, s).T.flatten().tolist())  # noqa: E731
+        rest = [mat(*_joint_local(j["attrib"], pc(k))) for k, j in enumerate(J)]
+        world = []
+        for k, j in enumerate(J):
+            world.append(rest[k] * world[j["parent"]] if j["parent"] is not None else rest[k])  # Gf: row vectors
+        skel = UsdSkel.Skeleton.Define(stage, root.GetPath().AppendChild("Skeleton"))
+        tokens = [j["path"] for j in J]
+        skel.CreateJointsAttr(tokens)
+        skel.CreateJointNamesAttr([j["path"].split("/")[-1] for j in J])
+        skel.CreateRestTransformsAttr(Vt.Matrix4dArray(rest))
+        skel.CreateBindTransformsAttr(Vt.Matrix4dArray(world))
+        sroot_w = UsdGeom.Xformable(root).ComputeLocalToWorldTransform(0).GetInverse()
+        for g, k in h["segments"].items():
+            sp = _prim_by_def(stage, g)
+            if sp is None:
+                continue
+            sp.SetCustomDataByKey("x3d_node", "HAnimSegment")
+            for m in [x for x in stage.Traverse() if x.GetPath().HasPrefix(sp.GetPath()) and x.IsA(UsdGeom.Mesh)]:
+                b = UsdSkel.BindingAPI.Apply(m)
+                b.CreateSkeletonRel().SetTargets([skel.GetPath()])
+                b.CreateJointIndicesPrimvar(True, 1).Set([k])
+                b.CreateJointWeightsPrimvar(True, 1).Set([1.0])
+                b.CreateGeomBindTransformAttr(UsdGeom.Xformable(m).ComputeLocalToWorldTransform(0) * sroot_w)
+        mine = {J.index(j): joint_tracks[j["DEF"]] for j in J if j["DEF"] in joint_tracks}
+        if mine:
+            stage.SetTimeCodesPerSecond(fps)
+            stage.SetStartTimeCode(0)
+            anim = UsdSkel.Animation.Define(stage, root.GetPath().AppendChild("Animation"))
+            anim.CreateJointsAttr(tokens)
+            UsdSkel.BindingAPI.Apply(skel.GetPrim()).CreateAnimationSourceRel().SetTargets([anim.GetPath()])
+            cyc = max(float(nodes[fraction_of[i]][1].get("cycleInterval", 1)) for f in mine.values() for i in f.values())
+            frames = max(1, int(round(cyc * fps)))
+            end = max(end, frames)
+            ta, ra, sa = anim.CreateTranslationsAttr(), anim.CreateRotationsAttr(), anim.CreateScalesAttr()
+            for f in range(frames + 1):
+                T, R, S = [], [], []
+                for k, j in enumerate(J):
+                    t, q, s = _joint_local(j["attrib"], pc(k))
+                    for field, idef in mine.get(k, {}).items():
+                        c = float(nodes[fraction_of[idef]][1].get("cycleInterval", 1))
+                        kind, v = interp(nodes[idef][0], nodes[idef][1], min(1.0, (f / fps) / c))
+                        if field == "rotation" and kind == "q":
+                            q = v
+                        elif field == "translation" and kind == "v":
+                            t = np.array(v) + centers[k] - pc(k)
+                        elif field == "scale" and kind == "v":
+                            s = v
+                    T.append(Gf.Vec3f(*map(float, t)))
+                    R.append(Gf.Quatf(float(q[0]), Gf.Vec3f(*map(float, q[1:]))))
+                    S.append(Gf.Vec3h(*map(float, s)))
+                ta.Set(Vt.Vec3fArray(T), f)
+                ra.Set(Vt.QuatfArray(R), f)
+                sa.Set(Vt.Vec3hArray(S), f)
+            for k, fl in mine.items():
+                report["animated"].append({"DEF": J[k]["DEF"], "fields": sorted(fl), "frames": frames + 1})
+        report.setdefault("humanoids", []).append({"DEF": name, "joints": len(J), "segments": len(h["segments"])})
+    return end
+
+
 def post(stage, src_root, beh, fps):
     from pxr import Gf, Sdf, UsdGeom, UsdShade, Vt
     report = {"instances": 0, "animated": [], "lost": [], "timeSensors": []}
@@ -368,7 +579,10 @@ def post(stage, src_root, beh, fps):
         report["instances"] += 1
 
     # (a2) materials: a UsdShade Material with a UsdPreviewSurface per DEF'd X3D material, bound to its Shapes
-    defs = {e.get("DEF"): e for e in src_root.iter() if e.get("DEF")}
+    defs = {e.get("DEF"): e for e in beh.get("src", src_root).iter() if e.get("DEF")}
+    report["lost"] += beh.get("protos", {}).get("problems", [])
+    report["protos"] = len(beh.get("protos", {}).get("instances", []))
+    lights = _write_lights(stage, beh.get("lights", {}), report)
     shaders, bound = {}, {}
     for p in list(stage.Traverse()):
         at = p.GetAttribute("x3d:meta:x3d_material")
@@ -423,6 +637,18 @@ def post(stage, src_root, beh, fps):
         stage.SetTimeCodesPerSecond(fps)
         stage.SetStartTimeCode(0)
     for mdef, fields in mtracks.items():
+        if mdef in lights:
+            cyc = max(float(nodes[fraction_of[i]][1].get("cycleInterval", 1)) for i in fields.values())
+            frames = max(1, int(round(cyc * fps)))
+            end = max(end, frames)
+            for inp, idef in fields.items():
+                c = float(nodes[fraction_of[idef]][1].get("cycleInterval", 1))
+                a = lights[mdef].GetColorAttr() if inp == "color" else lights[mdef].GetIntensityAttr()
+                for f in range(frames + 1):
+                    _, v = interp(nodes[idef][0], nodes[idef][1], min(1.0, (f / fps) / c))
+                    a.Set(Gf.Vec3f(*[float(x) for x in v]) if inp == "color" else float(v), f)
+            report["animated"].append({"DEF": mdef, "fields": sorted(fields), "frames": frames + 1})
+            continue
         if mdef not in shaders:
             report["lost"].append({"node": defs[mdef].tag, "DEF": mdef,
                                    "what": "animated material on no converted Shape"})
@@ -448,6 +674,9 @@ def post(stage, src_root, beh, fps):
                     a.Set(float(1.0 - v), f)      # X3D transparency -> USD opacity
         report["animated"].append({"DEF": mdef, "fields": sorted(fields), "frames": frames + 1})
 
+    joint_tracks = {k: v for k, v in tracks.items() if defs[k].tag == "HAnimJoint"}
+    tracks = {k: v for k, v in tracks.items() if k not in joint_tracks}
+    end = max(end, _write_skeletons(stage, beh.get("humanoids", {}), joint_tracks, nodes, fraction_of, fps, report))
     if tracks:
         for tdef, fields in tracks.items():
             e = defs[tdef]
@@ -495,7 +724,7 @@ def post(stage, src_root, beh, fps):
             for i, p in enumerate(targets):
                 vis(p, bool(v) if kind == "visible" else i == v, f)
         report["animated"].append({"DEF": tdef, "fields": [kind], "frames": frames + 1})
-    if tracks or mtracks or vtracks:
+    if tracks or mtracks or vtracks or joint_tracks:
         stage.SetEndTimeCode(end)
     layer = stage.GetRootLayer()
     cld = dict(layer.customLayerData or {})

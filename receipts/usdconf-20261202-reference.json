@@ -1,7 +1,7 @@
 {
  "schema": "x3dnv.usdconf-receipt/0.1",
  "name": "usdconf-20261202-reference",
- "date": "2026-12-02T15:49:57+00:00",
+ "date": "2026-12-03T01:50:51+00:00",
  "translator": "reference",
  "pack": "x3dnv.usdconf/0.1",
  "tools": {
@@ -10,7 +10,7 @@
   "pxr_from": "/Applications/Blender.app/Contents/Resources/5.3/python/lib/python3.13/site-packages/pxr"
  },
  "tally": {
-  "pass": 24,
+  "pass": 29,
   "lost": 2
  },
  "cases": [
@@ -1178,6 +1178,366 @@
     }
    ],
    "log": "{\"instances\": 0, \"animated\": []} 0 lost"
+  },
+  {
+   "id": "lights-static",
+   "lane": "lights",
+   "covers": [
+    "DirectionalLight",
+    "PointLight",
+    "SpotLight"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "DistantLight",
+      "min": 1,
+      "max": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "DistantLight",
+      "attr": "inputs:intensity",
+      "approx": 0.7,
+      "tol": 1e-06
+     },
+     "ok": true,
+     "why": "[0.699999988079071] on /World/Sun/Light",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "DistantLight",
+      "attr": "inputs:color",
+      "approx": [
+       1,
+       0.5,
+       0
+      ],
+      "tol": 1e-06
+     },
+     "ok": true,
+     "why": "[1.0, 0.5, 0.0] on /World/Sun/Light",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "count",
+      "type": "SphereLight",
+      "min": 2,
+      "max": 2
+     },
+     "ok": true,
+     "why": "2 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "SphereLight",
+      "attr": "inputs:intensity",
+      "approx": 0.4,
+      "tol": 1e-06
+     },
+     "ok": true,
+     "why": "[0.4000000059604645] on /World/Bulb/Light",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "SphereLight",
+      "attr": "inputs:shaping:cone:angle",
+      "approx": 28.64789,
+      "tol": 0.001
+     },
+     "ok": true,
+     "why": "[28.647890090942383] on /World/Spot/Light",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": []} 0 lost"
+  },
+  {
+   "id": "behaviour-scalar-light-intensity",
+   "lane": "behaviour",
+   "covers": [
+    "ScalarInterpolator",
+    "PointLight"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "SphereLight",
+      "attr": "inputs:intensity",
+      "t": 0,
+      "approx": 1.0,
+      "tol": 0.0001
+     },
+     "ok": true,
+     "why": "[1.0] on /World/Bulb/Light",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "SphereLight",
+      "attr": "inputs:intensity",
+      "t": 1,
+      "approx": 0.5,
+      "tol": 0.0001
+     },
+     "ok": true,
+     "why": "[0.5] on /World/Bulb/Light",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "SphereLight",
+      "attr": "inputs:intensity",
+      "t": 2,
+      "approx": 0.0,
+      "tol": 0.0001
+     },
+     "ok": true,
+     "why": "[0.0] on /World/Bulb/Light",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"Bulb\", \"fields\": [\"intensity\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "hanim-joint-rotation",
+   "lane": "hanim",
+   "covers": [
+    "HAnimHumanoid",
+    "HAnimJoint",
+    "HAnimSegment",
+    "OrientationInterpolator"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 0,
+      "x": 2.0,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 2.00000 at time code 0",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 0.5,
+      "x": 1.70711,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 1.70711 at time code 12",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 1,
+      "x": 1.0,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 1.00000 at time code 24",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 2,
+      "x": 0.0,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 0.00000 at time code 48",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"LShoulder\", \"fields\": [\"rotation\"], \"frames\": 49}]} 0 lost"
+  },
+  {
+   "id": "proto-instances",
+   "lane": "proto",
+   "covers": [],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "Mesh",
+      "min": 2,
+      "max": 2
+     },
+     "ok": true,
+     "why": "2 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       4,
+       1,
+       0
+      ],
+      "tol": 1e-05
+     },
+     "ok": true,
+     "why": "size [4.0, 1.0, 0.0] with upAxis Y",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "attr": "primvars:displayColor",
+        "approx": [
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       },
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:diffuseColor",
+        "approx": [
+         0,
+         0,
+         1
+        ]
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[0.0, 0.0, 1.0] on /World/B/Shape",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "attr": "primvars:displayColor",
+        "approx": [
+         [
+          1,
+          0,
+          0
+         ]
+        ]
+       },
+       {
+        "kind": "attr",
+        "type": "Shader",
+        "attr": "inputs:diffuseColor",
+        "approx": [
+         1,
+         0,
+         0
+        ]
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[1.0, 0.0, 0.0] on /World/A/Shape",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "value_anywhere",
+      "value": "Pennant",
+      "severity": "warn"
+     },
+     "ok": true,
+     "why": "found",
+     "severity": "warn"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": []} 0 lost"
+  },
+  {
+   "id": "proto-route-interface",
+   "lane": "proto",
+   "covers": [],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 0,
+      "x": 1.5,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 1.50000 at time code 0",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 0.5,
+      "x": 1.06066,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 1.06066 at time code 12",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 1,
+      "x": 0.0,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x 0.00000 at time code 24",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "center_at",
+      "t": 2,
+      "x": -1.5,
+      "tol": 0.002
+     },
+     "ok": true,
+     "why": "centre x -1.50000 at time code 48",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": [{\"DEF\": \"Spinner\", \"fields\": [\"rotation\"], \"frames\": 49}]} 0 lost"
   }
  ]
 }

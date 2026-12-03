@@ -49,7 +49,7 @@ def reference_cmd(lane: str, loom: Path | None) -> list[str] | None:
         return [py, "-m", "x3dnv.x3d2usdphysics", "{in}", "{out}"]
     if lane == "splats":
         return [py, "-m", "x3dnv.splats", "{in}", "{out}"]
-    if lane in ("behaviour", "instancing"):
+    if lane in ("behaviour", "instancing", "lights", "hanim", "proto"):
         if not loom:
             return None
         return [py, "-m", "x3dnv.x3d2usdbehave", "{in}", "{out}", "--loom", str(loom)]
@@ -143,6 +143,21 @@ def _value_anywhere(stage, value):
     return False
 
 
+_SKINNED = {}
+
+
+def _skinned(stage):
+    from pxr import Usd, UsdSkel
+    if not any(p.IsA(UsdSkel.Root) for p in stage.Traverse()):
+        return stage
+    key = id(stage)
+    if key not in _SKINNED:
+        flat = Usd.Stage.Open(stage.Flatten())
+        UsdSkel.BakeSkinning(flat.Traverse())
+        _SKINNED[key] = (stage, flat)        # hold the source too, so its id is not reused while cached
+    return _SKINNED[key][1]
+
+
 def check(stage, a) -> tuple[bool, str]:
     from pxr import Gf, Usd, UsdGeom
     k = a["kind"]
@@ -196,10 +211,17 @@ def check(stage, a) -> tuple[bool, str]:
             math.isclose(g, w, abs_tol=tol) for g, w in zip(rest, sorted([sx, sz])))
         return ok, f"size {[round(s, 6) for s in size]} with upAxis {up}"
     if k == "center_at":
-        # world bounding-box centre along X3D's x axis at t seconds (x is x in both Y-up and Z-up conversions)
+        # world bounding-box centre along X3D's x axis at t seconds (x is x in both Y-up and Z-up conversions).
+        # A stage with UsdSkel is graded on its skinned result (UsdSkel.BakeSkinning on an in-memory copy), so a
+        # translator may carry H-Anim as a skeleton or as plain animated Xforms.
+        stage = _skinned(stage)
         tc = stage.GetStartTimeCode() + a["t"] * stage.GetTimeCodesPerSecond()
+        # gprims only: a Skeleton's own extent (its joint positions) is not geometry
         cache = UsdGeom.BBoxCache(Usd.TimeCode(tc), [UsdGeom.Tokens.default_], useExtentsHint=False)
-        r = cache.ComputeWorldBound(stage.GetPseudoRoot()).ComputeAlignedRange()
+        r = Gf.Range3d()
+        for p in stage.Traverse(Usd.TraverseInstanceProxies()):
+            if p.IsA(UsdGeom.Gprim):
+                r.UnionWith(cache.ComputeWorldBound(p).ComputeAlignedRange())
         if r.IsEmpty():
             return False, "empty bounds"
         cx = float(r.GetMidpoint()[0])

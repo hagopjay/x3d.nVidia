@@ -1,8 +1,10 @@
 """usdconf: the assertions pass right stages and fail wrong ones (negative controls), offline. Needs pxr."""
 import json
+import math
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 pytest.importorskip("pxr")
@@ -177,3 +179,68 @@ def test_visible_at_rejects_a_switch_written_with_every_choice_visible(tmp_path)
                 if c["id"] == "behaviour-switch-static")
     ok, why = usdconf.check(st, case["asserts"][0])
     assert not ok and why.startswith("3 visible"), why
+
+
+def _case(cid):
+    return next(c for c in json.loads((ROOT / "conformance/cases.json").read_text())["cases"] if c["id"] == cid)
+
+
+def test_hanim_case_rejects_rotation_about_the_origin(tmp_path):
+    # negative control: a writer that drops HAnimJoint.center turns the arm about the origin, not the shoulder
+    st = Usd.Stage.CreateNew(str(tmp_path / "pivot.usda"))
+    st.SetTimeCodesPerSecond(24)
+    x = UsdGeom.Xform.Define(st, "/World/Arm")
+    op = x.AddTransformOp()
+    for f in range(49):
+        op.Set(Gf.Matrix4d(1).SetRotate(Gf.Rotation(Gf.Vec3d(0, 1, 0), 180 * f / 48)), f)
+    for i, x0 in enumerate((1, 2)):
+        m = UsdGeom.Mesh.Define(st, f"/World/Arm/S{i}")
+        m.CreatePointsAttr([Gf.Vec3f(x0, 0, 0), Gf.Vec3f(x0 + 1, 0, 0), Gf.Vec3f(x0, 1, 0)])
+        m.CreateFaceVertexCountsAttr([3])
+        m.CreateFaceVertexIndicesAttr([0, 1, 2])
+    ok = [usdconf.check(st, a)[0] for a in _case("hanim-joint-rotation")["asserts"]]
+    assert ok[0] and not ok[-1], ok
+
+
+def test_light_case_rejects_a_static_intensity(tmp_path):
+    # negative control: a writer that converts the PointLight but drops the ScalarInterpolator ROUTE
+    from pxr import UsdLux
+    st = Usd.Stage.CreateNew(str(tmp_path / "lux.usda"))
+    st.SetTimeCodesPerSecond(24)
+    UsdLux.SphereLight.Define(st, "/World/Bulb").CreateIntensityAttr(1.0)
+    ok = [usdconf.check(st, a)[0] for a in _case("behaviour-scalar-light-intensity")["asserts"]]
+    assert ok == [True, False, False]
+
+
+def test_joint_centre_cancels_into_translation():
+    from x3dnv.x3d2usdbehave import _joint_local
+    t, q, s = _joint_local({"center": "2 0 0", "rotation": "0 1 0 1"}, np.array([1.0, 0, 0]))
+    assert list(t) == [1.0, 0, 0] and abs(q[0] - math.cos(0.5)) < 1e-12 and list(s) == [1, 1, 1]
+
+
+@pytest.mark.skipif(not (LOOM / "formats/usd/x3dusd.py").exists(), reason="x3d.loom checkout not found")
+def test_proto_case_rejects_a_writer_that_ignores_field_values(tmp_path):
+    # negative control: expanding every instance with the interface defaults puts both pennants at x 0..1, red
+    from x3dnv import x3d2usdbehave as xb
+    src = tmp_path / "defaults.x3d"
+    text = (ROOT / "conformance/cases/proto-instances.x3d").read_text()
+    src.write_text(text.replace("<fieldValue name='offset' value='3 0 0'/><fieldValue name='colour' value='0 0 1'/>", ""))
+    xb.convert(src, tmp_path / "d.usda", LOOM)
+    st = Usd.Stage.Open(str(tmp_path / "d.usda"))
+    ok = [usdconf.check(st, a)[0] for a in _case("proto-instances")["asserts"]]
+    assert ok[0] and not ok[1] and not ok[2], ok
+
+
+def test_proto_expansion_follows_x3d_wgpu_rules():
+    import xml.etree.ElementTree as ET
+    from x3dnv import protos
+    root = ET.parse(ROOT / "conformance/cases/proto-route-interface.x3d").getroot()
+    notes = protos.expand(root)
+    assert notes["expanded"] == 1 and notes["problems"] == []
+    t = root.find("Scene/Transform")
+    assert t.get("DEF") == "Spinner" and t.get("rotation") == "0 1 0 0"          # instance DEF names the first root
+    routes = [(r.get("toNode"), r.get("toField")) for r in root.iter("ROUTE")]
+    assert ("Spinner", "rotation") in routes                                      # interface ROUTE rewritten
+    assert not list(root.iter("ProtoDeclare"))
+    root = ET.fromstring("<X3D><Scene><ProtoInstance name='Nope' DEF='N'/></Scene></X3D>")
+    assert protos.expand(root)["problems"][0]["what"] == "no ProtoDeclare of that name"

@@ -76,11 +76,11 @@ def classify(ft, ff, tt, tf):
 
 
 def census(root):
+    _, beh = pre(root)                     # expands PROTOs: ROUTEs are counted per instance, as they run
     defs = {}
-    for e in root.iter():
+    for e in beh["src"].iter():
         if e.get("DEF") and e.get("DEF") not in defs:
             defs[e.get("DEF")] = e
-    _, beh = pre(root)
     fraction_of, tracks, used, *_ = chains(beh["nodes"], beh["routes"], defs)
     rows = []
     for i, r in enumerate(beh["routes"]):

@@ -1,6 +1,6 @@
 {
  "schema": "x3dnv.mapping/0.1",
- "about": "X3D node -> OpenUSD target, Phase 1. 'usd' names the prim type / API schema / attribute a translator should write. Rows with status 'lost' or 'out of Phase 1' are stated, not measured. Measured status comes only from a usdconf receipt (docs/X3D-USD-MAPPING.md is generated). Sources: x3d.loom formats/usd/x3dusd.py (scene lane), src/x3dnv/x3d2usdphysics.py docstring (physics lane), src/x3dnv/splats.py + ATLAS section 1.1 (splats lane), src/x3dnv/x3d2usdbehave.py (behaviour and instancing lanes).",
+ "about": "X3D node -> OpenUSD target, Phase 1. 'usd' names the prim type / API schema / attribute a translator should write. Rows with status 'lost' or 'out of Phase 1' are stated, not measured. Measured status comes only from a usdconf receipt (docs/X3D-USD-MAPPING.md is generated). Sources: x3d.loom formats/usd/x3dusd.py (scene lane), src/x3dnv/x3d2usdphysics.py docstring (physics lane), src/x3dnv/splats.py + ATLAS section 1.1 (splats lane), src/x3dnv/x3d2usdbehave.py (behaviour, instancing, lights, hanim and proto lanes).",
  "rows": [
   {
    "x3d": "Group",
@@ -179,21 +179,18 @@
   },
   {
    "x3d": "DirectionalLight",
-   "lane": "later",
-   "status": "out of Phase 1",
-   "usd": "hint: `DistantLight` (UsdLux); the DREAM Lab plugin translates lights (blog, 21 Jul 2026)"
+   "lane": "lights",
+   "usd": "`DistantLight` (UsdLux): intensity and color as given (unit-free in both); `direction` as a rotation of the light's -Z; ambientIntensity / global kept as `x3d:light:*`"
   },
   {
    "x3d": "PointLight",
-   "lane": "later",
-   "status": "out of Phase 1",
-   "usd": "hint: `SphereLight` with treatAsPoint"
+   "lane": "lights",
+   "usd": "`SphereLight` treatAsPoint, `location` as a translation; attenuation / radius kept as `x3d:light:*` (UsdLux has no falloff radius)"
   },
   {
    "x3d": "SpotLight",
-   "lane": "later",
-   "status": "out of Phase 1",
-   "usd": "hint: `SphereLight` + `ShapingAPI` cone"
+   "lane": "lights",
+   "usd": "`SphereLight` treatAsPoint + `ShapingAPI` `inputs:shaping:cone:angle` = cutOffAngle in degrees; beamWidth kept as `x3d:light:beamWidth`"
   },
   {
    "x3d": "EnvironmentLight",
@@ -229,15 +226,13 @@
   },
   {
    "x3d": "HAnimHumanoid",
-   "lane": "later",
-   "status": "out of Phase 1",
-   "usd": "hint: `SkelRoot` + `Skeleton` (UsdSkel); DREAM Lab showed a USD-X3D HAnim translation slide (Web3D 2026)"
+   "lane": "hanim",
+   "usd": "`SkelRoot` (its own translation / rotation / scale) holding a `Skeleton` and, when joints are animated, a `SkelAnimation`; skin (skinCoord weights) not carried yet (S6 D3)"
   },
   {
    "x3d": "HAnimJoint",
-   "lane": "later",
-   "status": "out of Phase 1",
-   "usd": "hint: a joint path in `Skeleton.joints`"
+   "lane": "hanim",
+   "usd": "a joint in `Skeleton.joints` (path from `name`), placed at its X3D `center`: local = T(translation + center \u2212 parent centre) R S, so `center` cancels into a translation; animated rotations sampled per frame by slerp in `SkelAnimation`"
   },
   {
    "x3d": "Inline",
@@ -254,12 +249,12 @@
   {
    "x3d": "ColorInterpolator",
    "lane": "behaviour",
-   "usd": "per-frame `timeSamples` of `UsdPreviewSurface` `inputs:diffuseColor` / `inputs:emissiveColor` (diffuse mirrored to `primvars:displayColor`); HSV interpolation as X_ITE 16.7.0 (shorter hue path, grey endpoint borrows the hue)"
+   "usd": "per-frame `timeSamples` of `UsdPreviewSurface` `inputs:diffuseColor` / `inputs:emissiveColor` (diffuse mirrored to `primvars:displayColor`); HSV interpolation as X_ITE 16.7.0 (shorter hue path, grey endpoint borrows the hue); to a light's color: `inputs:color` (same HSV rule)"
   },
   {
    "x3d": "ScalarInterpolator",
    "lane": "behaviour",
-   "usd": "to Material transparency: `inputs:opacity` = 1 \u2212 value, per-frame samples; other scalar targets not baked yet"
+   "usd": "to Material transparency: `inputs:opacity` = 1 \u2212 value; to a light's intensity: `inputs:intensity`; per-frame samples. Other scalar targets not baked yet"
   },
   {
    "x3d": "UnlitMaterial",
@@ -280,12 +275,18 @@
    "x3d": "Switch",
    "lane": "behaviour",
    "usd": "`Xform` with one child `Xform` per choice (`<DEF>__choice<i>`); whichChoice as `visibility` (USD has no switch node; a variant set would lose the animation)"
+  },
+  {
+   "x3d": "HAnimSegment",
+   "lane": "hanim",
+   "usd": "its geometry as `Mesh` prims bound rigidly to the joint (`SkelBindingAPI`, one joint index, weight 1, geomBindTransform)"
   }
  ],
  "notes": [
   "Up axis: x3d.loom's writer keeps X3D's Y up; x3d2usdphysics writes Z up (SimReady UN.006, Newton). The pack accepts both and checks that geometry agrees with the declared axis. Recommended for NVIDIA targets: Z up, rotation baked into points.",
   "Points are float32 in UsdGeom (point3f): up to 0.00039 mm at 10 m in millimetre units (x3d.loom formats/usd/README.md). Transforms, metadata and extrusion parameters stay double.",
   "'hint' rows are inferred from the USD and X3D specs and the DREAM Lab public posts; no converter here writes them yet.",
-  "DEF/USE (not a node, so not a row): a USE becomes a child prim with an internal reference to the DEF'd prim, instanceable = true (cases instancing-use-transform, instancing-use-shape)."
+  "DEF/USE (not a node, so not a row): a USE becomes a child prim with an internal reference to the DEF'd prim, instanceable = true (cases instancing-use-transform, instancing-use-shape).",
+  "PROTO (ProtoDeclare / ProtoInstance are statements, not nodes, so not rows): each instance is expanded with x3d.wgpu's rules (crates/x3d-scene/src/proto.rs: per-instance DEF prefix, IS from fieldValue or default, interface ROUTEs rewritten, later roots hidden), and its root prim carries x3d:meta x3d_ProtoInstance plus one x3d_proto:<field> per fieldValue (cases proto-instances, proto-route-interface). USD class prims with per-instance overrides are Phase 3."
  ]
 }
