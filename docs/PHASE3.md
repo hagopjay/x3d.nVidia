@@ -58,7 +58,7 @@ Notes on the last step:
 - Each segment's meshes are bound rigidly (one joint index, weight 1).
 - The case grades the **skinned** result through `UsdSkel.BakeSkinning`, so a translator that writes plain animated Xforms passes as well.
 - Negative control: rotating about the origin instead of the shoulder must fail.
-- Skin weights (skinCoord), sites and displacers are reported lost. Skinned humanoids stay with the architecture thread's S6 D3. That thread was asked on 2 Dec and had not answered when this was written, so this lane stays rigid-only on purpose.
+- Skin weights (skinCoord), sites and displacers are reported lost. The architecture thread confirmed on 2 Dec that S6 D3 has no USD or UsdSkel work: it is rigid per bone (one splat cloud per limb), judged in X_ITE and x3d.wgpu only. Rigid-only here matches it, and skinning is Phase 3 D5.
 - **Not checked:** the stage shown in usdview or Omniverse. The evidence is the BakeSkinning maths only.
 
 **PROTO.** This is `src/x3dnv/protos.py`.
@@ -94,7 +94,7 @@ Notes on the last step:
 | D2 | **PROTO as USD classes**: each ProtoDeclare a `class` prim of its default expansion; each instance a reference to it, with IS-bound fields as overrides and instanceable when it has none | `proto-instances` still passes; new case: 100 identical instances share one prototype (`Usd.Stage.GetPrototypes()` = 1) | — | — |
 | D3 | **Keyframe tail**: CoordinateInterpolator → `points`, NormalInterpolator → `normals`, interpolator chains, 2D interpolators → texture transform | keyframe-next < 1 %; one case per target with a negative control | — | — |
 | D4 | **Light calibration**: one X3D scene and its USD rendered side by side, X_ITE against Storm/RTX, luminance compared | a measured ratio per light type; mapping rows cite it | Rosetta referee (`tools/rosetta_check.py`); RTX needs a GPU host | GPU host |
-| D5 | **Skinned H-Anim**: skinCoord weights → `jointIndices`/`jointWeights` per vertex | a skinned case with a rigid-binding control that must fail | S6 D3 (architecture thread) agrees on ownership | architect |
+| D5 | **Skinned H-Anim**: skinCoord weights → `jointIndices`/`jointWeights` per vertex | a skinned case with a rigid-binding control that must fail | a skinned fixture; the D3 figure `splat-hanim/figure-segments.x3d` (11 joints, rigid) can be copied in as a second rigid case | owner's yes to copy it |
 | D6 | **Grade an outside translator**: run the pack against the DREAM Lab plugin (or any second translator) and publish the receipt | a receipt with that translator's name and commit | their build, or a public release | owner's yes to send the outreach draft (`work/nvidia-phase1/dream-lab-draft.md`) |
 | D7 | **Interaction, for real**: author OmniGraph action graphs for the top 3 CMI patterns (TouchSensor → BooleanFilter, ProximitySensor → TimeSensor.startTime, Transform.visible) | `behaviour-probe-touch-route` flips from lost to carried in Kit | Kit 110 on a GPU host | owner's yes |
 | D8 | **NVIDIA's own grade**: Omniverse Asset Validator on every reference output | validator receipt per case; failures mapped to `X3D-USD-GAPS.md` rows | validator install | owner's yes (install) |
