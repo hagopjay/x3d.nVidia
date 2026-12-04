@@ -1,0 +1,4851 @@
+{
+ "schema": "x3dnv.script-census/0.1",
+ "date": "2026-12-04",
+ "scripts": 604,
+ "scripts_by_class": {
+  "interactive": 167,
+  "time-only": 29,
+  "dynamic": 17,
+  "init-only": 391
+ },
+ "output_routes_by_class": {
+  "init-only": 689,
+  "interactive": 534,
+  "time-only": 107,
+  "dynamic": 14
+ },
+ "rows": [
+  {
+   "DEF": "Script0",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 3,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter02GeometryPrimitives/originals/pixel_perfect.x3d"
+  },
+  {
+   "DEF": "BindingSequencerEngine",
+   "class": "interactive",
+   "inputs": 5,
+   "output_routes": 5,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter04ViewingNavigation/BindingOperations.x3d"
+  },
+  {
+   "DEF": "sharkSwimmingInTankTrigger_5",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter06GeometryPointsLinesPolygons/IndexedLineSetExample.x3d"
+  },
+  {
+   "DEF": "sharkSwimmingInTankTrigger_5",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter06GeometryPointsLinesPolygons/LineSetExample.x3d"
+  },
+  {
+   "DEF": "sharkSwimmingInTankTrigger_5",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter06GeometryPointsLinesPolygons/PointSetExample.x3d"
+  },
+  {
+   "DEF": "Trace_ROUTE_PositionInterpolator_PositionAnimator",
+   "class": "dynamic",
+   "inputs": 3,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter07EventAnimationInterpolation/PositionOrientationInterpolatorsExampleTraced.x3d"
+  },
+  {
+   "DEF": "Trace_ROUTE_PositionAnimator_value_changed_TO_Pointer_translation",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter07EventAnimationInterpolation/PositionOrientationInterpolatorsExampleTraced.x3d"
+  },
+  {
+   "DEF": "Trace_ROUTE_AnimationClock_fraction_changed_TO_PositionAnimator_set_fraction",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter07EventAnimationInterpolation/PositionOrientationInterpolatorsExampleTraced.x3d"
+  },
+  {
+   "DEF": "KeyHandler",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 6,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter08UserInteractivity/KeySensorLefty.x3d"
+  },
+  {
+   "DEF": "Converter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter08UserInteractivity/PlaneSensorPumpHouse.x3d"
+  },
+  {
+   "DEF": "Converter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter08UserInteractivity/StringSensorExample.x3d"
+  },
+  {
+   "DEF": "KeyboardProcessor",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter08UserInteractivity/UserInteractivitySensorNodes.x3d"
+  },
+  {
+   "DEF": "ColorTypeConversionScript",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/BackgroundColorArrayAnimation.x3d"
+  },
+  {
+   "DEF": "Dump",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/BooleanTogglePumpHouse.x3d"
+  },
+  {
+   "DEF": "WaveGenerationScript",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ElevationGridSimpleWaveAnimation.x3d"
+  },
+  {
+   "DEF": "ControlScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ScriptComplexStateEvents.x3d"
+  },
+  {
+   "DEF": "ControlScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ScriptControlEvents.x3d"
+  },
+  {
+   "DEF": "ControlScript",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 6,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ScriptEvents.x3d"
+  },
+  {
+   "DEF": "Control",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 6,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ScriptEventsPumpHouse.x3d"
+  },
+  {
+   "DEF": "InterfaceScriptNode",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ScriptNodeEventOutControlEcmaScript.x3d"
+  },
+  {
+   "DEF": "InterfaceScriptNode",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ScriptNodeFieldControlEcmaScript.x3d"
+  },
+  {
+   "DEF": "ControlScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/ScriptSimpleStateEvents.x3d"
+  },
+  {
+   "DEF": "Initializer",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/TestScriptInitialization.x3d"
+  },
+  {
+   "DEF": "TraceScript",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/TimeTriggerTest.x3d"
+  },
+  {
+   "DEF": "TestScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter09EventUtilitiesScripting/newECMAscriptTest.x3d"
+  },
+  {
+   "DEF": "SelectorScript",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 4,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter11LightingEnvironmentalEffects/BackgroundSelector.x3d"
+  },
+  {
+   "DEF": "SelectorScript",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 4,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter11LightingEnvironmentalEffects/BackgroundSequencer.x3d"
+  },
+  {
+   "DEF": "BackgroundColorInterpolator",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter11LightingEnvironmentalEffects/BackgroundTimeOfDay.x3d"
+  },
+  {
+   "DEF": "TraceScript",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/LoadSensorExample.x3d"
+  },
+  {
+   "DEF": "Display",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/LoadSensorKelpForestMain.x3d"
+  },
+  {
+   "DEF": "Display",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/LoadSensorKelpForestMain_timeOut.x3d"
+  },
+  {
+   "DEF": "CnvText",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/ProximitySensorExample.x3d"
+  },
+  {
+   "DEF": "LocationReport",
+   "class": "interactive",
+   "inputs": 8,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/ProximitySensorMultiple.x3d"
+  },
+  {
+   "DEF": "LocationReport",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/ProximitySensorNoOverlap.x3d"
+  },
+  {
+   "DEF": "LocationReport",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/ProximitySensorOverlap.x3d"
+  },
+  {
+   "DEF": "LocationReport",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/ProximitySensorSingle.x3d"
+  },
+  {
+   "DEF": "ConsoleReport",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/SoundLoadSensorTest.x3d"
+  },
+  {
+   "DEF": "PrintInfo",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter12EnvironmentSensorSound/VisibilitySensorKelpForestMain.x3d"
+  },
+  {
+   "DEF": "ConvertValueScript",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/HudKelpForest.x3d"
+  },
+  {
+   "DEF": "MaterialModulator_p0i0_MaterialModulatorScript",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/MaterialModulator.x3d"
+  },
+  {
+   "DEF": "MaterialModulatorScriptExpanded1",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/MaterialModulatorPrototypeExpanded.x3d"
+  },
+  {
+   "DEF": "WhereAmI_p0i0_WhereDump",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/Chapter14Prototypes/WhereAmIPrototype.x3d"
+  },
+  {
+   "DEF": "ChangeVisibility",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/KelpForestExhibit/ChangingFog.x3d"
+  },
+  {
+   "DEF": "BoidScript",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/KelpForestExhibit/FishSchool.x3d"
+  },
+  {
+   "DEF": "TimeDelay1",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/KelpForestExhibit/KelpExamplesNoBase.x3d"
+  },
+  {
+   "DEF": "TimeDelay2",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/KelpForestExhibit/KelpExamplesNoBase.x3d"
+  },
+  {
+   "DEF": "TouchLocation",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/KelpForestExhibit/RockFloor.x3d"
+  },
+  {
+   "DEF": "sharkSwimmingInTankTrigger_5",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/KelpForestExhibit/SharkLeftyLocale.x3d"
+  },
+  {
+   "DEF": "sharkSwimmingInTankTrigger_5",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-X3dForWebAuthors",
+   "path": "www.web3d.org/x3d/content/examples/X3dForWebAuthors/KelpForestExhibit/SharkLucyLocale.x3d"
+  },
+  {
+   "DEF": "IndexedQuadSet_p0i0_IndexedQuadSetToIndexedFaceSet",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/CAD/CadGeometryPrototypes.x3d"
+  },
+  {
+   "DEF": "QuadSet_p0i1_QuadSetToIndexedFaceSet",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/CAD/CadGeometryPrototypes.x3d"
+  },
+  {
+   "DEF": "CADFace_p3i0_is0",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/CAD/CadGeometryPrototypes.x3d"
+  },
+  {
+   "DEF": "CADLayer_p0i2_HoldMFBoolFieldScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/CAD/CadGeometryPrototypes.x3d"
+  },
+  {
+   "DEF": "AriesEspdu_p0i0_ArticulationParameterControl",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 14,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/AriesEspduPrototype.x3d"
+  },
+  {
+   "DEF": "EspduTransformTrace_p0i0_TraceScript",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/EspduTransformPrototypes.x3d"
+  },
+  {
+   "DEF": "EspduTransformTrace_p0i0_DEBUG_JAVASCRIPT",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/EspduTransformPrototypes.x3d"
+  },
+  {
+   "DEF": "EspduTransformTrace_p0i0_SetFireLineEndpoints",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/EspduTransformPrototypes.x3d"
+  },
+  {
+   "DEF": "EspduTransformTrace_p0i0_FireSequenceScript",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/EspduTransformPrototypes.x3d"
+  },
+  {
+   "DEF": "ConvertFloatsToText",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/EspduTransformSenderReceiver.x3d"
+  },
+  {
+   "DEF": "CONSTRUCT_TRACE_STRING",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/Gimbals.x3d"
+  },
+  {
+   "DEF": "ViewpointControlScript",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/NetworkedCamera.x3d"
+  },
+  {
+   "DEF": "ReceiverPdu_p0i0_ReceiverOutputAssembler1",
+   "class": "time-only",
+   "inputs": 10,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "ReceiverPdu_p0i0_ReceiverPduScriptNode",
+   "class": "time-only",
+   "inputs": 2,
+   "output_routes": 10,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "SignalPdu_p0i1_SignalOutputAssembler1",
+   "class": "time-only",
+   "inputs": 10,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "SignalPdu_p0i1_SignalOutputAssembler2",
+   "class": "time-only",
+   "inputs": 10,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "SignalPdu_p0i1_SignalPduScriptNode",
+   "class": "time-only",
+   "inputs": 2,
+   "output_routes": 20,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "TransmitterPdu_p0i2_TransmitterOutputAssembler1",
+   "class": "time-only",
+   "inputs": 10,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "TransmitterPdu_p0i2_TransmitterOutputAssembler2",
+   "class": "time-only",
+   "inputs": 10,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "TransmitterPdu_p0i2_TransmitterOutputAssembler3",
+   "class": "time-only",
+   "inputs": 6,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "TransmitterPdu_p0i2_TransmitterPduScriptNode",
+   "class": "time-only",
+   "inputs": 2,
+   "output_routes": 26,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/RadioCommunicationsPrototypes.x3d"
+  },
+  {
+   "DEF": "EntityProcessor",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/DistributedInteractiveSimulation/UserScriptedEntityGeometryCreator.x3d"
+  },
+  {
+   "DEF": "Texturizer",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterClassical.x3d"
+  },
+  {
+   "DEF": "enterWorldScript",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterClassical.x3d"
+  },
+  {
+   "DEF": "offsetCoordinates",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterClassical.x3d"
+  },
+  {
+   "DEF": "MotionTrailScriptL",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterClassical.x3d"
+  },
+  {
+   "DEF": "MotionTrailScriptR",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterClassical.x3d"
+  },
+  {
+   "DEF": "wingtipCoordinates",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterClassical.x3d"
+  },
+  {
+   "DEF": "Texturizer",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterDamper.x3d"
+  },
+  {
+   "DEF": "enterWorldScript",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterDamper.x3d"
+  },
+  {
+   "DEF": "offsetCoordinates",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterDamper.x3d"
+  },
+  {
+   "DEF": "MotionTrailScriptL",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterDamper.x3d"
+  },
+  {
+   "DEF": "MotionTrailScriptR",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterDamper.x3d"
+  },
+  {
+   "DEF": "wingtipCoordinates",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/CoasterDamper.x3d"
+  },
+  {
+   "DEF": "Worker",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/DoorClassical.x3d"
+  },
+  {
+   "DEF": "Worker",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/DoorDesired.x3d"
+  },
+  {
+   "DEF": "ScrEvGridIniter",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i0_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i1_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i2_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i3_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i4_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i5_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i6_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i7_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i8_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i9_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i10_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i11_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i12_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i13_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i14_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i15_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i16_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i17_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i18_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i19_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i20_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i21_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i22_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i23_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i24_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i25_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i26_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i27_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i28_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i29_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i30_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i31_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i32_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i33_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i34_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i35_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i36_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i37_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i38_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i39_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i40_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i41_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i42_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i43_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i44_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i45_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i46_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i47_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i48_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i49_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i50_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i51_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i52_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i53_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i54_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i55_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i56_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i57_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i58_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i59_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i60_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i61_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i62_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i63_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i64_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i65_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i66_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i67_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i68_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i69_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i70_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i71_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i72_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i73_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i74_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i75_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i76_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i77_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i78_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i79_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i80_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i81_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i82_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i83_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i84_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i85_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i86_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i87_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i88_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i89_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i90_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i91_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i92_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i93_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i94_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i95_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i96_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i97_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i98_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i99_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Tree_p0i100_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "ScrTreeHightIniter",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "ScrNaviSens",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "ScrNavi",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Scr3rdPersonView",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "ScrShadowMgr",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/PoorMansInertia.x3d"
+  },
+  {
+   "DEF": "Worker",
+   "class": "interactive",
+   "inputs": 10,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/RoomDesired.x3d"
+  },
+  {
+   "DEF": "Worker",
+   "class": "interactive",
+   "inputs": 10,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/RoomDirect.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i2_ScrOriSetter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i2_ScrStopper",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i3_ScrOriSetter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i3_ScrStopper",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i4_ScrOriSetter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i4_ScrStopper",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i5_ScrOriSetter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i5_ScrStopper",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i6_ScrOriSetter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "OriSetter_p0i6_ScrStopper",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "SelectButton_p0i7_ScrSelectBtn",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "SelectButton_p0i8_ScrSelectBtn",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "SelectButton_p0i9_ScrSelectBtn",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "SelectButton_p0i10_ScrSelectBtn",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "SelectButton_p0i11_ScrSelectBtn",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "ScrMain",
+   "class": "interactive",
+   "inputs": 11,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "SelectButton_p0i12_ScrSelectBtn",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestOrientationFollower.x3d"
+  },
+  {
+   "DEF": "ScrTexCoordTo3D",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPosition2DFollower.x3d"
+  },
+  {
+   "DEF": "ToggleButton_p0i0_ScrToggleButton",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPosition2DFollower.x3d"
+  },
+  {
+   "DEF": "ToggleButton_p0i0_Trace_ROUTE_ScrToggleButton_Tau_TO_Damp_tau",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPosition2DFollower.x3d"
+  },
+  {
+   "DEF": "ToggleButton_p0i1_ScrToggleButton",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPosition2DFollower.x3d"
+  },
+  {
+   "DEF": "ToggleButton_p0i1_Trace_ROUTE_ScrToggleButton_Tau_TO_Damp_tau",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPosition2DFollower.x3d"
+  },
+  {
+   "DEF": "ScrBtnMgr",
+   "class": "time-only",
+   "inputs": 2,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPosition2DFollower.x3d"
+  },
+  {
+   "DEF": "ScrTrailer",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPosition2DFollower.x3d"
+  },
+  {
+   "DEF": "ToggleButton_p0i0_ScrToggleButton",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPositionFollower.x3d"
+  },
+  {
+   "DEF": "ToggleButton_p0i1_ScrToggleButton",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPositionFollower.x3d"
+  },
+  {
+   "DEF": "ScrBtnMgr",
+   "class": "time-only",
+   "inputs": 2,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPositionFollower.x3d"
+  },
+  {
+   "DEF": "ScrTrailer",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestPositionFollower.x3d"
+  },
+  {
+   "DEF": "Worker",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestSliders.x3d"
+  },
+  {
+   "DEF": "SmoothWorker",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/TestSliders.x3d"
+  },
+  {
+   "DEF": "ScrEvGridIniter",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i0_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i1_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i2_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i3_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i4_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i5_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i6_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i7_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i8_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i9_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i10_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i11_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i12_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i13_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i14_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i15_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i16_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i17_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i18_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i19_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i20_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i21_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i22_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i23_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i24_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i25_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i26_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i27_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i28_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i29_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i30_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i31_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i32_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i33_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i34_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i35_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i36_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i37_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i38_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i39_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i40_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i41_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i42_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i43_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i44_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i45_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i46_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i47_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i48_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i49_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i50_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i51_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i52_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i53_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i54_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i55_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i56_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i57_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i58_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i59_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i60_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i61_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i62_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i63_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i64_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i65_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i66_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i67_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i68_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i69_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i70_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i71_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i72_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i73_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i74_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i75_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i76_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i77_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i78_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i79_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i80_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i81_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i82_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i83_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i84_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i85_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i86_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i87_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i88_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i89_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i90_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i91_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i92_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i93_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i94_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i95_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i96_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i97_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i98_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i99_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "Tree_p0i100_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "ScrTreeHightIniter",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "ScrNaviSens",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "ScrNavi",
+   "class": "interactive",
+   "inputs": 5,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "ScriptThirdPersonView",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "ScrShadowMgr",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewChaser.x3d"
+  },
+  {
+   "DEF": "ScrEvGridIniter",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i0_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i1_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i2_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i3_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i4_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i5_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i6_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i7_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i8_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i9_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i10_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i11_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i12_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i13_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i14_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i15_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i16_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i17_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i18_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i19_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i20_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i21_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i22_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i23_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i24_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i25_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i26_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i27_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i28_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i29_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i30_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i31_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i32_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i33_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i34_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i35_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i36_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i37_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i38_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i39_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i40_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i41_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i42_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i43_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i44_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i45_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i46_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i47_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i48_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i49_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i50_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i51_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i52_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i53_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i54_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i55_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i56_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i57_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i58_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i59_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i60_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i61_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i62_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i63_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i64_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i65_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i66_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i67_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i68_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i69_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i70_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i71_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i72_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i73_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i74_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i75_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i76_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i77_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i78_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i79_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i80_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i81_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i82_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i83_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i84_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i85_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i86_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i87_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i88_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i89_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i90_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i91_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i92_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i93_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i94_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i95_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i96_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i97_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i98_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i99_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "Tree_p0i100_ScrTree",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "ScrTreeHightIniter",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "ScrNaviSens",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "ScrNavi",
+   "class": "interactive",
+   "inputs": 5,
+   "output_routes": 6,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "ScriptThirdPersonView",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "ScrCombiner",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "ScrShadowMgr",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Followers/ThirdPersonViewFollower.x3d"
+  },
+  {
+   "DEF": "ReturnTrue",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/A3_GeoInline.x3d"
+  },
+  {
+   "DEF": "ReturnFalse",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/A3_GeoInline.x3d"
+  },
+  {
+   "DEF": "TypeConversionScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/GeoTouchSensorExample.x3d"
+  },
+  {
+   "DEF": "PlaceMark_p0i0_BehaviorScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/KmlPrototypes.x3d"
+  },
+  {
+   "DEF": "Return1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/World.x3d"
+  },
+  {
+   "DEF": "Return50",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/World.x3d"
+  },
+  {
+   "DEF": "Return200",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/World.x3d"
+  },
+  {
+   "DEF": "ReturnShaded",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/World.x3d"
+  },
+  {
+   "DEF": "ReturnTextured",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/World.x3d"
+  },
+  {
+   "DEF": "Return1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldHigh.x3d"
+  },
+  {
+   "DEF": "Return50",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldHigh.x3d"
+  },
+  {
+   "DEF": "Return200",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldHigh.x3d"
+  },
+  {
+   "DEF": "ReturnShaded",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldHigh.x3d"
+  },
+  {
+   "DEF": "ReturnTextured",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldHigh.x3d"
+  },
+  {
+   "DEF": "Return1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldLow.x3d"
+  },
+  {
+   "DEF": "Return50",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldLow.x3d"
+  },
+  {
+   "DEF": "Return200",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldLow.x3d"
+  },
+  {
+   "DEF": "ReturnShaded",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldLow.x3d"
+  },
+  {
+   "DEF": "ReturnTextured",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldLow.x3d"
+  },
+  {
+   "DEF": "Return1",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldTest.x3d"
+  },
+  {
+   "DEF": "Return50",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldTest.x3d"
+  },
+  {
+   "DEF": "Return200",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldTest.x3d"
+  },
+  {
+   "DEF": "ReturnShaded",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldTest.x3d"
+  },
+  {
+   "DEF": "ReturnTextured",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Geospatial/WorldTest.x3d"
+  },
+  {
+   "DEF": "Trace_ROUTE_CI_value_changed_TO_NC_set_point",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/NURBS/NurbsPatchSurfaceExampleLarge.x3d"
+  },
+  {
+   "DEF": "Trace_ROUTE_CI_value_changed_TO_NC_controlPoint",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/NURBS/NurbsPatchSurfaceExampleLarge.x3d"
+  },
+  {
+   "DEF": "animate",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/NURBS/originals/animated_patch22.x3d"
+  },
+  {
+   "DEF": "linkFailure",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkReroutingAlternateRoutes.x3d"
+  },
+  {
+   "DEF": "nodeFailure",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkReroutingAlternateRoutes.x3d"
+  },
+  {
+   "DEF": "toggleScript1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkReroutingRoutes.x3d"
+  },
+  {
+   "DEF": "toggleScript2",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkReroutingRoutes.x3d"
+  },
+  {
+   "DEF": "toggleScript3",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkReroutingRoutes.x3d"
+  },
+  {
+   "DEF": "OurNetworkChannel",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkSensorConnectionPrototypes.x3d"
+  },
+  {
+   "DEF": "TextListener",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkSensorConnectionPrototypes.x3d"
+  },
+  {
+   "DEF": "TextSender",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Networking/NetworkSensorConnectionPrototypes.x3d"
+  },
+  {
+   "DEF": "CONTACT-SCRIPT",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/RigidBodyPhysics/BallBounce.x3d"
+  },
+  {
+   "DEF": "CONTACT-SCRIPT",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/RigidBodyPhysics/BounceTrimesh.x3d"
+  },
+  {
+   "DEF": "physicsSectorScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/RigidBodyPhysics/CarDemoMain.x3d"
+  },
+  {
+   "DEF": "CAR-CONTROL-SCRIPT",
+   "class": "interactive",
+   "inputs": 18,
+   "output_routes": 49,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/RigidBodyPhysics/CarDemoMain.x3d"
+  },
+  {
+   "DEF": "KEYSC",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/RigidBodyPhysics/CarDemoMain.x3d"
+  },
+  {
+   "DEF": "UI-CONTROL-SCRIPT",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/RigidBodyPhysics/CarDemoMain.x3d"
+  },
+  {
+   "DEF": "CAMERA-CONTROL-SCRIPT",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/RigidBodyPhysics/CarDemoMain.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/AddDynamicRoutesECMAScript.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/AddDynamicRoutesJava.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/CreateNodesECMAScript.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/CreateNodesFromPrototypeECMAScript.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/CreateNodesFromPrototypeJava.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/CreateNodesJava.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/PerFrameNotificationECMAScript.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/PerFrameNotificationJava.x3d"
+  },
+  {
+   "DEF": "InterfaceScriptNode",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/ScriptNodeEventOutControl_EcmaScript.x3d"
+  },
+  {
+   "DEF": "InterfaceScriptNode",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/ScriptNodeEventOutControl_Java.x3d"
+  },
+  {
+   "DEF": "InterfaceScriptNode",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/ScriptNodeFieldControl_EcmaScript.x3d"
+  },
+  {
+   "DEF": "InterfaceScriptNode",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/ScriptNodeFieldControl_Java.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/TouchSensorIsOverEventECMAScript.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/ScriptConformance/TouchSensorIsOverEventJava.x3d"
+  },
+  {
+   "DEF": "Movement",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/DeadReckoningComparisons.x3d"
+  },
+  {
+   "DEF": "Desk_p0i0_drawer1_path_js",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Desk.x3d"
+  },
+  {
+   "DEF": "Desk_p0i0_drawer3_path_js",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Desk.x3d"
+  },
+  {
+   "DEF": "Desk_p0i0_drawer2_path_js",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Desk.x3d"
+  },
+  {
+   "DEF": "Desk_p0i0_drawer4_path_js",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Desk.x3d"
+  },
+  {
+   "DEF": "code1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/DeskLamp.x3d"
+  },
+  {
+   "DEF": "code2",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/DeskLamp.x3d"
+  },
+  {
+   "DEF": "MOVE",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/FormulaOneRaceCar.x3d"
+  },
+  {
+   "DEF": "TURN",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/FormulaOneRaceCar.x3d"
+  },
+  {
+   "DEF": "PlayerPianoScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 195,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/KeyboardEightyEightKeys.x3d"
+  },
+  {
+   "DEF": "routeSelecter1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/PinballTable.x3d"
+  },
+  {
+   "DEF": "routeSelecter2",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 4,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/PinballTable.x3d"
+  },
+  {
+   "DEF": "ValueDisplayer",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/ProjectileInterpolatorArena.x3d"
+  },
+  {
+   "DEF": "TimeConverter",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/ProjectileInterpolatorArena.x3d"
+  },
+  {
+   "DEF": "ProjectileSliderBar_p0i0_ShapeOrganizer",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/ProjectileSliderBarPrototype.x3d"
+  },
+  {
+   "DEF": "ProjectileSliderBar_p0i0_CurrentValueFinder",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/ProjectileSliderBarPrototype.x3d"
+  },
+  {
+   "DEF": "MotorAmp",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/PropellerControlPanel.x3d"
+  },
+  {
+   "DEF": "MotorButtonActionOn",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/PropellerControlPanel.x3d"
+  },
+  {
+   "DEF": "MotorButtonActionOff",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/PropellerControlPanel.x3d"
+  },
+  {
+   "DEF": "open_door_js",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Room.x3d"
+  },
+  {
+   "DEF": "WeightScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Trebuchet.x3d"
+  },
+  {
+   "DEF": "LauncheeScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Trebuchet.x3d"
+  },
+  {
+   "DEF": "PigdogMonkScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Trebuchet.x3d"
+  },
+  {
+   "DEF": "Mover",
+   "class": "interactive",
+   "inputs": 3,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/Trebuchet.x3d"
+  },
+  {
+   "DEF": "writing",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/WallClock.x3d"
+  },
+  {
+   "DEF": "more_time",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/WallClock.x3d"
+  },
+  {
+   "DEF": "cm_enabled",
+   "class": "dynamic",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/StudentProjects/WallClock.x3d"
+  },
+  {
+   "DEF": "OpenVault",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example05.x3d"
+  },
+  {
+   "DEF": "Pendulum_p0i0_SS",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example14.x3d"
+  },
+  {
+   "DEF": "Shuttle_p0i1_S",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example14.x3d"
+  },
+  {
+   "DEF": "Chopper_p0i0_RotorScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example16.x3d"
+  },
+  {
+   "DEF": "Script1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "Script2",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "Script3",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "Script4",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "Script5",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "Script6",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "Script7",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "Collector",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Vrml97Specification/Example19.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i0_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i1_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i2_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i3_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i4_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i5_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i6_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i7_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i8_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i9_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i10_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i11_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i12_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i13_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i14_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i15_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i16_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i17_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "TimelineElement_p0i18_TimelineElementScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/Web3dOutreach/Web3dTimeline.x3d"
+  },
+  {
+   "DEF": "Chopper_p0i0_RotorScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/Chopper.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ECMAScriptSaiAddDynamicRoutes.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ECMAScriptSaiCreateNodes.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ECMAScriptSaiCreateNodesFromPrototype.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ECMAScriptSaiPerFrameNotification.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ECMAScriptSaiTouchSensorIsOverEvent.x3d"
+  },
+  {
+   "DEF": "Script1",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "Script2",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "Script3",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 3,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "Script4",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "Script5",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "Script6",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "Script7",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "Collector",
+   "class": "interactive",
+   "inputs": 4,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ExecutionModel.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/JavaSaiAddDynamicRoutes.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/JavaSaiCreateNodes.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/JavaSaiCreateNodesFromPrototype.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/JavaSaiPerFrameNotification.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/JavaSaiTouchSensorIsOverEvent.x3d"
+  },
+  {
+   "DEF": "OpenVault",
+   "class": "interactive",
+   "inputs": 2,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/Scripting.x3d"
+  },
+  {
+   "DEF": "Pendulum_p0i0_SS",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ShuttlesAndPendulums.x3d"
+  },
+  {
+   "DEF": "Shuttle_p0i1_S",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/ShuttlesAndPendulums.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/originals/JavaSAI/AddDynamicRoutes.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/originals/JavaSAI/CreateNodes.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/originals/JavaSAI/CreateNodesFromPrototype.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/originals/JavaSAI/PerFrameNotification.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/X3dSpecifications/originals/JavaSAI/TouchSensorIsOverEvent.x3d"
+  },
+  {
+   "DEF": "BoxGeneratorScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/course/CreateVrmlFromStringRandomBoxes.x3d"
+  },
+  {
+   "DEF": "SphereGeneratorScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/course/CreateX3DFromStringRandomSpheres.x3d"
+  },
+  {
+   "DEF": "Debug",
+   "class": "interactive",
+   "inputs": 14,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/BooleanSequencerExample.x3d"
+  },
+  {
+   "DEF": "Example_2",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/ECMAScriptAnnexExample2.x3d"
+  },
+  {
+   "DEF": "PreloadLevelsScript",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 2,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/LODlevelChangedExample.x3d"
+  },
+  {
+   "DEF": "PixelTextureInterpolatorExample",
+   "class": "time-only",
+   "inputs": 1,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/PixelTextureInterpolatorPrototype.x3d"
+  },
+  {
+   "DEF": "MyNodeProducer",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/ProxyShapeExample.x3d"
+  },
+  {
+   "DEF": "SceneNode",
+   "class": "interactive",
+   "inputs": 1,
+   "output_routes": 5,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/SceneNodePrototype.x3d"
+  },
+  {
+   "DEF": "AssembleBrowserOutputText",
+   "class": "interactive",
+   "inputs": 5,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/SceneNodePrototype.x3d"
+  },
+  {
+   "DEF": "myScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/ScriptSyntaxExampleTest.x3d"
+  },
+  {
+   "DEF": "A_SCRIPT",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 1,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/ShapeChildRoutingExample.x3d"
+  },
+  {
+   "DEF": "SELF",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestFieldChecks.x3d"
+  },
+  {
+   "DEF": "InitializeOI",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestOrientationInterpolatorSize.x3d"
+  },
+  {
+   "DEF": "SC",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestProtoInterfaceNodeScope.x3d"
+  },
+  {
+   "DEF": "InterpolatorTest_p0i0_InternalTraceScript",
+   "class": "dynamic",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestPrototypeInterpolators.x3d"
+  },
+  {
+   "DEF": "ExternalTraceScript",
+   "class": "dynamic",
+   "inputs": 2,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestPrototypeInterpolators.x3d"
+  },
+  {
+   "DEF": "HasLegalCDATA",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestSchematronDiagnostics.x3d"
+  },
+  {
+   "DEF": "HasCDATAwithoutEcmascriptHeader",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestSchematronDiagnostics.x3d"
+  },
+  {
+   "DEF": "HasUrlNoCDATA",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestSchematronDiagnostics.x3d"
+  },
+  {
+   "DEF": "NoUrlNoCDATA",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestSchematronDiagnostics.x3d"
+  },
+  {
+   "DEF": "BothUrlAndCDATA",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestSchematronDiagnostics.x3d"
+  },
+  {
+   "DEF": "RouteButNoFields",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestSchematronDiagnostics.x3d"
+  },
+  {
+   "DEF": "ReferenceTest_p0i10_is0",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestSchematronDiagnostics.x3d"
+  },
+  {
+   "DEF": "TestScript",
+   "class": "init-only",
+   "inputs": 0,
+   "output_routes": 0,
+   "source": "web3d-Basic",
+   "path": "www.web3d.org/x3d/content/examples/Basic/development/TestScriptFieldSFTime.x3d"
+  }
+ ]
+}

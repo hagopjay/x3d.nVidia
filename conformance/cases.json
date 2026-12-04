@@ -1121,6 +1121,101 @@
      "severity": "warn"
     }
    ]
+  },
+  {
+   "id": "geometry-indexed-line-set",
+   "lane": "geometry",
+   "covers": [
+    "IndexedLineSet"
+   ],
+   "asserts": [
+    {
+     "kind": "count",
+     "type": "BasisCurves",
+     "min": 1
+    },
+    {
+     "kind": "attr",
+     "type": "BasisCurves",
+     "attr": "curveVertexCounts",
+     "approx": [
+      3,
+      2
+     ]
+    },
+    {
+     "kind": "value_anywhere",
+     "value": "linear"
+    },
+    {
+     "kind": "bbox",
+     "x3d_size": [
+      2,
+      2,
+      0
+     ],
+     "tol": 0.02,
+     "note": "X3D lines have no width; a USD curve needs one, so up to 0.02 is allowed"
+    }
+   ]
+  },
+  {
+   "id": "geometry-its-normals",
+   "lane": "geometry",
+   "covers": [
+    "Normal"
+   ],
+   "asserts": [
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Mesh",
+       "attr": "normals",
+       "approx": [
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "kind": "attr",
+       "type": "Mesh",
+       "attr": "primvars:normals",
+       "approx": [
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

@@ -49,7 +49,7 @@ def reference_cmd(lane: str, loom: Path | None) -> list[str] | None:
         return [py, "-m", "x3dnv.x3d2usdphysics", "{in}", "{out}"]
     if lane == "splats":
         return [py, "-m", "x3dnv.splats", "{in}", "{out}"]
-    if lane in ("behaviour", "instancing", "lights", "hanim", "proto"):
+    if lane in ("behaviour", "instancing", "lights", "hanim", "proto", "geometry"):
         if not loom:
             return None
         return [py, "-m", "x3dnv.x3d2usdbehave", "{in}", "{out}", "--loom", str(loom)]

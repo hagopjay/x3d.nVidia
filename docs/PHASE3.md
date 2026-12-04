@@ -177,6 +177,35 @@ Notes on the last step:
 - The other four archives: ConformanceNist, Advanced Modeling, HumanoidAnimation (896 MB) and Savage (1.92 GB). Those need another download yes.
 - The census counts ROUTEs and node types. Whole-scene conversion is not attempted.
 
+### D9 study (4 Dec): how much Script could be baked
+
+`tools/script_census.py` classes every Script in the archive sample by where its inputs come from (receipt `receipts/script-census-web3d-20261204.json`). The analysis is static.
+
+| Class | Scripts | Output ROUTEs | Meaning |
+|---|---|---|---|
+| init-only | 391 | 689 | no input ROUTEs: the outputs are set once and could be baked as static values |
+| time-only | 29 | 107 | every input traces back to a TimeSensor: a headless run over one cycle bakes them |
+| dynamic | 17 | 14 | time-driven, but the code calls Browser / createX3D / addRoute / random |
+| interactive | 167 | 534 | at least one input comes from a sensor or is untraceable: needs the code at run time |
+
+- **The ROUTE counts are concentrated.** 3 Follower demos hold 606 of the 689 init-only output ROUTEs.
+- Leaving those 3 files out, headless baking (option (a)) would recover about **a quarter** of Script outputs: 190 of 738.
+- By files, interactive Scripts are in 87 files, init-only in 48 and time-only in 20.
+- **Conclusion: Script mostly needs option (b), carrying the code.** Option (a) is a cheap add-on, not the answer.
+
+### D10 started (4 Dec): rows by use
+
+| X3D | USD | Lane | Negative control |
+|---|---|---|---|
+| IndexedLineSet | `BasisCurves`, linear; runs split at −1 | geometry | writing both runs as one polyline must fail |
+| Normal (in IndexedTriangleSet) | `Mesh.normals`, vertex or uniform | geometry | — |
+
+- **IndexedLineSet:** X3D lines have no width, so widths are set to 0.01 and the case allows a 0.02 bbox tolerance.
+- **Background stays a hint, on purpose.** A `DomeLight` shows the sky but also lights the scene, which X3D Background never does. Choosing between camera-only visibility and a render-settings colour needs the GPU-batch render (D4).
+- **Pack:** 36 cases; the reference passes 34 / 34 with 2 probes lost, and 68 tests pass. 39 node types are measured.
+- **Coverage by use:** the archive sample rose from 75.6 % to **78.5 %**, and the own corpus is 87.7 %.
+- **Still unmapped, by use:** Text/FontStyle, Anchor, NURBS, the Geo nodes, NavigationInfo, Script, TextureCoordinate, Color.
+
 **Order agreed with the coordinating session (4 Dec):**
 1. **D1 first.** Its counts re-weight every later step. It also adds a node-frequency table, so that mapping coverage can be stated as "share of node *uses* in real scenes", not just "36 of 266 node types".
 2. **D6 second.** Outreach replies take time, and the grade means more once the census is in.

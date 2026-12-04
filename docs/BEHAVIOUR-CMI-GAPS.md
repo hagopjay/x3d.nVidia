@@ -12,7 +12,7 @@
 | x3d.poc | hagopjay/x3d.poc | be52344 |
 | x3d.STEM | hagsmac/x3d.STEM | ad58aa9 |
 
-828 unique `.x3d` files (sha256), 1 not parseable as XML; **221 have ROUTEs**, 13520 ROUTEs in all. 112 files would have every ROUTE baked; 184 at least one. 80 files use DEF/USE (carried as instanceable references).
+828 unique `.x3d` files (sha256), 1 not parseable as XML; **221 have ROUTEs**, 13520 ROUTEs in all. 112 files would have every ROUTE baked; 184 at least one. 77 files use DEF/USE (carried as instanceable references).
 
 ## Where each ROUTE lands
 
@@ -187,6 +187,37 @@ Robustness: leaving out the 5 largest files (they hold 3291 ROUTEs), the baked s
 | `ComposedShader.uTint_changed -> Material.diffuseColor` | 1 |
 | `ComposedShader.uSteps_changed -> Switch.whichChoice` | 1 |
 | `ComposedShader.uOffset_changed -> Transform.translation` | 1 |
+
+## Mapping coverage by node use
+
+165 X3D node types occur 260772 times (Scene elements after PROTO expansion; USE not counted). Share of those uses whose type has a row in `spec/mapping.json`:
+
+| Row status | Uses | Share |
+|---|---|---|
+| mapped | 228591 | 87.7 % |
+| unmapped | 26834 | 10.3 % |
+| out of Phase 1 | 2797 | 1.1 % |
+| lost | 2550 | 1.0 % |
+
+Most used node types with no row yet:
+
+| Node | Uses | Files |
+|---|---|---|
+| Text | 5992 | 124 |
+| FontStyle | 5196 | 124 |
+| TextureCoordinate | 3840 | 219 |
+| Billboard | 2729 | 84 |
+| Color | 2229 | 103 |
+| LineSet | 1218 | 23 |
+| LineProperties | 1212 | 59 |
+| LOD | 728 | 37 |
+| NavigationInfo | 425 | 397 |
+| ElevationGrid | 255 | 38 |
+| PointSet | 255 | 59 |
+| HAnimSite | 237 | 2 |
+| ShaderPart | 228 | 28 |
+| ColorRGBA | 173 | 12 |
+| GeoLocation | 164 | 145 |
 
 ## Reading it
 

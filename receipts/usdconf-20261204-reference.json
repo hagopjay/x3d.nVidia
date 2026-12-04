@@ -1,7 +1,7 @@
 {
  "schema": "x3dnv.usdconf-receipt/0.1",
  "name": "usdconf-20261204-reference",
- "date": "2026-12-04T18:50:35+00:00",
+ "date": "2026-12-04T19:16:09+00:00",
  "translator": "reference",
  "pack": "x3dnv.usdconf/0.1",
  "tools": {
@@ -10,7 +10,7 @@
   "pxr_from": "/Applications/Blender.app/Contents/Resources/5.3/python/lib/python3.13/site-packages/pxr"
  },
  "tally": {
-  "pass": 32,
+  "pass": 34,
   "lost": 2
  },
  "cases": [
@@ -1704,6 +1704,132 @@
      "ok": true,
      "why": "1 prototypes",
      "severity": "warn"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": []} 0 lost"
+  },
+  {
+   "id": "geometry-indexed-line-set",
+   "lane": "geometry",
+   "covers": [
+    "IndexedLineSet"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "count",
+      "type": "BasisCurves",
+      "min": 1
+     },
+     "ok": true,
+     "why": "1 found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "attr",
+      "type": "BasisCurves",
+      "attr": "curveVertexCounts",
+      "approx": [
+       3,
+       2
+      ]
+     },
+     "ok": true,
+     "why": "[3, 2] on /World/__lines1/Lines",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "value_anywhere",
+      "value": "linear"
+     },
+     "ok": true,
+     "why": "found",
+     "severity": "fail"
+    },
+    {
+     "assert": {
+      "kind": "bbox",
+      "x3d_size": [
+       2,
+       2,
+       0
+      ],
+      "tol": 0.02,
+      "note": "X3D lines have no width; a USD curve needs one, so up to 0.02 is allowed"
+     },
+     "ok": true,
+     "why": "size [2.01, 2.01, 0.01] with upAxis Y",
+     "severity": "fail"
+    }
+   ],
+   "log": "{\"instances\": 0, \"animated\": []} 0 lost"
+  },
+  {
+   "id": "geometry-its-normals",
+   "lane": "geometry",
+   "covers": [
+    "Normal"
+   ],
+   "probe": false,
+   "status": "pass",
+   "asserts": [
+    {
+     "assert": {
+      "kind": "any_of",
+      "of": [
+       {
+        "kind": "attr",
+        "type": "Mesh",
+        "attr": "normals",
+        "approx": [
+         [
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       },
+       {
+        "kind": "attr",
+        "type": "Mesh",
+        "attr": "primvars:normals",
+        "approx": [
+         [
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1
+         ],
+         [
+          0,
+          0,
+          1
+         ]
+        ]
+       }
+      ]
+     },
+     "ok": true,
+     "why": "[0.0, 0.0, 1.0, 0.0, 0.0, 1.0] on /World/Shape",
+     "severity": "fail"
     }
    ],
    "log": "{\"instances\": 0, \"animated\": []} 0 lost"

@@ -270,3 +270,14 @@ def test_proto_instances_share_one_prototype(tmp_path):
     # a colour bound below the root keeps the reference but cannot be instanceable
     rep = xb.convert(ROOT / "conformance/cases/proto-instances.x3d", tmp_path / "i.usda", LOOM)
     assert rep["proto_sharing"] == [{"name": "Pennant", "instances": 2, "instanceable": 1}]
+
+
+def test_line_set_case_rejects_lines_drawn_as_one_polyline(tmp_path):
+    # negative control: ignoring the -1 separators joins both runs into one 5-point curve
+    st = Usd.Stage.CreateNew(str(tmp_path / "one.usda"))
+    c = UsdGeom.BasisCurves.Define(st, "/World/L")
+    c.CreateTypeAttr("linear")
+    c.CreatePointsAttr([Gf.Vec3f(0, 0, 0), Gf.Vec3f(1, 0, 0), Gf.Vec3f(1, 1, 0), Gf.Vec3f(2, 0, 0), Gf.Vec3f(2, 2, 0)])
+    c.CreateCurveVertexCountsAttr([5])
+    ok = [usdconf.check(st, a)[0] for a in _case("geometry-indexed-line-set")["asserts"]]
+    assert ok[0] and not ok[1], ok

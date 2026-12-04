@@ -85,6 +85,7 @@ def pre(root: ET.Element):
     proto_notes = protos.expand(root)
     src = copy.deepcopy(root)            # the expanded scene, with behaviour: what chains() and post() resolve DEFs in
     humanoids = _hanim_pre(root)
+    _geometry_pre(root)
     lights = {}
     parents = {c: p for p in root.iter() for c in p}
     for e in [e for e in root.iter() if e.tag in LIGHTS and not e.get("USE")]:
@@ -155,6 +156,81 @@ def pre(root: ET.Element):
             uses.append(target)
     return root, {"nodes": nodes, "routes": routes, "uses": uses, "switches": switches, "lights": lights,
                   "humanoids": humanoids, "protos": proto_notes, "src": src}
+
+
+def _geometry_pre(root):
+    """Geometry the loom scene lane does not write, passed through as Metadata so post() can author it:
+      - IndexedLineSet in a Shape -> the Shape becomes a Group "<DEF or LineSet>" with MetadataDouble x3d_lines_points
+        and MetadataInteger x3d_lines_index; post() writes a linear BasisCurves.
+      - Normal under an IndexedTriangleSet -> MetadataDouble x3d_normals on the Shape; post() writes Mesh normals
+        (vertex interpolation when normalPerVertex, else uniform)."""
+    parents = {c: p for p in root.iter() for c in p}
+    defs = {e.get("DEF"): e for e in root.iter() if e.get("DEF")}
+    res = lambda e: defs.get(e.get("USE"), e) if e is not None and e.get("USE") else e  # noqa: E731
+    k = 0
+    for shape in [e for e in root.iter() if e.tag == "Shape" and not e.get("USE")]:
+        ils = next((res(c) for c in shape if c.tag == "IndexedLineSet"), None)
+        its = next((res(c) for c in shape if c.tag == "IndexedTriangleSet"), None)
+        if ils is not None:
+            crd = res(ils.find("Coordinate"))
+            if crd is None:
+                continue
+            k += 1
+            g = ET.Element("Group", {"DEF": shape.get("DEF") or f"__lines{k}"})
+            ET.SubElement(g, "MetadataDouble", {"name": "x3d_lines_points", "value": crd.get("point", "")})
+            ET.SubElement(g, "MetadataInteger", {"name": "x3d_lines_index", "value": ils.get("coordIndex", "")})
+            for c in shape:
+                if c.tag.startswith("Metadata"):
+                    g.append(copy.deepcopy(c))
+            p = parents[shape]
+            p.insert(list(p).index(shape), g)
+            p.remove(shape)
+        elif its is not None:
+            nrm = res(its.find("Normal"))
+            if nrm is not None and nrm.get("vector"):
+                ET.SubElement(shape, "MetadataDouble", {"name": "x3d_normals", "value": nrm.get("vector")})
+                ET.SubElement(shape, "MetadataBoolean", {"name": "x3d_normalPerVertex",
+                                                         "value": its.get("normalPerVertex", "true")})
+
+
+def _geometry_post(stage, report):
+    from pxr import Gf, UsdGeom, Vt
+    n_lines = n_norm = 0
+    for p in list(stage.Traverse()):
+        pts, idx = p.GetAttribute("x3d:meta:x3d_lines_points"), p.GetAttribute("x3d:meta:x3d_lines_index")
+        if pts and idx:
+            xyz = list(pts.Get())
+            counts, flat, run = [], [], []
+            for i in list(idx.Get()) + [-1]:
+                if i < 0:
+                    if len(run) >= 2:
+                        counts.append(len(run))
+                        flat += run
+                    run = []
+                else:
+                    run.append(int(i))
+            c = UsdGeom.BasisCurves.Define(stage, p.GetPath().AppendChild("Lines"))
+            c.CreateTypeAttr(UsdGeom.Tokens.linear)
+            c.CreatePointsAttr(Vt.Vec3fArray([Gf.Vec3f(*xyz[3 * i:3 * i + 3]) for i in flat]))
+            c.CreateCurveVertexCountsAttr(counts)
+            c.CreateWidthsAttr([0.01])
+            c.GetPrim().SetCustomDataByKey("x3d_node", "IndexedLineSet")
+            p.RemoveProperty(pts.GetName())
+            p.RemoveProperty(idx.GetName())
+            n_lines += 1
+        nv = p.GetAttribute("x3d:meta:x3d_normals")
+        if nv and p.IsA(UsdGeom.Mesh):
+            v = list(nv.Get())
+            per_vertex = p.GetAttribute("x3d:meta:x3d_normalPerVertex")
+            pv = bool(list(per_vertex.Get())[0]) if per_vertex else True
+            m = UsdGeom.Mesh(p)
+            m.CreateNormalsAttr(Vt.Vec3fArray([Gf.Vec3f(*v[i:i + 3]) for i in range(0, len(v), 3)]))
+            m.SetNormalsInterpolation(UsdGeom.Tokens.vertex if pv else UsdGeom.Tokens.uniform)
+            p.RemoveProperty(nv.GetName())
+            if per_vertex:
+                p.RemoveProperty(per_vertex.GetName())
+            n_norm += 1
+    report["lines"], report["normals"] = n_lines, n_norm
 
 
 def _hanim_pre(root):
@@ -891,6 +967,7 @@ def post(stage, src_root, beh, fps):
         report["animated"].append({"DEF": tdef, "fields": [kind], "frames": frames + 1})
     if tracks or mtracks or vtracks or joint_tracks:
         stage.SetEndTimeCode(end)
+    _geometry_post(stage, report)
     report["proto_classes"] = _share_protos(stage, report)
     layer = stage.GetRootLayer()
     cld = dict(layer.customLayerData or {})

@@ -184,9 +184,9 @@ Robustness: leaving out the 5 largest files (they hold 1455 ROUTEs), the baked s
 
 | Row status | Uses | Share |
 |---|---|---|
-| mapped | 44648 | 75.6 % |
-| unmapped | 11530 | 19.5 % |
-| out of Phase 1 | 2366 | 4.0 % |
+| mapped | 46383 | 78.5 % |
+| unmapped | 9407 | 15.9 % |
+| out of Phase 1 | 2754 | 4.7 % |
 | lost | 513 | 0.9 % |
 
 Most used node types with no row yet:
@@ -197,17 +197,17 @@ Most used node types with no row yet:
 | Anchor | 1093 | 89 |
 | FontStyle | 1036 | 245 |
 | NurbsCurve2D | 962 | 11 |
-| Normal | 921 | 23 |
-| IndexedLineSet | 814 | 66 |
 | GeoViewpoint | 616 | 27 |
 | Script | 604 | 148 |
 | GeoLocation | 464 | 20 |
-| Background | 388 | 373 |
 | TextureCoordinate | 202 | 94 |
 | Color | 196 | 45 |
 | Contour2D | 186 | 9 |
 | NavigationInfo | 163 | 153 |
 | NurbsTrimmedSurface | 159 | 9 |
+| Sound | 136 | 20 |
+| AudioClip | 131 | 20 |
+| GeoCoordinate | 131 | 3 |
 
 ## Reading it
 
