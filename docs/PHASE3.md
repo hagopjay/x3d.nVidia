@@ -120,7 +120,32 @@ Notes on the last step:
 
 **Pack:** 34 cases; the reference passes 32 / 32 with 2 probes lost, and 67 tests pass (`receipts/usdconf-20261204-reference.json`).
 
-**Order.**
+**Order agreed with the coordinating session (4 Dec):**
+1. **D1 first.** Its counts re-weight every later step. It also adds a node-frequency table, so that mapping coverage can be stated as "share of node *uses* in real scenes", not just "36 of 266 node types".
+2. **D6 second.** Outreach replies take time, and the grade means more once the census is in.
+3. **The GPU batch (D4, D7, D8) last**, unless a local GPU is available, in which case it can move up.
+
+Each step still needs the owner's own yes.
+
+**D1 source** (checked 4 Dec with HEAD requests on web3d.org; the zips hold every encoding plus images, and only `.x3d` is read):
+
+| Archive | File | Size | Last modified |
+|---|---|---|---|
+| X3D for Web Authors | `X3dExamplesX3dForWebAuthors.zip` | 204 MB | 4 Jul 2025 |
+| Basic | `X3dExamplesBasic.zip` | 537 MB | 30 Jul 2026 |
+| ConformanceNist | `X3dExamplesConformanceNist.zip` | 383 MB | 20 Apr 2026 |
+| X3D for Advanced Modeling | `X3dExamplesX3dForAdvancedModeling.zip` | 574 MB | 3 Sep 2025 |
+| HumanoidAnimation | `X3dExamplesHumanoidAnimation.zip` | 896 MB | 26 Nov 2026 |
+| Savage | `X3dExamplesSavage.zip` | 1.92 GB | 30 Aug 2025 |
+| Vrml2.0Sourcebook | (404 on 4 Dec) | — | — |
+
+All files are under `https://www.web3d.org/x3d/content/examples/`.
+
+- **Proposed first sample: Web Authors + Basic** (0.74 GB). These are general authoring examples, and the least skewed of the six. ConformanceNist is one node per scene by design, so it is counted separately.
+- All six come to 4.5 GB.
+- Unpack into `~/Projects/x3d/work/web3d-archive/<archive>/` (not in this repo), and run the census with `python -I`.
+
+**Order (original reasoning).**
 1. D2 and D3 first: CPU only, no gates, and they finish the converter.
 2. D1 next, since it re-weights everything else.
 3. D6 is the strategic one: the moment the yardstick grades someone else.
