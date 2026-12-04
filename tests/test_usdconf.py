@@ -244,3 +244,40 @@ def test_proto_expansion_follows_x3d_wgpu_rules():
     assert not list(root.iter("ProtoDeclare"))
     root = ET.fromstring("<X3D><Scene><ProtoInstance name='Nope' DEF='N'/></Scene></X3D>")
     assert protos.expand(root)["problems"][0]["what"] == "no ProtoDeclare of that name"
+
+
+def test_time_remap_case_rejects_a_writer_that_ignores_the_ease(tmp_path):
+    # negative control: baking the PositionInterpolator straight from the clock gives x 3.5 at t=1, not the eased 5.1
+    st = _moving_tri(tmp_path, {f: Gf.Matrix4d(1).SetTranslate(Gf.Vec3d(4 * f / 48, 0, 0)) for f in range(49)})
+    ok = [usdconf.check(st, a)[0] for a in _case("behaviour-scalar-time-remap")["asserts"]]
+    assert ok == [True, False, True]
+
+
+def test_coordinate_case_rejects_static_points(tmp_path):
+    st = _moving_tri(tmp_path, {0: Gf.Matrix4d(1)})
+    ok = [usdconf.check(st, a)[0] for a in _case("behaviour-coordinate-interp")["asserts"]]
+    assert ok == [True, False, False]
+
+
+@pytest.mark.skipif(not (LOOM / "formats/usd/x3dusd.py").exists(), reason="x3d.loom checkout not found")
+def test_proto_instances_share_one_prototype(tmp_path):
+    from x3dnv import x3d2usdbehave as xb
+    rep = xb.convert(ROOT / "conformance/cases/proto-shared.x3d", tmp_path / "s.usda", LOOM)
+    assert rep["proto_sharing"] == [{"name": "Post", "instances": 3, "instanceable": 3}]
+    st = Usd.Stage.Open(str(tmp_path / "s.usda"))
+    assert len(st.GetPrototypes()) == 1
+    assert st.GetPrimAtPath("/X3DProtos").GetSpecifier() == __import__("pxr").Sdf.SpecifierClass
+    # a colour bound below the root keeps the reference but cannot be instanceable
+    rep = xb.convert(ROOT / "conformance/cases/proto-instances.x3d", tmp_path / "i.usda", LOOM)
+    assert rep["proto_sharing"] == [{"name": "Pennant", "instances": 2, "instanceable": 1}]
+
+
+def test_line_set_case_rejects_lines_drawn_as_one_polyline(tmp_path):
+    # negative control: ignoring the -1 separators joins both runs into one 5-point curve
+    st = Usd.Stage.CreateNew(str(tmp_path / "one.usda"))
+    c = UsdGeom.BasisCurves.Define(st, "/World/L")
+    c.CreateTypeAttr("linear")
+    c.CreatePointsAttr([Gf.Vec3f(0, 0, 0), Gf.Vec3f(1, 0, 0), Gf.Vec3f(1, 1, 0), Gf.Vec3f(2, 0, 0), Gf.Vec3f(2, 2, 0)])
+    c.CreateCurveVertexCountsAttr([5])
+    ok = [usdconf.check(st, a)[0] for a in _case("geometry-indexed-line-set")["asserts"]]
+    assert ok[0] and not ok[1], ok

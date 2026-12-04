@@ -90,11 +90,14 @@ def census(root):
         ff, tf = r.get("fromField", "?"), r.get("toField", "?")
         cls = "baked" if i in used else classify(ft, ff, tt, tf)
         rows.append((cls, f"{ft}.{ff} -> {tt}.{tf}"))
-    return rows, len(beh["uses"])
+    scene = beh["src"].find("Scene")
+    nodes = collections.Counter(e.tag for e in (scene.iter() if scene is not None else []) if not e.get("USE"))
+    return rows, len(beh["uses"]), nodes
 
 
 def run(out, sources):
     seen, files, tally, patterns = {}, [], collections.Counter(), collections.defaultdict(collections.Counter)
+    node_uses, node_files = collections.Counter(), collections.Counter()
     meta = []
     for spec in sources:
         name, _, rest = spec.partition("=")
@@ -116,7 +119,9 @@ def run(out, sources):
                 rec["parse_error"] = str(e)[:120]
                 files.append(rec)
                 continue
-            rows, uses = census(root)
+            rows, uses, nodes = census(root)
+            node_uses.update(nodes)
+            node_files.update(set(nodes))
             rec["routes"] = len(rows)
             rec["uses"] = uses
             rec["classes"] = dict(collections.Counter(c for c, _ in rows))
@@ -140,6 +145,8 @@ def run(out, sources):
                                                sorted(with_routes, key=lambda f: -f["routes"])[5:]),
                                               collections.Counter()).most_common()),
         "top_patterns": {c: patterns[c].most_common(12) for c, _ in tally.most_common()},
+        "node_uses": dict(node_uses.most_common()),     # element tags in Scene after PROTO expansion, USE excluded
+        "node_files": dict(node_files.most_common()),
         "files": files,
     }
     Path(out).write_text(json.dumps(receipt, indent=1) + "\n")
@@ -159,6 +166,29 @@ CLASS_NOTE = {
     "audio": "sound: no USD audio graph",
     "other": "unclassified: see patterns",
 }
+
+
+def coverage(r):
+    """Mapping coverage weighted by how often each X3D node type is used in the corpus (spec/mapping.json rows)."""
+    if not r.get("node_uses"):
+        return []
+    root = Path(__file__).resolve().parents[1]
+    known = set(json.loads((root / "spec/x3d-node-index.json").read_text())["versions"]["4.1"]["nodes"])
+    rows = {x["x3d"]: x.get("status", "mapped") for x in json.loads((root / "spec/mapping.json").read_text())["rows"]}
+    uses = {k: v for k, v in r["node_uses"].items() if k in known}
+    total = sum(uses.values()) or 1
+    by = collections.Counter()
+    for k, v in uses.items():
+        by[rows.get(k, "unmapped")] += v
+    out = ["## Mapping coverage by node use", "",
+           f"{len(uses)} X3D node types occur {total} times (Scene elements after PROTO expansion; USE not counted). "
+           "Share of those uses whose type has a row in `spec/mapping.json`:", "",
+           "| Row status | Uses | Share |", "|---|---|---|"]
+    out += [f"| {k} | {v} | {100 * v / total:.1f} % |" for k, v in by.most_common()]
+    top = [(k, v) for k, v in sorted(uses.items(), key=lambda kv: -kv[1]) if rows.get(k, "unmapped") == "unmapped"][:15]
+    out += ["", "Most used node types with no row yet:", "", "| Node | Uses | Files |", "|---|---|---|"]
+    out += [f"| {k} | {v} | {r['node_files'].get(k, 0)} |" for k, v in top]
+    return out + [""]
 
 
 def md(receipt_path):
@@ -185,6 +215,7 @@ def md(receipt_path):
         out += [f"**{c}**", "", "| Pattern (fromType.field → toType.field) | Count |", "|---|---|"]
         out += [f"| `{p}` | {k} |" for p, k in pats]
         out += [""]
+    out += coverage(r)
     out += ["## Reading it", "",
             "- **baked + keyframe-next** is what USD can carry as time samples: the share USD *can* hold without a "
             "runtime.",

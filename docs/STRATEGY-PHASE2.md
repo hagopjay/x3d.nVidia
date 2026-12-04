@@ -102,6 +102,11 @@ What it means:
 - Census **76.0 % baked**. The pack has 31 cases; the reference passes 29 / 29 and 64 tests pass.
 - Results, the closing report and the Phase 3 spec are in [`docs/PHASE3.md`](PHASE3.md).
 
+**Correction (4 Dec, D1).**
+- On 1,017 scenes from Web3D's own example archives, only **33.5 %** of ROUTEs bake. **60.4 % are interaction**, and 41 % of all ROUTEs go through Script nodes.
+- So the 76–77 % figures above describe this project's demos, not authored X3D.
+- The wedge argument stands, and it is stronger than first stated. Details: `docs/PHASE3.md` § D1 result.
+
 ## 5. Coordination
 
 - **Splats belong to the architecture thread (S6).** That thread covers the x3d.wgpu renderer (D0), x3d.wgpu in the Rosetta chain (D1, which will touch `tools/rosetta_check.py` here), the smart GLB, H-Anim splats, SPZ and perception. This branch does not touch `src/x3dnv/splats.py` or splat cases beyond the original `splats-three`.

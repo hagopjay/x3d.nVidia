@@ -49,7 +49,7 @@ def reference_cmd(lane: str, loom: Path | None) -> list[str] | None:
         return [py, "-m", "x3dnv.x3d2usdphysics", "{in}", "{out}"]
     if lane == "splats":
         return [py, "-m", "x3dnv.splats", "{in}", "{out}"]
-    if lane in ("behaviour", "instancing", "lights", "hanim", "proto"):
+    if lane in ("behaviour", "instancing", "lights", "hanim", "proto", "geometry"):
         if not loom:
             return None
         return [py, "-m", "x3dnv.x3d2usdbehave", "{in}", "{out}", "--loom", str(loom)]
@@ -241,6 +241,10 @@ def check(stage, a) -> tuple[bool, str]:
             cx = float(r.GetMidpoint()[0])
             ok = ok and math.isclose(cx, a["center_x"], abs_tol=a.get("tol", 1e-3))
         return ok, f"{len(seen)} visible" + (f", centre x {cx:.4f}" if cx is not None else "")
+    if k == "prototypes":
+        # USD instancing: how many shared prototypes the stage composes (X3D sharing that reached USD's own)
+        n = len(stage.GetPrototypes())
+        return a.get("min", 0) <= n <= a.get("max", 10 ** 9), f"{n} prototypes"
     if k == "def_kept":
         d = a["def"]
         for p in stage.Traverse():

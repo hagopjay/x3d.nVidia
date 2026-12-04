@@ -99,7 +99,139 @@ Notes on the last step:
 | D7 | **Interaction, for real**: author OmniGraph action graphs for the top 3 CMI patterns (TouchSensor → BooleanFilter, ProximitySensor → TimeSensor.startTime, Transform.visible) | `behaviour-probe-touch-route` flips from lost to carried in Kit | Kit 110 on a GPU host | owner's yes |
 | D8 | **NVIDIA's own grade**: Omniverse Asset Validator on every reference output | validator receipt per case; failures mapped to `X3D-USD-GAPS.md` rows | validator install | owner's yes (install) |
 
-**Order.**
+### Progress (4 Dec)
+
+**D2 done.**
+- Each PROTO is also written as a `class` prim, `/X3DProtos/<Name>`, holding its first expansion with the per-instance DEF prefix removed.
+- Each instance keeps only its root prim, a reference to that class, and the opinions that differ from it.
+- When every difference is on the instance's root prim, the instance is also marked instanceable. In case `proto-shared`, 3 instances that differ only by `offset` share **one** USD prototype.
+- In `proto-instances`, a colour bound below the root keeps the reference but cannot be instanced.
+- Bodies with SFNode field values, internal references or paths into themselves stay expanded.
+
+**D3 mostly done.**
+- CoordinateInterpolator → mesh `points` samples.
+- ScalarInterpolator → `set_fraction` of another interpolator, composed as a time remap (ease curves). Its negative control is a writer that ignores the ease.
+- Census: **77.0 % baked** (10,408 of 13,520; 74.3 % without the 5 largest files). Keyframe-next is 3.0 % (`receipts/behaviour-corpus-20261204.json`).
+- The "< 1 %" target is **not met**. What is left is mostly:
+  - ComposedShader uniforms (≈ 74). These need a shader target in USD, not UsdPreviewSurface.
+  - CoordinateInterpolator2D → TextureCoordinate (≈ 33). This waits on the loom lane writing UVs.
+  - Position/Orientation into non-Transform targets.
+- Those move into D3b, below D6 in priority.
+
+**Pack:** 34 cases; the reference passes 32 / 32 with 2 probes lost, and 67 tests pass (`receipts/usdconf-20261204-reference.json`).
+
+### D1 result (4 Dec): the Web3D archive reverses the picture
+
+**Sample.**
+- Downloaded with the owner's yes: `X3dExamplesX3dForWebAuthors.zip` (204 MB) and `X3dExamplesBasic.zip` (537 MB), sha256 in the receipt.
+- They hold 1,017 unique `.x3d` scenes. 307 of them have ROUTEs, 4,044 ROUTEs in all.
+- Receipt: `receipts/behaviour-corpus-web3d-20261204.json`. Tables: `docs/BEHAVIOUR-CMI-GAPS-WEB3D.md`.
+- 95 % intervals are a file-level bootstrap (2,000 resamples, seed 1). They are verified from the receipt.
+
+| Share of ROUTEs | Own demos (13,520) | Web3D archive (4,044) | 95 % interval (archive) |
+|---|---|---|---|
+| Baked today | 77.0 % | **33.5 %** | 25.2–43.7 % |
+| Baked + keyframe-next | 80.0 % | 38.8 % | 29.6–50.0 % |
+| **Interaction** (script, sensor, event logic, clock, follower, other) | 7.8 % | **60.4 %** | 48.9–69.3 % |
+| of which **Script** | 0.2 % | **41.1 %** | 28.6–52.9 % |
+| Physics wiring | 12.2 % | 0.8 % | — |
+
+- 208 of the 307 archive files with ROUTEs have at least one interaction ROUTE.
+- Leaving out the 5 largest files (1,455 ROUTEs: a keyboard, three Follower demos, a timeline), baked is 44.5 %.
+- Web Authors alone is 60.8 % baked; Basic leans on Scripts.
+
+**What it changes.**
+1. **"Three in four ROUTEs are a function of time" was a property of this project's demos, not of X3D.** In authored X3D content, about a third bake and **most behaviour is interaction**. The earlier floor warning was right, and the gap is about 8× larger.
+2. **Script is the single biggest gap** (41 % of ROUTEs). Top patterns:
+   - Script → Material colours;
+   - Script → Coordinate.point;
+   - Script → Switch.whichChoice.
+3. **Sensors come next** (13 %). Top patterns:
+   - TouchSensor.touchTime → TimeSensor.startTime / AudioClip.startTime;
+   - PlaneSensor → Transform.translation;
+   - TouchSensor.isActive → BooleanFilter.
+4. **The AOUSD CMI case gets stronger, not weaker.** Core USD cannot carry most authored X3D behaviour, so a standard event model has to cover sensors plus scripted logic. Two consequences:
+   - **D7** (OmniGraph for the top sensor patterns) rises in value.
+   - A new item, **D9: Script**, has two options to study, neither built:
+     - (a) bake Script outputs that turn out to be functions of time alone, by running the script headless over one cycle;
+     - (b) carry the script as code: the architecture thread's Wasm Script (x3d.wgpu S1) into an OmniGraph script node.
+
+**Node coverage, weighted by use** (new in the census):
+- 187 node types are used 59,057 times. **75.6 % of those uses have a row** in `spec/mapping.json` (measured or specified).
+- 19.5 % have none, 4.0 % are "out of Phase 1", and 0.9 % are lost.
+- The most used types with no row point to the next rows. Each has a USD target:
+
+| X3D node types | Uses | USD target |
+|---|---|---|
+| Text + FontStyle | 2,685 | no core USD text: the CMI/annotation question |
+| Anchor | 1,093 | an interaction gap |
+| NURBS | 962 + 159 | `NurbsCurves` / `NurbsPatch` |
+| Normal | 921 | `Mesh.normals` |
+| IndexedLineSet | 814 | `BasisCurves` linear |
+| Geo nodes | 1,080 | Cesium for Omniverse |
+| Background | 388 | `DomeLight` / sky |
+
+  This is **D10: the row backlog by use**, CPU only.
+
+**Not checked:**
+- The other four archives: ConformanceNist, Advanced Modeling, HumanoidAnimation (896 MB) and Savage (1.92 GB). Those need another download yes.
+- The census counts ROUTEs and node types. Whole-scene conversion is not attempted.
+
+### D9 study (4 Dec): how much Script could be baked
+
+`tools/script_census.py` classes every Script in the archive sample by where its inputs come from (receipt `receipts/script-census-web3d-20261204.json`). The analysis is static.
+
+| Class | Scripts | Output ROUTEs | Meaning |
+|---|---|---|---|
+| init-only | 391 | 689 | no input ROUTEs: the outputs are set once and could be baked as static values |
+| time-only | 29 | 107 | every input traces back to a TimeSensor: a headless run over one cycle bakes them |
+| dynamic | 17 | 14 | time-driven, but the code calls Browser / createX3D / addRoute / random |
+| interactive | 167 | 534 | at least one input comes from a sensor or is untraceable: needs the code at run time |
+
+- **The ROUTE counts are concentrated.** 3 Follower demos hold 606 of the 689 init-only output ROUTEs.
+- Leaving those 3 files out, headless baking (option (a)) would recover about **a quarter** of Script outputs: 190 of 738.
+- By files, interactive Scripts are in 87 files, init-only in 48 and time-only in 20.
+- **Conclusion: Script mostly needs option (b), carrying the code.** Option (a) is a cheap add-on, not the answer.
+
+### D10 started (4 Dec): rows by use
+
+| X3D | USD | Lane | Negative control |
+|---|---|---|---|
+| IndexedLineSet | `BasisCurves`, linear; runs split at −1 | geometry | writing both runs as one polyline must fail |
+| Normal (in IndexedTriangleSet) | `Mesh.normals`, vertex or uniform | geometry | — |
+
+- **IndexedLineSet:** X3D lines have no width, so widths are set to 0.01 and the case allows a 0.02 bbox tolerance.
+- **Background stays a hint, on purpose.** A `DomeLight` shows the sky but also lights the scene, which X3D Background never does. Choosing between camera-only visibility and a render-settings colour needs the GPU-batch render (D4).
+- **Pack:** 36 cases; the reference passes 34 / 34 with 2 probes lost, and 68 tests pass. 39 node types are measured.
+- **Coverage by use:** the archive sample rose from 75.6 % to **78.5 %**, and the own corpus is 87.7 %.
+- **Still unmapped, by use:** Text/FontStyle, Anchor, NURBS, the Geo nodes, NavigationInfo, Script, TextureCoordinate, Color.
+
+**Order agreed with the coordinating session (4 Dec):**
+1. **D1 first.** Its counts re-weight every later step. It also adds a node-frequency table, so that mapping coverage can be stated as "share of node *uses* in real scenes", not just "36 of 266 node types".
+2. **D6 second.** Outreach replies take time, and the grade means more once the census is in.
+3. **The GPU batch (D4, D7, D8) last**, unless a local GPU is available, in which case it can move up.
+
+Each step still needs the owner's own yes.
+
+**D1 source** (checked 4 Dec with HEAD requests on web3d.org; the zips hold every encoding plus images, and only `.x3d` is read):
+
+| Archive | File | Size | Last modified |
+|---|---|---|---|
+| X3D for Web Authors | `X3dExamplesX3dForWebAuthors.zip` | 204 MB | 4 Jul 2025 |
+| Basic | `X3dExamplesBasic.zip` | 537 MB | 30 Jul 2026 |
+| ConformanceNist | `X3dExamplesConformanceNist.zip` | 383 MB | 20 Apr 2026 |
+| X3D for Advanced Modeling | `X3dExamplesX3dForAdvancedModeling.zip` | 574 MB | 3 Sep 2025 |
+| HumanoidAnimation | `X3dExamplesHumanoidAnimation.zip` | 896 MB | 26 Nov 2026 |
+| Savage | `X3dExamplesSavage.zip` | 1.92 GB | 30 Aug 2025 |
+| Vrml2.0Sourcebook | (404 on 4 Dec) | — | — |
+
+All files are under `https://www.web3d.org/x3d/content/examples/`.
+
+- **Proposed first sample: Web Authors + Basic** (0.74 GB). These are general authoring examples, and the least skewed of the six. ConformanceNist is one node per scene by design, so it is counted separately.
+- All six come to 4.5 GB.
+- Unpack into `~/Projects/x3d/work/web3d-archive/<archive>/` (not in this repo), and run the census with `python -I`.
+
+**Order (original reasoning).**
 1. D2 and D3 first: CPU only, no gates, and they finish the converter.
 2. D1 next, since it re-weights everything else.
 3. D6 is the strategic one: the moment the yardstick grades someone else.

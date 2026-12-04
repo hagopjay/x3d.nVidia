@@ -1011,6 +1011,211 @@
      "tol": 0.002
     }
    ]
+  },
+  {
+   "id": "behaviour-coordinate-interp",
+   "lane": "behaviour",
+   "covers": [
+    "CoordinateInterpolator",
+    "Coordinate"
+   ],
+   "asserts": [
+    {
+     "kind": "center_at",
+     "t": 0,
+     "x": 1.5,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 1,
+     "x": 2.0,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 2,
+     "x": 2.5,
+     "tol": 0.002
+    }
+   ]
+  },
+  {
+   "id": "behaviour-scalar-time-remap",
+   "lane": "behaviour",
+   "covers": [
+    "ScalarInterpolator",
+    "PositionInterpolator"
+   ],
+   "asserts": [
+    {
+     "kind": "center_at",
+     "t": 0,
+     "x": 1.5,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 1,
+     "x": 5.1,
+     "tol": 0.002
+    },
+    {
+     "kind": "center_at",
+     "t": 2,
+     "x": 5.5,
+     "tol": 0.002
+    }
+   ]
+  },
+  {
+   "id": "proto-shared",
+   "lane": "proto",
+   "covers": [],
+   "asserts": [
+    {
+     "kind": "count",
+     "type": "Mesh",
+     "min": 3,
+     "max": 3
+    },
+    {
+     "kind": "bbox",
+     "x3d_size": [
+      7,
+      1,
+      0
+     ],
+     "tol": 1e-05
+    },
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "attr": "primvars:displayColor",
+       "approx": [
+        [
+         0,
+         1,
+         0
+        ]
+       ]
+      },
+      {
+       "kind": "attr",
+       "type": "Shader",
+       "attr": "inputs:diffuseColor",
+       "approx": [
+        0,
+        1,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "prototypes",
+     "min": 1,
+     "max": 1,
+     "severity": "warn"
+    }
+   ]
+  },
+  {
+   "id": "geometry-indexed-line-set",
+   "lane": "geometry",
+   "covers": [
+    "IndexedLineSet"
+   ],
+   "asserts": [
+    {
+     "kind": "count",
+     "type": "BasisCurves",
+     "min": 1
+    },
+    {
+     "kind": "attr",
+     "type": "BasisCurves",
+     "attr": "curveVertexCounts",
+     "approx": [
+      3,
+      2
+     ]
+    },
+    {
+     "kind": "value_anywhere",
+     "value": "linear"
+    },
+    {
+     "kind": "bbox",
+     "x3d_size": [
+      2,
+      2,
+      0
+     ],
+     "tol": 0.02,
+     "note": "X3D lines have no width; a USD curve needs one, so up to 0.02 is allowed"
+    }
+   ]
+  },
+  {
+   "id": "geometry-its-normals",
+   "lane": "geometry",
+   "covers": [
+    "Normal"
+   ],
+   "asserts": [
+    {
+     "kind": "any_of",
+     "of": [
+      {
+       "kind": "attr",
+       "type": "Mesh",
+       "attr": "normals",
+       "approx": [
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      },
+      {
+       "kind": "attr",
+       "type": "Mesh",
+       "attr": "primvars:normals",
+       "approx": [
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ],
+        [
+         0,
+         0,
+         1
+        ]
+       ]
+      }
+     ]
+    }
+   ]
   }
  ]
 }

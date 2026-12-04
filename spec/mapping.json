@@ -254,7 +254,7 @@
   {
    "x3d": "ScalarInterpolator",
    "lane": "behaviour",
-   "usd": "to Material transparency: `inputs:opacity` = 1 \u2212 value; to a light's intensity: `inputs:intensity`; per-frame samples. Other scalar targets not baked yet"
+   "usd": "to Material transparency: `inputs:opacity` = 1 \u2212 value; to a light's intensity: `inputs:intensity`; per-frame samples. Other scalar targets not baked yet; to another interpolator's set_fraction: a time remap (ease curve), composed into that interpolator's samples"
   },
   {
    "x3d": "UnlitMaterial",
@@ -280,6 +280,27 @@
    "x3d": "HAnimSegment",
    "lane": "hanim",
    "usd": "its geometry as `Mesh` prims bound rigidly to the joint (`SkelBindingAPI`, one joint index, weight 1, geomBindTransform)"
+  },
+  {
+   "x3d": "CoordinateInterpolator",
+   "lane": "behaviour",
+   "usd": "per-frame `timeSamples` of the target mesh's `points` (every key holds the whole point list; linear per point)"
+  },
+  {
+   "x3d": "IndexedLineSet",
+   "lane": "geometry",
+   "usd": "`BasisCurves` type linear: coordIndex runs split at -1 -> curveVertexCounts, points gathered per run; widths 0.01 (X3D lines have no width)"
+  },
+  {
+   "x3d": "Normal",
+   "lane": "geometry",
+   "usd": "`Mesh.normals`, interpolation vertex when normalPerVertex, else uniform (IndexedTriangleSet)"
+  },
+  {
+   "x3d": "Background",
+   "lane": "later",
+   "status": "out of Phase 1",
+   "usd": "hint only: no USD backdrop. A `DomeLight` shows the sky but also lights the scene, which X3D Background never does; candidates are a DomeLight with camera-only visibility or a render-settings background colour"
   }
  ],
  "notes": [
@@ -287,6 +308,6 @@
   "Points are float32 in UsdGeom (point3f): up to 0.00039 mm at 10 m in millimetre units (x3d.loom formats/usd/README.md). Transforms, metadata and extrusion parameters stay double.",
   "'hint' rows are inferred from the USD and X3D specs and the DREAM Lab public posts; no converter here writes them yet.",
   "DEF/USE (not a node, so not a row): a USE becomes a child prim with an internal reference to the DEF'd prim, instanceable = true (cases instancing-use-transform, instancing-use-shape).",
-  "PROTO (ProtoDeclare / ProtoInstance are statements, not nodes, so not rows): each instance is expanded with x3d.wgpu's rules (crates/x3d-scene/src/proto.rs: per-instance DEF prefix, IS from fieldValue or default, interface ROUTEs rewritten, later roots hidden), and its root prim carries x3d:meta x3d_ProtoInstance plus one x3d_proto:<field> per fieldValue (cases proto-instances, proto-route-interface). USD class prims with per-instance overrides are Phase 3."
+  "PROTO (ProtoDeclare / ProtoInstance are statements, not nodes, so not rows): each instance is expanded with x3d.wgpu's rules (crates/x3d-scene/src/proto.rs: per-instance DEF prefix, IS from fieldValue or default, interface ROUTEs rewritten, later roots hidden), and its root prim carries x3d:meta x3d_ProtoInstance plus one x3d_proto:<field> per fieldValue (cases proto-instances, proto-route-interface). Phase 3 D2: each PROTO also becomes a `class` prim /X3DProtos/<Name>; each instance references it with only its differing opinions, and is instanceable when they are all on its root (case proto-shared: 3 instances, 1 prototype)."
  ]
 }
