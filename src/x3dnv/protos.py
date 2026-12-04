@@ -157,6 +157,7 @@ def expand(root: ET.Element) -> dict:
             if inst.get("containerField"):
                 r0.set("containerField", inst.get("containerField"))
             ET.SubElement(r0, "MetadataString", {"name": "x3d_ProtoInstance", "value": _mfstring(name)})
+            ET.SubElement(r0, "MetadataString", {"name": "x3d_ProtoPrefix", "value": _mfstring(prefix)})
             for f, b in given.items():
                 v = b[1] if b and b[0] == "text" else f"<{len(b[1]) if b else 0} node(s)>"
                 ET.SubElement(r0, "MetadataString", {"name": f"x3d_proto:{f}", "value": _mfstring(v)})

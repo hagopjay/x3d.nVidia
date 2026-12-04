@@ -99,6 +99,27 @@ Notes on the last step:
 | D7 | **Interaction, for real**: author OmniGraph action graphs for the top 3 CMI patterns (TouchSensor → BooleanFilter, ProximitySensor → TimeSensor.startTime, Transform.visible) | `behaviour-probe-touch-route` flips from lost to carried in Kit | Kit 110 on a GPU host | owner's yes |
 | D8 | **NVIDIA's own grade**: Omniverse Asset Validator on every reference output | validator receipt per case; failures mapped to `X3D-USD-GAPS.md` rows | validator install | owner's yes (install) |
 
+### Progress (4 Dec)
+
+**D2 done.**
+- Each PROTO is also written as a `class` prim, `/X3DProtos/<Name>`, holding its first expansion with the per-instance DEF prefix removed.
+- Each instance keeps only its root prim, a reference to that class, and the opinions that differ from it.
+- When every difference is on the instance's root prim, the instance is also marked instanceable. In case `proto-shared`, 3 instances that differ only by `offset` share **one** USD prototype.
+- In `proto-instances`, a colour bound below the root keeps the reference but cannot be instanced.
+- Bodies with SFNode field values, internal references or paths into themselves stay expanded.
+
+**D3 mostly done.**
+- CoordinateInterpolator → mesh `points` samples.
+- ScalarInterpolator → `set_fraction` of another interpolator, composed as a time remap (ease curves). Its negative control is a writer that ignores the ease.
+- Census: **77.0 % baked** (10,408 of 13,520; 74.3 % without the 5 largest files). Keyframe-next is 3.0 % (`receipts/behaviour-corpus-20261204.json`).
+- The "< 1 %" target is **not met**. What is left is mostly:
+  - ComposedShader uniforms (≈ 74). These need a shader target in USD, not UsdPreviewSurface.
+  - CoordinateInterpolator2D → TextureCoordinate (≈ 33). This waits on the loom lane writing UVs.
+  - Position/Orientation into non-Transform targets.
+- Those move into D3b, below D6 in priority.
+
+**Pack:** 34 cases; the reference passes 32 / 32 with 2 probes lost, and 67 tests pass (`receipts/usdconf-20261204-reference.json`).
+
 **Order.**
 1. D2 and D3 first: CPU only, no gates, and they finish the converter.
 2. D1 next, since it re-weights everything else.

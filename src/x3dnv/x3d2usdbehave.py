@@ -46,7 +46,8 @@ import numpy as np
 
 BEHAVIOUR = ("TimeSensor", "ROUTE")
 MATERIALS = ("Material", "PhysicalMaterial", "UnlitMaterial")
-INTERPOLATORS = ("PositionInterpolator", "OrientationInterpolator", "ColorInterpolator", "ScalarInterpolator")
+INTERPOLATORS = ("PositionInterpolator", "OrientationInterpolator", "ColorInterpolator", "ScalarInterpolator",
+                 "CoordinateInterpolator")
 SEQUENCERS = ("BooleanSequencer", "IntegerSequencer")
 FRACTION_TARGETS = INTERPOLATORS + SEQUENCERS
 VISIBLE_TARGETS = ("Transform", "Group", "Shape", "Switch")
@@ -102,6 +103,10 @@ def pre(root: ET.Element):
         mat = next((res(c) for c in app if c.tag in MATERIALS), None) if app is not None else None
         if mat is not None and mat.get("DEF"):
             ET.SubElement(shape, "MetadataString", {"name": "x3d_material", "value": f'"{mat.get("DEF")}"'})
+        geo = next((res(c) for c in shape if c.tag in ("IndexedTriangleSet", "IndexedFaceSet", "TriangleSet")), None)
+        crd = next((res(c) for c in geo if c.tag == "Coordinate"), None) if geo is not None else None
+        if crd is not None and crd.get("DEF"):
+            ET.SubElement(shape, "MetadataString", {"name": "x3d_coord", "value": f'"{crd.get("DEF")}"'})
     parents = {c: p for p in root.iter() for c in p}
     # a USE inside a Shape or Appearance (shared appearance, material, geometry) has no prim of its own in USD:
     # copy the DEF'd node in place; the Shape tag above keeps the link to the shared material
@@ -241,6 +246,8 @@ def interp(tag, a, frac):
     keys = _f(a.get("key"), default=[])
     kv = _f(a.get("keyValue"), default=[])
     width = {"OrientationInterpolator": 4, "ScalarInterpolator": 1}.get(tag, 3)
+    if tag == "CoordinateInterpolator" and keys:
+        width = len(kv) // len(keys)                    # every key holds the whole point list
     vals = [kv[i:i + width] for i in range(0, len(kv), width)]
     if not keys or len(vals) != len(keys):
         raise ValueError(f"{tag}: {len(keys)} keys vs {len(vals)} values")
@@ -351,6 +358,19 @@ def chains(nodes, routes, defs):
                 nodes.get(tn, ("",))[0] in FRACTION_TARGETS and tf in ("set_fraction", "fraction"):
             fraction_of[tn] = fn
             frac_route.setdefault(tn, []).append(i)
+    # ScalarInterpolator.value_changed -> Interpolator.set_fraction: a time remap (ease curves), followed until stable
+    remap = {}
+    changed = True
+    while changed:
+        changed = False
+        for i, r in enumerate(routes):
+            fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
+            if fn in fraction_of and nodes[fn][0] == "ScalarInterpolator" and ff in ("value_changed", "value") and \
+                    nodes.get(tn, ("",))[0] in FRACTION_TARGETS and tf in ("set_fraction", "fraction") \
+                    and tn not in fraction_of:
+                fraction_of[tn], remap[tn] = fraction_of[fn], fn
+                frac_route[tn] = frac_route.get(tn, []) + frac_route[fn] + [i]
+                changed = True
     tracks, mtracks, vtracks, used = {}, {}, {}, set()
     for i, r in enumerate(routes):
         fn, ff, tn, tf = r.get("fromNode"), r.get("fromField"), r.get("toNode"), r.get("toField")
@@ -364,6 +384,8 @@ def chains(nodes, routes, defs):
                 (itag == "ColorInterpolator") == (MATERIAL_FIELDS[tf] != "opacity") and \
                 itag in ("ColorInterpolator", "ScalarInterpolator"):
             mtracks.setdefault(tn, {})[MATERIAL_FIELDS[tf]] = fn
+        elif ttag == "Coordinate" and tf in ("point", "set_point") and itag == "CoordinateInterpolator":
+            mtracks.setdefault(tn, {})["points"] = fn
         elif ttag in LIGHTS and tf in LIGHT_FIELDS and \
                 itag == ("ColorInterpolator" if LIGHT_FIELDS[tf] == "color" else "ScalarInterpolator"):
             mtracks.setdefault(tn, {})[LIGHT_FIELDS[tf]] = fn
@@ -377,8 +399,13 @@ def chains(nodes, routes, defs):
         used.update(frac_route[fn])
     driving = {i for f in list(tracks.values()) + list(mtracks.values()) for i in f.values()}
     driving |= {s for _, s in vtracks.values()}
+    for k in list(driving):                             # the scalars that remap a driving interpolator's time
+        while k in remap:
+            k = remap[k]
+            driving.add(k)
     fraction_of = {k: v for k, v in fraction_of.items() if k in driving}
-    return fraction_of, tracks, used, mtracks, vtracks
+    remap = {k: v for k, v in remap.items() if k in driving}
+    return fraction_of, tracks, used, mtracks, vtracks, remap
 
 
 def _prim_by_def(stage, name):
@@ -481,7 +508,7 @@ def _joint_local(a, parent_center):
     return t, quat_from_aa(_f(a.get("rotation"), 4, [0, 0, 1, 0])), np.array(_f(a.get("scale"), 3, [1, 1, 1]))
 
 
-def _write_skeletons(stage, humanoids, joint_tracks, nodes, fraction_of, fps, report):
+def _write_skeletons(stage, humanoids, joint_tracks, nodes, fraction_of, fps, report, fr):
     """Each humanoid: its Transform prim becomes a SkelRoot holding a Skeleton (joints at their X3D centres) and,
     when joints are animated, a SkelAnimation sampled once per frame (rotations by slerp). Every mesh under a
     segment Group is bound rigidly to its joint (one joint index, weight 1). Returns the last time code written."""
@@ -538,7 +565,7 @@ def _write_skeletons(stage, humanoids, joint_tracks, nodes, fraction_of, fps, re
                     t, q, s = _joint_local(j["attrib"], pc(k))
                     for field, idef in mine.get(k, {}).items():
                         c = float(nodes[fraction_of[idef]][1].get("cycleInterval", 1))
-                        kind, v = interp(nodes[idef][0], nodes[idef][1], min(1.0, (f / fps) / c))
+                        kind, v = interp(nodes[idef][0], nodes[idef][1], fr(idef, f))
                         if field == "rotation" and kind == "q":
                             q = v
                         elif field == "translation" and kind == "v":
@@ -555,6 +582,114 @@ def _write_skeletons(stage, humanoids, joint_tracks, nodes, fraction_of, fps, re
                 report["animated"].append({"DEF": J[k]["DEF"], "fields": sorted(fl), "frames": frames + 1})
         report.setdefault("humanoids", []).append({"DEF": name, "joints": len(J), "segments": len(h["segments"])})
     return end
+
+
+def _share_protos(stage, report):
+    """PROTO instances -> one USD `class` prim per PROTO plus references (Phase 3 D2).
+
+    The first expanded instance of each PROTO is copied to /X3DProtos/<Name> (specifier class, so it is not drawn),
+    with the per-instance DEF prefix taken out of its prim names. Every instance whose prim tree matches then keeps
+    only its own root prim spec, a reference to the class, and the attribute / relationship opinions that differ
+    from the class (its IS-bound field values, its animation): USD's own sharing. An instance whose differences
+    are all on its root prim is also marked instanceable, so identical bodies share one prototype. Instances whose
+    tree differs (SFNode field values), or whose body holds references or paths into itself, stay expanded.
+    Returns the number of classes written."""
+    from pxr import Sdf
+    layer = stage.GetRootLayer()
+    roots = []
+    for p in stage.Traverse():
+        a = p.GetAttribute("x3d:meta:x3d_ProtoPrefix")
+        if a and p.GetAttribute("x3d:meta:x3d_ProtoInstance"):
+            roots.append((list(p.GetAttribute("x3d:meta:x3d_ProtoInstance").Get())[0], list(a.Get())[0], p.GetPath()))
+    for _, _, path in roots:
+        layer.GetPrimAtPath(path).RemoveProperty(layer.GetPropertyAtPath(path.AppendProperty("x3d:meta:x3d_ProtoPrefix")))
+    paths = [r[2] for r in roots]
+    roots = [r for r in roots if not any(r[2] != q and r[2].HasPrefix(q) for q in paths)]   # outermost only
+
+    def snap(path, prefix):
+        prims, props, ok = {}, {}, True
+        top = layer.GetPrimAtPath(path)
+
+        def walk(spec, rel):
+            nonlocal ok
+            prims[rel] = spec.typeName
+            if spec.referenceList.prependedItems or spec.referenceList.explicitItems:
+                ok = False
+            for pr in spec.properties:
+                if isinstance(pr, Sdf.AttributeSpec):
+                    ts = layer.ListTimeSamplesForPath(pr.path)
+                    v = ("a", pr.typeName, pr.variability, pr.custom, pr.default,
+                         [(t, layer.QueryTimeSample(pr.path, t)) for t in ts])
+                    key = repr((v[4], v[5]))
+                else:
+                    tg = list(pr.targetPathList.GetAddedOrExplicitItems())
+                    if any(t.HasPrefix(path) for t in tg):
+                        ok = False
+                    v = ("r", pr.custom, tg)
+                    key = repr(tg)
+                props[(rel, pr.name)] = (key, v)
+            for c in spec.nameChildren:
+                walk(c, f"{rel}/{c.name.replace(prefix, '', 1)}")
+        walk(top, "")
+        return prims, props, ok
+
+    groups = {}
+    for name, prefix, path in roots:
+        groups.setdefault(name, []).append((prefix, path))
+    made = 0
+    for name, members in groups.items():
+        snaps = [snap(path, prefix) for prefix, path in members]
+        if not snaps[0][2]:
+            continue
+        cls_prims, cls_props, _ = snaps[0]
+        top = Sdf.CreatePrimInLayer(layer, "/X3DProtos")
+        top.specifier = Sdf.SpecifierClass
+        cpath = Sdf.Path("/X3DProtos").AppendChild(re.sub(r"[^A-Za-z0-9_]", "_", name))
+        if layer.GetPrimAtPath(cpath):
+            continue
+        Sdf.CopySpec(layer, members[0][1], layer, cpath)
+        cspec = layer.GetPrimAtPath(cpath)
+        cspec.specifier = Sdf.SpecifierClass
+        pre0 = members[0][0]
+
+        def clean(spec):
+            for c in list(spec.nameChildren):
+                clean(c)
+                if pre0 in c.name:
+                    c.name = c.name.replace(pre0, "", 1)
+            d = spec.customData.get("x3d_DEF")
+            if d:
+                spec.SetInfo("customData", dict(spec.customData, x3d_DEF=d.replace(pre0, "", 1)))
+        clean(cspec)
+        made += 1
+        shared = 0
+        for (prefix, path), (prims, props, ok) in zip(members, snaps):
+            if not ok or prims != cls_prims or any(k not in props for k in cls_props):   # extra props are overrides
+                continue
+            diff = {k: v for k, (key, v) in props.items() if k not in cls_props or cls_props[k][0] != key}
+            spec = layer.GetPrimAtPath(path)
+            for c in list(spec.nameChildren):
+                del spec.nameChildren[c.name]
+            for pr in list(spec.properties):
+                spec.RemoveProperty(pr)
+            spec.referenceList.Prepend(Sdf.Reference(primPath=cpath))
+            for (rel, pname), v in diff.items():
+                ps = Sdf.CreatePrimInLayer(layer, path.AppendPath(rel.lstrip("/")) if rel else path)
+                if v[0] == "a":
+                    at = Sdf.AttributeSpec(ps, pname, v[1], v[2], v[3])
+                    if v[4] is not None:
+                        at.default = v[4]
+                    for t, x in v[5]:
+                        layer.SetTimeSample(at.path, t, x)
+                else:
+                    r = Sdf.RelationshipSpec(ps, pname, v[1])
+                    r.targetPathList.explicitItems = v[2]
+            if all(rel == "" for rel, _ in diff):
+                spec.instanceable = True
+                shared += 1
+        report.setdefault("proto_sharing", []).append({"name": name, "instances": len(members),
+                                                       "instanceable": shared})
+    return made
 
 
 def post(stage, src_root, beh, fps):
@@ -597,10 +732,25 @@ def post(stage, src_root, beh, fps):
             UsdShade.MaterialBindingAPI.Apply(p).Bind(shaders[mdef][0])
             bound.setdefault(mdef, []).append(p)
     report["materials"] = len(shaders)
+    meshes_of = {}
+    for p in list(stage.Traverse()):
+        at = p.GetAttribute("x3d:meta:x3d_coord")
+        if at:
+            cdef = list(at.Get())[0]
+            p.RemoveProperty(at.GetName())
+            p.SetCustomDataByKey("x3d_coord", cdef)
+            meshes_of.setdefault(cdef, []).append(p)
 
     # (b) behaviour: resolve chains
     nodes, routes = beh["nodes"], beh["routes"]
-    fraction_of, tracks, used, mtracks, vtracks = chains(nodes, routes, defs)
+    fraction_of, tracks, used, mtracks, vtracks, remap = chains(nodes, routes, defs)
+
+    def fr(idef, f):
+        """The fraction an interpolator sees at frame f: its TimeSensor's, through any ScalarInterpolator remaps."""
+        u = min(1.0, (f / fps) / float(nodes[fraction_of[idef]][1].get("cycleInterval", 1)))
+        if idef in remap:
+            u = float(interp("ScalarInterpolator", nodes[remap[idef]][1], fr(remap[idef], f))[1])
+        return u
     for i, r in enumerate(routes):
         if i not in used:
             report["lost"].append({"node": "ROUTE", "what": f"{r.get('fromNode')}.{r.get('fromField')} -> "
@@ -637,6 +787,21 @@ def post(stage, src_root, beh, fps):
         stage.SetTimeCodesPerSecond(fps)
         stage.SetStartTimeCode(0)
     for mdef, fields in mtracks.items():
+        if "points" in fields:
+            idef = fields["points"]
+            ms = meshes_of.get(mdef, [])
+            if not ms:
+                report["lost"].append({"node": "Coordinate", "DEF": mdef, "what": "animated points on no converted mesh"})
+                continue
+            frames = max(1, int(round(float(nodes[fraction_of[idef]][1].get("cycleInterval", 1)) * fps)))
+            end = max(end, frames)
+            for f in range(frames + 1):
+                v = np.asarray(interp(nodes[idef][0], nodes[idef][1], fr(idef, f))[1], float).reshape(-1, 3)
+                pts = Vt.Vec3fArray([Gf.Vec3f(*map(float, q)) for q in v])
+                for m in ms:
+                    UsdGeom.Mesh(m).GetPointsAttr().Set(pts, f)
+            report["animated"].append({"DEF": mdef, "fields": ["points"], "frames": frames + 1})
+            continue
         if mdef in lights:
             cyc = max(float(nodes[fraction_of[i]][1].get("cycleInterval", 1)) for i in fields.values())
             frames = max(1, int(round(cyc * fps)))
@@ -645,7 +810,7 @@ def post(stage, src_root, beh, fps):
                 c = float(nodes[fraction_of[idef]][1].get("cycleInterval", 1))
                 a = lights[mdef].GetColorAttr() if inp == "color" else lights[mdef].GetIntensityAttr()
                 for f in range(frames + 1):
-                    _, v = interp(nodes[idef][0], nodes[idef][1], min(1.0, (f / fps) / c))
+                    _, v = interp(nodes[idef][0], nodes[idef][1], fr(idef, f))
                     a.Set(Gf.Vec3f(*[float(x) for x in v]) if inp == "color" else float(v), f)
             report["animated"].append({"DEF": mdef, "fields": sorted(fields), "frames": frames + 1})
             continue
@@ -665,7 +830,7 @@ def post(stage, src_root, beh, fps):
             dc = [UsdGeom.Gprim(p).GetDisplayColorAttr() for p in bound.get(mdef, [])] \
                 if inp == "diffuseColor" else []
             for f in range(frames + 1):
-                kind, v = interp(nodes[idef][0], nodes[idef][1], min(1.0, (f / fps) / c))
+                kind, v = interp(nodes[idef][0], nodes[idef][1], fr(idef, f))
                 if colour:
                     a.Set(Gf.Vec3f(*[float(x) for x in v]), f)
                     for d in dc:
@@ -676,7 +841,7 @@ def post(stage, src_root, beh, fps):
 
     joint_tracks = {k: v for k, v in tracks.items() if defs[k].tag == "HAnimJoint"}
     tracks = {k: v for k, v in tracks.items() if k not in joint_tracks}
-    end = max(end, _write_skeletons(stage, beh.get("humanoids", {}), joint_tracks, nodes, fraction_of, fps, report))
+    end = max(end, _write_skeletons(stage, beh.get("humanoids", {}), joint_tracks, nodes, fraction_of, fps, report, fr))
     if tracks:
         for tdef, fields in tracks.items():
             e = defs[tdef]
@@ -700,7 +865,7 @@ def post(stage, src_root, beh, fps):
                 for field, idef in fields.items():
                     ts = fraction_of[idef]
                     c = float(nodes[ts][1].get("cycleInterval", 1))
-                    frac = min(1.0, (f / fps) / c)
+                    frac = fr(idef, f)
                     kind, v = interp(nodes[idef][0], nodes[idef][1], frac)
                     if field == "rotation" and kind == "q":
                         q = v
@@ -720,12 +885,13 @@ def post(stage, src_root, beh, fps):
             report["lost"].append({"node": defs[tdef].tag, "DEF": tdef, "what": f"{kind} target not in the stage"})
             continue
         for f in range(frames + 1):
-            v = seq_value(nodes[sdef][0], nodes[sdef][1], min(1.0, (f / fps) / c))
+            v = seq_value(nodes[sdef][0], nodes[sdef][1], fr(sdef, f))
             for i, p in enumerate(targets):
                 vis(p, bool(v) if kind == "visible" else i == v, f)
         report["animated"].append({"DEF": tdef, "fields": [kind], "frames": frames + 1})
     if tracks or mtracks or vtracks or joint_tracks:
         stage.SetEndTimeCode(end)
+    report["proto_classes"] = _share_protos(stage, report)
     layer = stage.GetRootLayer()
     cld = dict(layer.customLayerData or {})
     cld["x3d:behaviour"] = json.dumps({"timeSensors": report["timeSensors"], "lost": report["lost"]})
