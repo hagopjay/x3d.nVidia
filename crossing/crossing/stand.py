@@ -33,7 +33,7 @@ def _solve(K, F):
         return PyPardisoSolver(mtype=11).solve(K, F)
     except ImportError:
         from scipy.sparse.linalg import splu
-        return splu(K.tcsc()).solve(F)
+        return splu(K.tocsc()).solve(F)
 
 
 def springs(P, C, H=.60, foot=.30, pad=.095):

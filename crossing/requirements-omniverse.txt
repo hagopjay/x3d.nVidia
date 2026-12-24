@@ -1,0 +1,6 @@
+newton-usd-schemas==0.9.0
+numpy==2.5.5
+ovphysx==0.8.1.45833638316
+ovstage==0.4.0.1794520352
+physx-usd-schemas==25.11.3.46979832480
+warp-lang==1.20.1

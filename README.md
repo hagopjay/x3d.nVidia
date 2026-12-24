@@ -13,6 +13,7 @@
 | [`STRATEGY.md`](STRATEGY.md) | **The plan.** Where USD is thin and X3D is not, the five moves (SimReady before export, behaviour, robots, ML beyond tokens, the web), the scoreboard |
 | [`QUESTS.md`](QUESTS.md) | Ranked, claimable projects that make X3D's case on NVIDIA tech |
 | [`q12/`](q12/README.md) | **Q12 run 2.** X3D → Blender 5.3 → USD, judged by OpenUSD, the Omniverse Asset Validator and SimReady (executed), joined with x3d_mcp on 141 real files |
+| [`crossing/`](crossing/README.md) | **Q18.** X3D → Blender → Omniverse with physics, joints, motors and IFC data kept: a robot, a building and a structure, each checked by an independent solver. Includes the Blender add-on and a printable part |
 | [`newton/`](newton/README.md) | **Q13.** X3D physics → UsdPhysics (`x3d2usdphysics`) → Newton 1.8, against the PhysX bridge's nine exact references; run records for x3d.loom's physics witness; Cycles renders |
 | [`docs/PHASE1.md`](docs/PHASE1.md) | **Phase 1.** X3D ⇄ USD mapping measured by a translator-neutral conformance pack (`python -m x3dnv.usdconf`), generated [`docs/X3D-USD-MAPPING.md`](docs/X3D-USD-MAPPING.md), gap ledger [`docs/X3D-USD-GAPS.md`](docs/X3D-USD-GAPS.md); then [`docs/STRATEGY-PHASE2.md`](docs/STRATEGY-PHASE2.md) (behaviour as the wedge); closing report and Phase 3 spec: [`docs/PHASE3.md`](docs/PHASE3.md) |
 | [`AGENTS.md`](AGENTS.md) | House rules for every session (evidence, secrets, kits, the shared 40-rpm key) |

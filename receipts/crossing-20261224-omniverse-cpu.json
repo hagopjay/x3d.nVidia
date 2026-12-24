@@ -1,0 +1,313 @@
+{
+ "run": "crossing",
+ "date": "2026-12-24",
+ "adapter": null,
+ "adapter_note": "CPU only; PhysX fell back to ePABP broadphase",
+ "tools": {
+  "blender": "bpy 5.3.1",
+  "omniverse_physics": "ovphysx 0.8.1.45833638316",
+  "openusd_rules": "usd-core 26.11, usd-validate 1.24.0",
+  "asset_validator": "omniverse-asset-validator 1.18.0",
+  "newton": "1.9.0",
+  "pinocchio": "4.1.0",
+  "opensees": "openseespy 3.8.0.0",
+  "gmsh": "5.0.0",
+  "ifcopenshell": "0.9.0.post1"
+ },
+ "references": [
+  {
+   "id": "free fall: height against the discrete semi-implicit Euler solution, 1 s (m)",
+   "observed": 1.956939697400628e-06,
+   "limit": 0.0001,
+   "pass": true
+  },
+  {
+   "id": "free fall: velocity against -g t, 1 s (m/s)",
+   "observed": 1.281738281200262e-05,
+   "limit": 0.0001,
+   "pass": true
+  },
+  {
+   "id": "free fall: the continuum gap equals the integrator's 1/2 g h t (m)",
+   "observed": 1.95693969751512e-06,
+   "limit": 0.0001,
+   "pass": true
+  },
+  {
+   "id": "pendulum, ball joint: period against 2 pi sqrt(I/(m g L)) (relative)",
+   "observed": 0.00014280132696718343,
+   "limit": 0.005,
+   "pass": true
+  },
+  {
+   "id": "pendulum, hinge joint: period against 2 pi sqrt(I/(m g L)) (relative)",
+   "observed": 0.00014280791250993253,
+   "limit": 0.005,
+   "pass": true
+  },
+  {
+   "id": "restitution: rebound speed against e (v + g h), worst of 5 bounces",
+   "observed": 9.966891364102764e-07,
+   "limit": 0.001,
+   "pass": true
+  },
+  {
+   "id": "incline 30 deg, mu 0.3: sliding acceleration against g (sin t - mu cos t) (relative)",
+   "observed": 1.5017077367022575e-06,
+   "limit": 0.02,
+   "pass": true
+  },
+  {
+   "id": "incline 30 deg, mu 0.7: a body that must hold moved (m)",
+   "observed": 5.587935447692871e-09,
+   "limit": 0.001,
+   "pass": true
+  },
+  {
+   "id": "tunnelling with CCD on: phases (of 40) in which a 5 m/s marble crossed a 5 mm wall",
+   "observed": 0.0,
+   "limit": 0.0,
+   "pass": true
+  }
+ ],
+ "robot": {
+  "mass_kg": 2.729547041724345e-07,
+  "joint_limits": 8.784849780951731e-08,
+  "mass_matrix": 4.156646054020996e-06,
+  "mass_matrix_largest": 3.0676223196417878,
+  "holding_torque_Nm": 2.7860142992608417e-05,
+  "link_place_mm": 0.0007364984603254635,
+  "hand_path_mm": 0.6375865727834051,
+  "hand_path_rms_mm": 0.46999595360753016,
+  "cube_place_mm": 0.3219233001194145,
+  "cube_top_m": 0.24009305238723755,
+  "base_force_N": 4.54609145229473,
+  "base_torque_Nm": 2.324100293490766,
+  "base_force_rms_N": 0.3601871965760531,
+  "base_torque_rms_Nm": 0.2302799289983394,
+  "base_torque_peak_Nm": 42.26718212090654,
+  "base_down_N": 166.59242714332206,
+  "pass": {
+   "mass_kg": true,
+   "mass_matrix": true,
+   "holding_torque_Nm": true,
+   "link_place_mm": true,
+   "hand_path_mm": true,
+   "cube_place_mm": true,
+   "base_force_rms_N": true,
+   "base_torque_rms_Nm": true
+  },
+  "limits": {
+   "mass_kg": 0.001,
+   "mass_matrix": 0.0001,
+   "holding_torque_Nm": 0.01,
+   "link_place_mm": 0.01,
+   "hand_path_mm": 1.0,
+   "cube_place_mm": 2.0,
+   "base_force_rms_N": 1.6,
+   "base_torque_rms_Nm": 0.42
+  }
+ },
+ "stand": {
+  "light": {
+   "tube_mm": [
+    80.0,
+    3.0
+   ],
+   "gusset_mm": 0.0,
+   "kg": 17.167583199536974,
+   "tetrahedra": 12121,
+   "unknowns": 73167,
+   "miss_max_mm": 0.21509733138019366,
+   "miss_at_pick_mm": 0.1521795888308765,
+   "miss_at_place_mm": 0.1380076623680296,
+   "stress_MPa": 3.3983335525729017,
+   "first_ring_Hz": 21.17440435137565,
+   "tilt_per_Nm_urad": 5.048863663254956,
+   "column_only_urad": 2.999454474217499,
+   "asymmetry": 6.091859154044978e-11
+  },
+  "light_gussets": {
+   "tube_mm": [
+    80.0,
+    3.0
+   ],
+   "gusset_mm": 90.0,
+   "kg": 18.18494288635792,
+   "tetrahedra": 13386,
+   "unknowns": 80592,
+   "miss_max_mm": 0.18165753171692475,
+   "miss_at_pick_mm": 0.12904793918052462,
+   "miss_at_place_mm": 0.11674540667637566,
+   "stress_MPa": 2.969881513738968,
+   "first_ring_Hz": 23.53083991201714,
+   "tilt_per_Nm_urad": 4.386531699147835,
+   "column_only_urad": 2.999454474217499,
+   "asymmetry": 3.942091345368875e-11
+  },
+  "sturdy": {
+   "tube_mm": [
+    150.0,
+    6.0
+   ],
+   "gusset_mm": 0.0,
+   "kg": 28.61627439953698,
+   "tetrahedra": 16315,
+   "unknowns": 97854,
+   "miss_max_mm": 0.029735310551663594,
+   "miss_at_pick_mm": 0.020760687991450196,
+   "miss_at_place_mm": 0.019020447844386074,
+   "stress_MPa": 1.559633845322175,
+   "first_ring_Hz": 54.22883695144227,
+   "tilt_per_Nm_urad": 0.6434554674075752,
+   "column_only_urad": 0.22924632976626017,
+   "asymmetry": 6.39183444317741e-12
+  }
+ },
+ "lab": {
+  "elements": 62,
+  "weighed_against_the_files_own_volumes": 62,
+  "worst_weight_error": 0.000505238861114643,
+  "total_t": 447.25073878479003,
+  "ids_kept": 62,
+  "unsupported_by_contact": [
+   "Glass_panel_0_0",
+   "Glass_panel_0_1",
+   "Glass_panel_0_2",
+   "Glass_panel_1_0",
+   "Glass_panel_1_1",
+   "Glass_panel_1_2",
+   "Glass_panel_2_0",
+   "Glass_panel_2_1",
+   "Glass_panel_2_2",
+   "Glass_panel_3_0",
+   "Glass_panel_3_1",
+   "Glass_panel_3_2"
+  ],
+  "moved_in_omniverse": [
+   "Glass_panel_0_0",
+   "Glass_panel_0_1",
+   "Glass_panel_0_2",
+   "Glass_panel_1_0",
+   "Glass_panel_1_1",
+   "Glass_panel_1_2",
+   "Glass_panel_2_0",
+   "Glass_panel_2_1",
+   "Glass_panel_2_2",
+   "Glass_panel_3_0",
+   "Glass_panel_3_1",
+   "Glass_panel_3_2"
+  ],
+  "same": true,
+  "worst_shift_of_the_rest_mm": 0.0,
+  "roof": {
+   "declared_material": "Concrete C30/37",
+   "weight_t": 83.7883046875,
+   "beam": "GL28h 240 x 400 mm, 12 m, inner beam carries a quarter",
+   "bending_MPa": 49.380312292053226,
+   "characteristic_strength_MPa": 28.0,
+   "sag_mm": 293.9304303098405,
+   "span_over_sag": 40.82598724926322
+  },
+  "stair_t": {
+   "Mezzanine_stair": 20.543623046875
+  }
+ },
+ "held": {
+  "tool": "ovphysx 0.8.1",
+  "lab_with_clips": {
+   "parts": 110,
+   "total_t": 447.2767701948881,
+   "fell": 0
+  },
+  "loomhall": {
+   "parts": 799,
+   "total_t": 921.4055423393249,
+   "fell": 0,
+   "worst_shift_m": 1.066240299940009e-06
+  }
+ },
+ "clip": {
+  "cm3": 202.39700965598047,
+  "grams": 540.2426565022615,
+  "strength_used": 0.5284903420173652,
+  "overhang_mm2": 0.0
+ },
+ "loomhall": {
+  "as_drawn": {
+   "worst_strength_used": 193.47954673766696,
+   "lowest_buckling_factor": 0.08389778066753321,
+   "opensees": {
+    "worst_displacement_difference_mm": 3.0126166450372693e-05,
+    "worst_period_difference": 3.853422025912323e-10
+   }
+  },
+  "changed": {
+   "worst_strength_used": 0.9524970162977117,
+   "lowest_buckling_factor": 7.635424641354879,
+   "opensees": {
+    "worst_displacement_difference_mm": 5.059735182916247e-10,
+    "worst_period_difference": 4.193534408614141e-12
+   }
+  }
+ },
+ "newton": {
+  "tool": "newton 1.9.0",
+  "robot": {
+   "links": 11,
+   "mass_kg": 16.895130157470703,
+   "joints_with_limits": 9,
+   "limits": [
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     -1.7627999782562256,
+     1.7627999782562256
+    ],
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     -3.0717999935150146,
+     -0.0697999969124794
+    ],
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     -0.017500000074505806,
+     3.752500057220459
+    ],
+    [
+     -2.8973000049591064,
+     2.8973000049591064
+    ],
+    [
+     0.0,
+     0.03999999910593033
+    ],
+    [
+     0.0,
+     0.03999999910593033
+    ]
+   ]
+  },
+  "building": {
+   "parts_with_weight": 110,
+   "mass_kg": 447276.75,
+   "weightless_copies": 9900,
+   "note": "Newton 1.9.0 repeats every body once per articulation; the copies weigh nothing"
+  }
+ },
+ "not_run": {
+  "isaac_sim_app": null,
+  "ovrtx_render": null,
+  "unreal_import": null,
+  "unity_import": null,
+  "clip_printed": null
+ }
+}

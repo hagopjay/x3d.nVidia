@@ -12,7 +12,7 @@ def start():
     import importlib
     importlib.invalidate_caches(); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "blender")); import x3d_omniverse as X
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if not hasattr(bpy.types, "X3D_USDHook"): X.register()
+    if not getattr(X.X3D_USDHook, "is_registered", False): X.register()
     s = bpy.context.scene; s.unit_settings.system = "METRIC"; s.unit_settings.scale_length = 1.0; s.gravity = (0, 0, -9.81); return X
 
 

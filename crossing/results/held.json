@@ -1,0 +1,14 @@
+{
+ "tool": "ovphysx 0.8.1",
+ "lab_with_clips": {
+  "parts": 110,
+  "total_t": 447.2767701948881,
+  "fell": 0
+ },
+ "loomhall": {
+  "parts": 799,
+  "total_t": 921.4055423393249,
+  "fell": 0,
+  "worst_shift_m": 1.066240299940009e-06
+ }
+}
