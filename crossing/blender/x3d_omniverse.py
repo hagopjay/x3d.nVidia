@@ -285,7 +285,7 @@ def _principal(I):
 
 
 def _write(stage, prims, scene):
-    from pxr import Gf, Sdf, Usd, UsdGeom, UsdPhysics, UsdShade
+    from pxr import Gf, Sdf, UsdGeom, UsdPhysics, UsdShade
     LOST[:] = [x for x in LOST if "follows" in x or "not read" in x or "Density" in x]; root = stage.GetDefaultPrim() or stage.GetPrimAtPath("/root") or next(iter(stage.GetPseudoRoot().GetChildren())); stage.SetDefaultPrim(root); top = root.GetPath()
     path = {}
     for p, ids in prims.items():

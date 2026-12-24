@@ -8,6 +8,8 @@ grade. A "no" from this model is a no. A "yes" would still need joints, fire, fa
 from __future__ import annotations
 import collections
 import json
+import os
+import pickle
 import re
 import sys
 import numpy as np
@@ -71,7 +73,7 @@ class Skeleton:
         for a, i, b, j, _ in join: cut[a].append(i); cut[b].append(j)
         xyz, beams, rad, owner, self.at = [], [], [], [], {}
         for n, cs in cut.items():
-            C, r = self.line[n]; last = None
+            C, r = self.line[n]; last, rl = None, 0.0
             for i, s in sorted(set(cs), key=sum):
                 p = C[i] + s * (C[i + 1] - C[i]); ri = r[i] + s * (r[i + 1] - r[i])
                 if last is None or np.linalg.norm(p - xyz[last]) > .02:
@@ -84,7 +86,7 @@ class Skeleton:
             while same[i] != i: i = same[i]
             return i
         for a, i, b, j, new in join:
-            p, q = self.at[a, *i], self.at[b, *j]
+            p, q = self.at[(a, *i)], self.at[(b, *j)]
             if np.linalg.norm(xyz[p] - xyz[q]) < .02: same[max(root(p), root(q))] = min(root(p), root(q))
             else: links.append((p, q, min(self.line[a][1].min(), self.line[b][1].min(), .15), f"{a} + {b}"))
         m = np.array([root(i) for i in range(len(xyz))]); beams = [(m[a], m[b]) for a, b in beams]; ok = [i for i, (a, b) in enumerate(beams) if a != b]; beams = [beams[i] for i in ok]; rad = [rad[i] for i in ok]; owner = [owner[i] for i in ok]; self.timber = len(beams)
@@ -200,7 +202,9 @@ def stand_up(S, sizes=SIZES):
 
 def main(x3d, contacts, result, shapes=None):
     from . import blend
-    X = blend.start(); S = Skeleton(x3d, contacts, X); loose = S.loose(); fix = [S.root(n) for n in loose]; S.build([a for _, a in fix]); r = {"held_by_glass_only": {n: {"nearest_timber": a[2], "gap_m": round(float(d), 3)} for n, (d, a) in zip(loose, fix)}, "assumed": {"wind_Pa": WIND, "drag": CF, "timber": GL28, "k_mod": KMOD, "gamma_M": GAMMA_M, "load_factors": {"weight": 1.35, "wind": 1.5}, "joints": "perfectly stiff"}, "weight_t": {}}
+    X = blend.start(); S = Skeleton(x3d, contacts, X)
+    if shapes: pickle.dump((S.line, S.solid, S.pairs), open(os.path.join(os.path.dirname(shapes) or ".", "sk.pkl"), "wb"))      # for film.py
+    loose = S.loose(); fix = [S.root(n) for n in loose]; S.build([a for _, a in fix]); r = {"held_by_glass_only": {n: {"nearest_timber": a[2], "gap_m": round(float(d), 3)} for n, (d, a) in zip(loose, fix)}, "assumed": {"wind_Pa": WIND, "drag": CF, "timber": GL28, "k_mod": KMOD, "gamma_M": GAMMA_M, "load_factors": {"weight": 1.35, "wind": 1.5}, "joints": "perfectly stiff"}, "weight_t": {}}
     for k, t in (("glass_and_solar", lambda n, s: s["material"] in ("Laminated glass", "Glass", "Photovoltaic glass")), ("copper_head", lambda n, s: s["material"] == "Copper"), ("timber", lambda n, s: n in S.line)): r["weight_t"][k] = sum(s["mass"] for n, s in S.solid.items() if t(n, s)) / 1000
     r["as_drawn"] = verdict(S); out = {"drawn_xyz": S.xyz, "drawn_beams": S.beams[:S.timber], "drawn_u": S.f.solve(S.load())[:, :3], "drawn_r": S.rad[:S.timber]}
     S.pairs += [(a[0], a[2]) for _, a in fix]; stand_up(S); r["changed"] = verdict(S); r["changed"]["sizes"] = SIZES; r["changed"]["added"] = {k: {"count": len(v), "diameter_mm": round(2000 * float(S.line[v[0]][1][0])), "length_m": round(float(sum(np.linalg.norm(np.diff(S.line[n][0], axis=0), axis=1).sum() for n in v)), 1)} for k in ("Cup", "Root_arch", "Fan_arch", "Prop", "Fan_brace", "Neck_strut") for v in [[n for n in S.line if n.startswith(k)]]}

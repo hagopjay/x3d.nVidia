@@ -26,7 +26,7 @@ def _run(R, b):
     obs, det = {}, {}
     for f in (lambda: R.free_fall(b), lambda: R.pendulum(b, "ball"), lambda: R.pendulum(b, "hinge"), lambda: R.restitution(b), lambda: R.incline(b, .3), lambda: R.incline(b, .7), lambda: R.tunnelling(b), lambda: {"g0": R.free_fall(b, gravity=False)["ff_h"], "_detail": {}}, lambda: R.tunnelling(b, speed=60.0, tag="tunnel60")):
         try: r = f(); obs |= {k: v for k, v in r.items() if k != "_detail"}; det |= {k: r["_detail"] for k in r if k != "_detail"}
-        except Exception as e:
+        except Exception:
             if not b.dry: raise
     return obs, det
 

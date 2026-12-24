@@ -3,7 +3,6 @@
     python -m crossing.film SCENE FIRST LAST OUTDIR      SCENE: robot | fall | clips | sag | stands      (stills: FIRST = LAST)
 Data folders come from the environment: CELL (npz, urdf, hub), LAB, HALL."""
 from __future__ import annotations
-import json
 import os
 import pickle
 import sys

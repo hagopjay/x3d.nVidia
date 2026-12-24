@@ -8,7 +8,7 @@ from collections import Counter
 
 
 def judge(path):
-    from pxr import Usd, UsdPhysics, UsdUtils, UsdValidation
+    from pxr import Usd, UsdPhysics, UsdValidation
     row = {}
     from omni.asset_validator import ValidationEngine
     r = ValidationEngine().validate(str(path)); bad = Counter(); texts = {}

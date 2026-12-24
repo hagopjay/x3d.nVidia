@@ -26,7 +26,6 @@ def base_load(m, q, v, a):
 
 
 def main(urdf, planfile, npz, result):
-    from scipy.spatial.transform import Rotation as R
     d = np.load(npz); m = model(urdf); D = m.createData(); names = [str(j) for j in d["order"]]; at = [m.idx_qs[m.getJointId(j)] for j in names]; total = pin.computeTotalMass(m) + m.inertias[0].mass; lim = np.array([[m.lowerPositionLimit[i], m.upperPositionLimit[i]] for i in at])
     row = {"mass_kg": abs(d["mass"].sum() - total), "joint_limits": float(abs(lim - d["limits"]).max())}; eM, eG, eP, sM = [], [], [], []
     for k, a in enumerate(d["Q"]):

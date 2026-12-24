@@ -54,7 +54,6 @@ def _touching(obs):
 
 def write(x3d, outdir, ground=None):
     from . import blend
-    import importlib
     os.makedirs(outdir, exist_ok=True); X = blend.start(); import bpy
     obs = X.import_building(x3d); blend.write(os.path.join(outdir, "building.usdc")); lost = X.report()
     for o in list(bpy.data.objects): bpy.data.objects.remove(o)

@@ -10,3 +10,4 @@ trimesh==5.2.6
 lxml==6.2.1
 pytest==9.2.0
 pypardiso==0.4.7
+networkx==3.7
