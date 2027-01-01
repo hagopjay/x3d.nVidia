@@ -1,0 +1,72 @@
+{
+ "tool": "tools/usd2x3d_roundtrip.py",
+ "usd": "0.26.11",
+ "assets": [
+  {
+   "source": "appliance/isaac/asset.usda",
+   "joints_compared": 5,
+   "joints_missing": [],
+   "fixed_joints_not_written": 0,
+   "worst": {
+    "hinge_anchor_m": 8.078225880053261e-09,
+    "axis_rad": 3.422854111256865e-08,
+    "limit": 0.0
+   }
+  },
+  {
+   "source": "telescope/isaac/asset.usda",
+   "joints_compared": 2,
+   "joints_missing": [],
+   "fixed_joints_not_written": 0,
+   "worst": {
+    "hinge_anchor_m": 1.6132187585735798e-07,
+    "axis_rad": 3.422854211176941e-08,
+    "limit": 0.0
+   }
+  },
+  {
+   "source": "drawer/isaac/asset.usda",
+   "joints_compared": 1,
+   "joints_missing": [],
+   "fixed_joints_not_written": 0,
+   "worst": {
+    "hinge_anchor_m": null,
+    "axis_rad": 0.0,
+    "limit": 0.0
+   }
+  },
+  {
+   "source": "chest/isaac/asset.usda",
+   "joints_compared": 4,
+   "joints_missing": [],
+   "fixed_joints_not_written": 0,
+   "worst": {
+    "hinge_anchor_m": 1.2409375686765029e-08,
+    "axis_rad": 6.090244489699182e-08,
+    "limit": 0.0
+   }
+  },
+  {
+   "source": "midi/isaac/asset.usda",
+   "joints_compared": 42,
+   "joints_missing": [],
+   "fixed_joints_not_written": 3,
+   "worst": {
+    "hinge_anchor_m": 2.9717854180993156e-09,
+    "axis_rad": 3.422854211176941e-08,
+    "limit": 9.03573738053609e-09
+   }
+  },
+  {
+   "source": "mixer/isaac/asset.usda",
+   "joints_compared": 4,
+   "joints_missing": [],
+   "fixed_joints_not_written": 2,
+   "worst": {
+    "hinge_anchor_m": 1.2099140600484008e-08,
+    "axis_rad": 4.091387676436366e-08,
+    "limit": 4.0896914188515154e-09
+   }
+  }
+ ]
+}

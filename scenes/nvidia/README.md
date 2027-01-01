@@ -1,0 +1,19 @@
+# NVIDIA objects you can handle in a web page
+
+Nine USD assets turned into X3D by `x3dnv.usd2x3d`. Open any of them in an X3D browser such as X_ITE and drag: doors, lids, knobs, keys and arm joints move within the limits the USD file sets. They move by themselves until you touch one.
+
+| File | Object | Comes from | Licence |
+|---|---|---|---|
+| `so101.x3d` | SO-101 robot arm | newton-assets, slimmed to 0.3 mm | Apache-2.0 |
+| `robotiq.x3d` | Robotiq 2F-85 gripper; the finger linkage is a closed loop and follows | newton-assets, slimmed to 0.3 mm | BSD, ROS-Industrial |
+| `chest.x3d` | chest whose gas strut follows the lid | USDCraft v2 example | Apache-2.0 |
+| `appliance.x3d` | oven with a door and knobs | USDCraft v1 example | Apache-2.0 |
+| `drawer.x3d` | drawer | USDCraft v1 example | Apache-2.0 |
+| `mixer.x3d` | stand mixer | USDCraft v1 example, slimmed | Apache-2.0 |
+| `midi.x3d` | MIDI keyboard, 42 moving parts | USDCraft v1 example | Apache-2.0 |
+| `telescope.x3d` | radio telescope | USDCraft v1 example, slimmed | Apache-2.0 |
+| `crane.x3d` | tower crane | USDCraft v1 example, slimmed | Apache-2.0 |
+
+Changed from the originals: converted to X3D, and the slimmed ones have fewer triangles. Each file's head names its exact source. Licence texts and NVIDIA's notice are in `licences/`.
+
+Make one again: `python tools/usd_slim.py in.usda slim.usdc --tolerance-mm 0.3` (needs `usd-optimize`, Python 3.12, its own environment), then `python -m x3dnv.usd2x3d slim.usdc out.x3d --demo`.

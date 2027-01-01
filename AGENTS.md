@@ -31,5 +31,8 @@ This repo is the agentic home for **X3D × NVIDIA**. Several Claude sessions and
 | X3D validation (XSD + semantics) | x3d_mcp fork | use it; `x3dnv.x3dcheck` is triage only |
 | Rust/wgpu renderer | x3d.wgpu | an engine to grade against, like X_ITE |
 
+## Before you build on an NVIDIA repository
+Look it up in `ECOSYSTEM.md` first: many are retired. Run `python tools/ecosystem.py scan` monthly, and commit `state.json` and `ECOSYSTEM.md` together. Verdicts are edited by hand in `ecosystem/catalogue.tsv`. A new repository goes in the same change that first uses it.
+
 ## Definition of done for a quest
 A receipt in `receipts/`, a row updated in `ATLAS.md` (✅ with the receipt's name), the quest's status in `QUESTS.md`, and, where possible, a page or scene someone can open in a browser.

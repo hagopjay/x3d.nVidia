@@ -110,6 +110,17 @@ The other 274 rules:
 | OpenUSD 26.03 | new `UsdVol` particle-field schemas, reference renderer `hdParticleField`, WebAssembly builds | 🔎 AOUSD | `usd-core` 26.11 on PyPI has the schema ✅ |
 | **X3D ⇄ USD mapping (Phase 1)** | 26-case translator-neutral pack (scene, physics, splats, behaviour baked to timeSamples incl. UsdShade colour/opacity and sequencer/Switch visibility, USE as instanceable references) (`conformance/`), mapping of all 266 X3D 4.1 nodes (30 measured, 9 specified, 5 lost, 9 later, 213 unmapped), gap ledger: the 38 'feature' rules need ≈3 new nodes + ≈3 fields | ✅ `receipts/usdconf-20261202-reference.json` (pxr 26.08 from Blender 5.3.0, lxml 6.2.1): 24/24 pass, 2 probes lost | the yardstick for the UND DREAM Lab's C++ X3D⇄USD plugin |
 
+### 3.1 USD with joints, opened in a browser ✅ (1 Jan 2027, `docs/USD-TO-X3D.md`)
+
+| What | Measured | Receipt |
+|---|---|---|
+| `x3dnv.usd2x3d`: UsdPhysics joints to X3D drag sensors, linked joints and closed loops included | 28 of 28 files (22 assets) agree with Newton 1.9.0 `eval_fk`, CPU; worst position 8.2e-7 of size | `usd2x3d-20270101-newton.json` |
+| Dragged in X_ITE 16.9.3, headless Chrome, SwiftShader | joints move in 9 of 9 scenes in `scenes/nvidia/`, no browser errors | `usd2x3d-20270101-drag.json` |
+| USD to X3D physics to USD | 58 moving joints in 6 assets, limits within 9.1e-9 | `usd2x3d-20270101-roundtrip.json` |
+| NVIDIA `usd-optimize` 1.4.0 at 0.3 mm | SO-101 arm: 410,678 to 13,194 faces, X3D 17.1 MB to 0.40 MB | none |
+
+**Every NVIDIA-side repository, with a verdict for X3D:** [`ECOSYSTEM.md`](ECOSYSTEM.md). What it adds up to: [`docs/NVIDIA-ECOSYSTEM.md`](docs/NVIDIA-ECOSYSTEM.md).
+
 ## 4. Splats and neural rendering on CUDA
 
 | Item | Facts | Checked | X3D angle |
@@ -148,7 +159,7 @@ glTF and USD now carry splats, and X3D 4.1 carries the *same* splats bit for bit
 1. TRELLIS on NIM: what image encoding does it accept, and what is the response shape (base64 glb? artifacts?). → `probe --trellis`.
 2. Does USD Code know the 26.03 `ParticleField3DGaussianSplat` schema? → `probe` step 3. Nemotron 3.5 Super VL apparently does (above); run `usd_judge` on its script to be sure.
 2b. Does `chat_template_kwargs.enable_thinking=false` turn off Nemotron 3.5's ~5k-token reasoning, and does quality hold? → `probe --no-think` vs default.
-3. Do Omniverse's `omni.kit.converter.gsplat` and our writer produce the same USD for one PLY? (orientation convention, SH layout, frame)
+3. ~~Do Omniverse's gsplat converter and our writer produce the same USD for one PLY?~~ **Yes, to rounding** ✅ `receipts/gsplat-20270101-vs-nvidia.json`: NVIDIA's `usd-convert-gsplat` 0.2.1 and `x3dnv.splats` give the same prim type and schemas, identical positions and SH, rotations within 6e-8, scales and opacities within 1.5e-8. `extent` differs; NVIDIA's also writes display colour, two renderer hints and a transform.
 4. Does `hdParticleField` / Omniverse RTX draw our `.usda` like X_ITE draws our `.x3d`? Measure with the same viewpoint and a pixel delta.
 5. X3D 4.1 XSD validation of `GaussianSplats` (needs the x3d_mcp fork with the 4.1 schema).
 6. Does an X3D scene that passes x3d_mcp export through Blender 5.x to USD that passes the Omniverse Asset Validator and a SimReady profile? (STRATEGY M1)

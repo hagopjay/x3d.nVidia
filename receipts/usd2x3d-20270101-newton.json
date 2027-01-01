@@ -1,0 +1,1372 @@
+{
+ "tool": "tools/usd2x3d_judge.py",
+ "engine": "newton 1.9.0 eval_fk, warp 1.20.1 on CPU",
+ "usd": "0.26.11",
+ "host": "x86_64",
+ "tolerance": {
+  "position_share_of_size": 1e-05,
+  "angle_rad": 1e-05,
+  "loop_gap_share_of_size": 0.002
+ },
+ "sabotage": false,
+ "date": "2027-01-01",
+ "poses": 20,
+ "passed": 28,
+ "total": 28,
+ "assets": [
+  {
+   "source": "asset.usda",
+   "bodies": 6,
+   "joints": {
+    "revolute": 5
+   },
+   "triangles": 1048,
+   "bytes": 22167,
+   "worst_joint_frame_gap": [
+    7.562981575984785e-09,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 3,
+    "geometry shared": 3
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 5,
+   "bodies_compared": 6,
+   "bodies_in_newton": 6,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 1.6054761045549124e-09,
+   "worst_angle_rad": 2.186806940881106e-07,
+   "worst_at": {
+    "body": "/Asset/Links/spring_timer_knob",
+    "pose": 5
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.360000014,
+   "asset": "usdcraft/appliance/isaac/asset.usda"
+  },
+  {
+   "source": "asset.usda",
+   "bodies": 3,
+   "joints": {
+    "revolute": 2
+   },
+   "triangles": 63038,
+   "bytes": 1887341,
+   "worst_joint_frame_gap": [
+    1.9221920473032817e-07,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 30,
+    "geometry shared": 18
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 2,
+   "bodies_compared": 3,
+   "bodies_in_newton": 3,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 4.174536462650114e-07,
+   "worst_angle_rad": 1.5376166944301058e-07,
+   "worst_at": {
+    "body": "/Asset/Links/dish_assembly",
+    "pose": 12
+   },
+   "loop_gap_share_of_size": {},
+   "size": 10.38484463907862,
+   "asset": "usdcraft/telescope/isaac/asset.usda"
+  },
+  {
+   "source": "asset.usda",
+   "bodies": 2,
+   "joints": {
+    "prismatic": 1
+   },
+   "triangles": 132,
+   "bytes": 9583,
+   "worst_joint_frame_gap": [
+    7.152557379708213e-09,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 8,
+    "geometry shared": 3
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 1,
+   "bodies_compared": 2,
+   "bodies_in_newton": 2,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 4.017144652864903e-08,
+   "worst_angle_rad": 0.0,
+   "worst_at": {
+    "body": "/Asset/Links/drawer",
+    "pose": 18
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.180000007,
+   "asset": "usdcraft/drawer/isaac/asset.usda"
+  },
+  {
+   "source": "asset.usda",
+   "bodies": 4,
+   "joints": {
+    "revolute": 3,
+    "prismatic": 1
+   },
+   "triangles": 864,
+   "bytes": 47131,
+   "worst_joint_frame_gap": [
+    1.3591982947767778e-08,
+    0.0
+   ],
+   "closed_loops": [
+    {
+     "loop_joints": [
+      "rod_eye_pin"
+     ],
+     "moving_joints": [
+      "strut_slide",
+      "cylinder_pivot",
+      "lid_hinge"
+     ],
+     "gap_at_rest": 1.8626451495779017e-08,
+     "degrees_of_freedom": 1,
+     "result": "closed",
+     "driver": "lid_hinge",
+     "driver_range": [
+      0.0,
+      1.3962634015954636
+     ],
+     "share_of_authored_range": 1.0,
+     "worst_gap": 3.083644450896372e-14
+    }
+   ],
+   "counts": {
+    "geometry": 9,
+    "geometry shared": 2
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 1,
+   "bodies_compared": 4,
+   "bodies_in_newton": 4,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 2.5178172108808263e-07,
+   "worst_angle_rad": 1.7174232777305515e-07,
+   "worst_at": {
+    "body": "/Asset/Links/strut_rod",
+    "pose": 8
+   },
+   "loop_gap_share_of_size": {
+    "rod_eye_pin": 5.659340865057693e-05
+   },
+   "size": 0.500000012,
+   "asset": "usdcraft/chest/isaac/asset.usda"
+  },
+  {
+   "source": "asset.usda",
+   "bodies": 46,
+   "joints": {
+    "prismatic": 32,
+    "fixed": 3,
+    "revolute": 10
+   },
+   "triangles": 4476,
+   "bytes": 126703,
+   "worst_joint_frame_gap": [
+    7.154593251958785e-09,
+    6.55282365709154e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 20,
+    "geometry shared": 48
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 42,
+   "bodies_compared": 46,
+   "bodies_in_newton": 46,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 9.899498143089117e-09,
+   "worst_angle_rad": 1.8785520047313087e-07,
+   "worst_at": {
+    "body": "/Asset/Links/knob_1_3_part",
+    "pose": 7
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.4095051690037695,
+   "asset": "usdcraft/midi/isaac/asset.usda"
+  },
+  {
+   "source": "asset.usda",
+   "bodies": 7,
+   "joints": {
+    "fixed": 2,
+    "revolute": 3,
+    "prismatic": 1
+   },
+   "triangles": 29423,
+   "bytes": 1769617,
+   "worst_joint_frame_gap": [
+    1.4367841507130107e-08,
+    2.4030426328751338e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 12
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 4,
+   "bodies_compared": 7,
+   "bodies_in_newton": 7,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 4.45553828924324e-07,
+   "worst_angle_rad": 2.044555537032664e-07,
+   "worst_at": {
+    "body": "/Asset/Links/whisk",
+    "pose": 18
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.4101062342762159,
+   "asset": "usdcraft/mixer/isaac/asset.usda"
+  },
+  {
+   "source": "asset.usda",
+   "bodies": 9,
+   "joints": {
+    "fixed": 6,
+    "revolute": 1,
+    "prismatic": 1
+   },
+   "triangles": 66128,
+   "bytes": 883237,
+   "worst_joint_frame_gap": [
+    2.8610229518832853e-08,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 72,
+    "geometry shared": 192
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 2,
+   "bodies_compared": 9,
+   "bodies_in_newton": 9,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 4.555459543050268e-07,
+   "worst_angle_rad": 1.2578124384943213e-07,
+   "worst_at": {
+    "body": "/Asset/Links/hook_block",
+    "pose": 3
+   },
+   "loop_gap_share_of_size": {},
+   "size": 2.050609673455677,
+   "asset": "usdcraft/crane/isaac/asset.usda"
+  },
+  {
+   "source": "asset.usda",
+   "bodies": 11,
+   "joints": {
+    "fixed": 5,
+    "revolute": 5
+   },
+   "triangles": 38560,
+   "bytes": 1453080,
+   "worst_joint_frame_gap": [
+    2.2618372373964038e-08,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 65,
+    "geometry shared": 26
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 5,
+   "bodies_compared": 11,
+   "bodies_in_newton": 11,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 3.99735039120003e-10,
+   "worst_angle_rad": 1.521277191553109e-07,
+   "worst_at": {
+    "body": "/Asset/Links/rear_right_wheel",
+    "pose": 8
+   },
+   "loop_gap_share_of_size": {},
+   "size": 1.4948578623267164,
+   "asset": "usdcraft/atv/isaac/asset.usda"
+  },
+  {
+   "source": "fourbar_pole.usda",
+   "bodies": 5,
+   "joints": {
+    "fixed": 1,
+    "revolute": 5
+   },
+   "triangles": 108,
+   "bytes": 11628,
+   "worst_joint_frame_gap": [
+    5.960464455334602e-09,
+    0.0
+   ],
+   "closed_loops": [
+    {
+     "loop_joints": [
+      "rocker_to_ground"
+     ],
+     "moving_joints": [
+      "coupler_to_rocker",
+      "crank_to_coupler",
+      "ground_to_crank"
+     ],
+     "gap_at_rest": 0.0,
+     "degrees_of_freedom": 1,
+     "result": "closed",
+     "driver": "ground_to_crank",
+     "driver_range": [
+      -1.0471975511965976,
+      1.0471975511965976
+     ],
+     "share_of_authored_range": 1.0,
+     "worst_gap": 7.466249840604178e-15
+    }
+   ],
+   "counts": {
+    "geometry": 3,
+    "geometry shared": 6
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 2,
+   "bodies_compared": 5,
+   "bodies_in_newton": 5,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 5.628015728610614e-07,
+   "worst_angle_rad": 1.5180773925115166e-07,
+   "worst_at": {
+    "body": "/fourbar_pole/rocker",
+    "pose": 9
+   },
+   "loop_gap_share_of_size": {
+    "rocker_to_ground": 5.628674244121887e-07
+   },
+   "size": 0.6403124274914552,
+   "asset": "newton-assets/fourbar_pole/usd/fourbar_pole.usda"
+  },
+  {
+   "source": "Dual_wrist_camera.usda",
+   "bodies": 11,
+   "joints": {
+    "fixed": 5,
+    "revolute": 6,
+    "spherical": 2
+   },
+   "triangles": 170282,
+   "bytes": 5715944,
+   "worst_joint_frame_gap": [
+    3.432338405574596e-09,
+    3.422854281305474e-08
+   ],
+   "closed_loops": [
+    {
+     "loop_joints": [
+      "Equality"
+     ],
+     "moving_joints": [
+      "right_follower_joint",
+      "right_spring_link_joint",
+      "right_driver_joint"
+     ],
+     "gap_at_rest": 6.984919309616089e-09,
+     "degrees_of_freedom": 1,
+     "result": "closed",
+     "driver": "right_spring_link_joint",
+     "driver_range": [
+      0.0,
+      0.8999999772160105
+     ],
+     "share_of_authored_range": 0.7521,
+     "worst_gap": 9.313225919627133e-10
+    },
+    {
+     "loop_joints": [
+      "Equality_1"
+     ],
+     "moving_joints": [
+      "left_follower",
+      "left_spring_link_joint",
+      "left_driver_joint"
+     ],
+     "gap_at_rest": 3.902853845660914e-09,
+     "degrees_of_freedom": 1,
+     "result": "closed",
+     "driver": "left_spring_link_joint",
+     "driver_range": [
+      0.0,
+      0.8999999772160105
+     ],
+     "share_of_authored_range": 0.7521,
+     "worst_gap": 9.313225624724142e-10
+    }
+   ],
+   "counts": {
+    "geometry": 8,
+    "geometry shared": 5
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 2,
+   "bodies_compared": 11,
+   "bodies_in_newton": 11,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 3.7084668328680075e-07,
+   "worst_angle_rad": 1.0572331558825568e-07,
+   "worst_at": {
+    "body": "/Dual_wrist_camera/Geometry/base/left_spring_link/left_follower/left_pad",
+    "pose": 3
+   },
+   "loop_gap_share_of_size": {
+    "Equality": 1.3077002289981273e-07,
+    "Equality_1": 1.36003877726689e-07
+   },
+   "size": 0.17739921085397303,
+   "asset": "newton-assets/robotiq_2f85_v4/usd_structured/Dual_wrist_camera.usda"
+  },
+  {
+   "source": "go2.usda",
+   "bodies": 19,
+   "joints": {
+    "revolute": 12,
+    "fixed": 6
+   },
+   "triangles": 398632,
+   "bytes": 21339877,
+   "worst_joint_frame_gap": [
+    1.409346791954856e-08,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "bilinear drawn as its control mesh": 17,
+    "MDL constants read": 33,
+    "geometry": 16,
+    "geometry shared": 17
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 12,
+   "bodies_compared": 19,
+   "bodies_in_newton": 19,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 6.885950177476909e-07,
+   "worst_angle_rad": 3.365598145346269e-07,
+   "worst_at": {
+    "body": "/go2_description/FL_foot",
+    "pose": 10
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.6626662451108853,
+   "asset": "newton-assets/unitree_go2/usd/go2.usda"
+  },
+  {
+   "source": "allegro_left.usda",
+   "bodies": 21,
+   "joints": {
+    "fixed": 5,
+    "revolute": 16
+   },
+   "triangles": 32916,
+   "bytes": 947367,
+   "worst_joint_frame_gap": [
+    1.8239021404298228e-09,
+    8.112303895432775e-09
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 10,
+    "geometry shared": 11
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 16,
+   "bodies_compared": 21,
+   "bodies_in_newton": 21,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 2.6442220075459166e-07,
+   "worst_angle_rad": 2.444372832564677e-07,
+   "worst_at": {
+    "body": "/allegro_left/Geometry/palm/rf_base/rf_proximal/rf_medial/rf_distal",
+    "pose": 11
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.26050106712058946,
+   "asset": "newton-assets/wonik_allegro/usd_structured/allegro_left.usda"
+  },
+  {
+   "source": "h1.usda",
+   "bodies": 20,
+   "joints": {
+    "revolute": 19
+   },
+   "triangles": 286408,
+   "bytes": 14866434,
+   "worst_joint_frame_gap": [
+    6.484985437538171e-09,
+    5.911795289892952e-09
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 21
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 19,
+   "bodies_compared": 20,
+   "bodies_in_newton": 20,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 1.89669250358027e-07,
+   "worst_angle_rad": 2.9105656085532384e-07,
+   "worst_at": {
+    "body": "/h1/Geometry/pelvis/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link",
+    "pose": 16
+   },
+   "loop_gap_share_of_size": {},
+   "size": 1.4737124089609732,
+   "asset": "newton-assets/unitree_h1/usd_structured/h1.usda"
+  },
+  {
+   "source": "T1.usda",
+   "bodies": 24,
+   "joints": {
+    "revolute": 23
+   },
+   "triangles": 168582,
+   "bytes": 8848367,
+   "worst_joint_frame_gap": [
+    4.9579063024515685e-09,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 24
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 23,
+   "bodies_compared": 24,
+   "bodies_in_newton": 24,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 1.9179625218588476e-07,
+   "worst_angle_rad": 3.671327220089211e-07,
+   "worst_at": {
+    "body": "/T1/Geometry/Trunk/Waist/Hip_Pitch_Right/Hip_Roll_Right/Hip_Yaw_Right/Shank_Right/Ankle_Cross_Right/right_foot_link",
+    "pose": 18
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.9808000246179629,
+   "asset": "newton-assets/booster_t1/usd_structured/T1.usda"
+  },
+  {
+   "source": "so101.usda",
+   "bodies": 8,
+   "joints": {
+    "fixed": 2,
+    "revolute": 6
+   },
+   "triangles": 401340,
+   "bytes": 17143754,
+   "worst_joint_frame_gap": [
+    3.6716734153424495e-09,
+    3.4228541698187266e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 14,
+    "geometry shared": 4
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 6,
+   "bodies_compared": 8,
+   "bodies_in_newton": 8,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 3.1037162196901866e-07,
+   "worst_angle_rad": 3.4561187846232204e-07,
+   "worst_at": {
+    "body": "/so101/Geometry/base/shoulder/upper_arm/lower_arm/wrist/gripper",
+    "pose": 6
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.40721987645504093,
+   "asset": "newton-assets/robotstudio_so101/usd_structured/so101.usda"
+  },
+  {
+   "source": "ur5e.usda",
+   "bodies": 7,
+   "joints": {
+    "revolute": 6,
+    "fixed": 1
+   },
+   "triangles": 121783,
+   "bytes": 17051279,
+   "worst_joint_frame_gap": [
+    1.2232174575189658e-08,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 20
+   },
+   "lost": [
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/shoulder_pan_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/shoulder_lift_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_1_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_2_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/wrist_3_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    }
+   ],
+   "lost_total": 5,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 6,
+   "bodies_compared": 7,
+   "bodies_in_newton": 7,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 5.188930738815081e-07,
+   "worst_angle_rad": 4.1126274546444886e-07,
+   "worst_at": {
+    "body": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link",
+    "pose": 3
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.8438092173873476,
+   "asset": "newton-assets/universal_robots_ur5e/usd_structured/ur5e.usda"
+  },
+  {
+   "source": "left_shadow_hand.usda",
+   "bodies": 25,
+   "joints": {
+    "revolute": 24,
+    "fixed": 1
+   },
+   "triangles": 57736,
+   "bytes": 2591305,
+   "worst_joint_frame_gap": [
+    2.4223327788064353e-09,
+    3.4228542461452506e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 12,
+    "geometry shared": 12
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 24,
+   "bodies_compared": 25,
+   "bodies_in_newton": 25,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 3.598892542633006e-07,
+   "worst_angle_rad": 4.6641319723735717e-07,
+   "worst_at": {
+    "body": "/left_shadow_hand/Geometry/lh_forearm/lh_wrist/lh_palm/lh_thbase/lh_thproximal/lh_thhub/lh_thmiddle/lh_thdistal",
+    "pose": 10
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.41627553534701645,
+   "asset": "newton-assets/shadow_hand/usd_structured/left_shadow_hand.usda"
+  },
+  {
+   "source": "g1_29dof_with_hand_rev_1_0.usda",
+   "bodies": 44,
+   "joints": {
+    "revolute": 43
+   },
+   "triangles": 629338,
+   "bytes": 31631387,
+   "worst_joint_frame_gap": [
+    5.974146190308471e-09,
+    8.618702432548944e-09
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 45,
+    "geometry shared": 4
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 43,
+   "bodies_compared": 44,
+   "bodies_in_newton": 44,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 2.8260985776088114e-07,
+   "worst_angle_rad": 4.6342173443588585e-07,
+   "worst_at": {
+    "body": "/g1_29dof_with_hand_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/right_shoulder_pitch_link/right_shoulder_roll_link/right_shoulder_yaw_link/right_elbow_link/right_wrist_roll_link/right_wrist_pitch_link/right_wrist_yaw_link/right_hand_index_0_link/right_hand_index_1_link",
+    "pose": 7
+   },
+   "loop_gap_share_of_size": {},
+   "size": 1.0774347282826136,
+   "asset": "newton-assets/unitree_g1/usd_structured/g1_29dof_with_hand_rev_1_0.usda"
+  },
+  {
+   "source": "anymal_d.usda",
+   "bodies": 17,
+   "joints": {
+    "revolute": 12,
+    "fixed": 4
+   },
+   "triangles": 18329,
+   "bytes": 1267576,
+   "worst_joint_frame_gap": [
+    1.790085815230632e-07,
+    0.0009764281508450551
+   ],
+   "closed_loops": [],
+   "counts": {
+    "bilinear drawn as its control mesh": 38,
+    "MDL constants read": 38,
+    "geometry": 15,
+    "geometry shared": 23
+   },
+   "lost": [
+    {
+     "what": "joint limit",
+     "prim": "/anymal/LF_HIP/LF_HFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/LF_THIGH/LF_KFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/LH_HIP/LH_HFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/LH_THIGH/LH_KFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/RF_HIP/RF_HFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/RF_THIGH/RF_KFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/RH_HIP/RH_HFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/RH_THIGH/RH_KFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    }
+   ],
+   "lost_total": 8,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 12,
+   "bodies_compared": 17,
+   "bodies_in_newton": 17,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 3.399969504074941e-07,
+   "worst_angle_rad": 5.306849968995552e-07,
+   "worst_at": {
+    "body": "/anymal/RH_FOOT",
+    "pose": 15
+   },
+   "loop_gap_share_of_size": {},
+   "size": 1.167022071178653,
+   "asset": "newton-assets/anybotics_anymal_d/usd/anymal_d.usda"
+  },
+  {
+   "source": "apptronik_apollo.usda",
+   "bodies": 36,
+   "joints": {
+    "fixed": 3,
+    "revolute": 32
+   },
+   "triangles": 1553699,
+   "bytes": 75846334,
+   "worst_joint_frame_gap": [
+    1.1944189448090335e-08,
+    3.422395700036476e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 44,
+    "geometry shared": 16
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 32,
+   "bodies_compared": 36,
+   "bodies_in_newton": 36,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 2.6462516451672603e-07,
+   "worst_angle_rad": 2.3631867674457757e-06,
+   "worst_at": {
+    "body": "/apptronik_apollo/Geometry/base_link/torso_roll_link/torso_pitch_link/torso_link/neck_yaw_link/neck_roll_link/neck_pitch_link",
+    "pose": 12
+   },
+   "loop_gap_share_of_size": {},
+   "size": 1.6408425399248352,
+   "asset": "newton-assets/apptronik_apollo/usd_structured/apptronik_apollo.usda"
+  },
+  {
+   "source": "so101.usdc",
+   "bodies": 8,
+   "joints": {
+    "fixed": 2,
+    "revolute": 6
+   },
+   "triangles": 13124,
+   "bytes": 399905,
+   "worst_joint_frame_gap": [
+    3.6716734153424495e-09,
+    3.4228541698187266e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 14,
+    "geometry shared": 4
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 6,
+   "bodies_compared": 8,
+   "bodies_in_newton": 8,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 3.1037162196901866e-07,
+   "worst_angle_rad": 3.4561187846232204e-07,
+   "worst_at": {
+    "body": "/so101/Geometry/base/shoulder/upper_arm/lower_arm/wrist/gripper",
+    "pose": 6
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.40721987645504093,
+   "asset": "usd_slim/so101.usdc"
+  },
+  {
+   "source": "ur5e.usdc",
+   "bodies": 7,
+   "joints": {
+    "revolute": 6,
+    "fixed": 1
+   },
+   "triangles": 46834,
+   "bytes": 3845812,
+   "worst_joint_frame_gap": [
+    1.2232174575189658e-08,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 20
+   },
+   "lost": [
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/shoulder_pan_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/shoulder_lift_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_1_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_2_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link/wrist_3_joint",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    }
+   ],
+   "lost_total": 5,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 6,
+   "bodies_compared": 7,
+   "bodies_in_newton": 7,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 5.188930738815081e-07,
+   "worst_angle_rad": 4.1126274546444886e-07,
+   "worst_at": {
+    "body": "/ur5e/Geometry/base/shoulder_link/upper_arm_link/forearm_link/wrist_1_link/wrist_2_link/wrist_3_link",
+    "pose": 3
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.8438092173873476,
+   "asset": "usd_slim/ur5e.usdc"
+  },
+  {
+   "source": "robotiq.usdc",
+   "bodies": 11,
+   "joints": {
+    "fixed": 5,
+    "revolute": 6,
+    "spherical": 2
+   },
+   "triangles": 5478,
+   "bytes": 139961,
+   "worst_joint_frame_gap": [
+    3.432338405574596e-09,
+    3.422854281305474e-08
+   ],
+   "closed_loops": [
+    {
+     "loop_joints": [
+      "Equality"
+     ],
+     "moving_joints": [
+      "right_follower_joint",
+      "right_spring_link_joint",
+      "right_driver_joint"
+     ],
+     "gap_at_rest": 6.984919309616089e-09,
+     "degrees_of_freedom": 1,
+     "result": "closed",
+     "driver": "right_spring_link_joint",
+     "driver_range": [
+      0.0,
+      0.8999999772160105
+     ],
+     "share_of_authored_range": 0.7521,
+     "worst_gap": 9.313225919627133e-10
+    },
+    {
+     "loop_joints": [
+      "Equality_1"
+     ],
+     "moving_joints": [
+      "left_follower",
+      "left_spring_link_joint",
+      "left_driver_joint"
+     ],
+     "gap_at_rest": 3.902853845660914e-09,
+     "degrees_of_freedom": 1,
+     "result": "closed",
+     "driver": "left_spring_link_joint",
+     "driver_range": [
+      0.0,
+      0.8999999772160105
+     ],
+     "share_of_authored_range": 0.7521,
+     "worst_gap": 9.313225624724142e-10
+    }
+   ],
+   "counts": {
+    "geometry": 8,
+    "geometry shared": 5
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 2,
+   "bodies_compared": 11,
+   "bodies_in_newton": 11,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 3.7084668328680075e-07,
+   "worst_angle_rad": 1.0572331558825568e-07,
+   "worst_at": {
+    "body": "/Dual_wrist_camera/Geometry/base/left_spring_link/left_follower/left_pad",
+    "pose": 3
+   },
+   "loop_gap_share_of_size": {
+    "Equality": 1.3077002289981273e-07,
+    "Equality_1": 1.36003877726689e-07
+   },
+   "size": 0.17739921085397303,
+   "asset": "usd_slim/robotiq.usdc"
+  },
+  {
+   "source": "mixer.usdc",
+   "bodies": 7,
+   "joints": {
+    "fixed": 2,
+    "revolute": 3,
+    "prismatic": 1
+   },
+   "triangles": 3281,
+   "bytes": 190721,
+   "worst_joint_frame_gap": [
+    1.4367841507130107e-08,
+    2.4030426328751338e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 12
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 4,
+   "bodies_compared": 7,
+   "bodies_in_newton": 7,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 4.45553828924324e-07,
+   "worst_angle_rad": 2.044555537032664e-07,
+   "worst_at": {
+    "body": "/Asset/Links/whisk",
+    "pose": 18
+   },
+   "loop_gap_share_of_size": {},
+   "size": 0.4101062342762159,
+   "asset": "usd_slim/mixer.usdc"
+  },
+  {
+   "source": "anymal.usda",
+   "bodies": 59,
+   "joints": {
+    "fixed": 47,
+    "revolute": 12
+   },
+   "triangles": 58332,
+   "bytes": 3345708,
+   "worst_joint_frame_gap": [
+    1.1493377732872285e-08,
+    3.4228541951244586e-08
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 25,
+    "geometry shared": 26
+   },
+   "lost": [
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/base/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/top_shell/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/tn__Bottomshell_nB/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/remote/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/handle/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/face/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/depth_camera/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/wide_angle_camera/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/face/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/depth_camera/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/wide_angle_camera/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/battery/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/depth_camera/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/depth_camera/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/lidar_cage/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/lidar/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/drive/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/hip/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "texture",
+     "prim": "/anymal/Materials/drive/ColorTexture",
+     "why": "it names no file"
+    },
+    {
+     "what": "joint limit",
+     "prim": "/anymal/Physics/LF_HFE",
+     "why": "limits beyond one full turn: X3D holds them to +-2 pi"
+    }
+   ],
+   "lost_total": 53,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 12,
+   "bodies_compared": 59,
+   "bodies_in_newton": 59,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 8.161854889798015e-07,
+   "worst_angle_rad": 5.15939114611767e-07,
+   "worst_at": {
+    "body": "/anymal/Geometry/base/RF_HAA/RF_HIP/RF_hip_fixed/RF_HFE/RF_THIGH/RF_thigh_fixed/RF_KFE/RF_SHANK/RF_shank_fixed/RF_FOOT",
+    "pose": 16
+   },
+   "loop_gap_share_of_size": {},
+   "size": 1.1919334407601132,
+   "asset": "urdf-usd-converter/anymal/anymal.usda"
+  },
+  {
+   "source": "g1_29dof_rev_1_0.usda",
+   "bodies": 30,
+   "joints": {
+    "revolute": 29
+   },
+   "triangles": 612362,
+   "bytes": 22624186,
+   "worst_joint_frame_gap": [
+    5.974146140009983e-09,
+    7.4461100051752626e-09
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 38,
+    "geometry shared": 33
+   },
+   "lost": [
+    {
+     "what": "geometry",
+     "prim": "/g1_29dof_rev_1_0/Geometry/floor",
+     "why": "Plane is not written"
+    }
+   ],
+   "lost_total": 1,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 29,
+   "bodies_compared": 30,
+   "bodies_in_newton": 30,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 2.6360964655290436e-07,
+   "worst_angle_rad": 5.727922771738695e-07,
+   "worst_at": {
+    "body": "/g1_29dof_rev_1_0/Geometry/pelvis/waist_yaw_link/waist_roll_link/torso_link/left_shoulder_pitch_link/left_shoulder_roll_link/left_shoulder_yaw_link/left_elbow_link/left_wrist_roll_link",
+    "pose": 10
+   },
+   "loop_gap_share_of_size": {},
+   "size": 1.0774347631689747,
+   "asset": "mujoco-usd-converter/g1/g1_29dof_rev_1_0.usda"
+  },
+  {
+   "source": "telescope.usdc",
+   "bodies": 3,
+   "joints": {
+    "revolute": 2
+   },
+   "triangles": 37064,
+   "bytes": 1184335,
+   "worst_joint_frame_gap": [
+    1.9221920473032817e-07,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 30,
+    "geometry shared": 18
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 2,
+   "bodies_compared": 3,
+   "bodies_in_newton": 3,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 4.174536462650114e-07,
+   "worst_angle_rad": 1.5376166944301058e-07,
+   "worst_at": {
+    "body": "/Asset/Links/dish_assembly",
+    "pose": 12
+   },
+   "loop_gap_share_of_size": {},
+   "size": 10.38484463907862,
+   "asset": "usd_slim/telescope.usdc"
+  },
+  {
+   "source": "crane.usdc",
+   "bodies": 9,
+   "joints": {
+    "fixed": 6,
+    "revolute": 1,
+    "prismatic": 1
+   },
+   "triangles": 9038,
+   "bytes": 217779,
+   "worst_joint_frame_gap": [
+    2.8610229518832853e-08,
+    0.0
+   ],
+   "closed_loops": [],
+   "counts": {
+    "geometry": 72,
+    "geometry shared": 192
+   },
+   "lost": [],
+   "lost_total": 0,
+   "verdict": "pass",
+   "poses": 20,
+   "drag_sensors": 2,
+   "bodies_compared": 9,
+   "bodies_in_newton": 9,
+   "joints_newton_lacks": [],
+   "worst_position_share_of_size": 4.555459543050268e-07,
+   "worst_angle_rad": 1.2578124384943213e-07,
+   "worst_at": {
+    "body": "/Asset/Links/hook_block",
+    "pose": 3
+   },
+   "loop_gap_share_of_size": {},
+   "size": 2.050609673455677,
+   "asset": "usd_slim/crane.usdc"
+  }
+ ],
+ "negative_control": {
+  "what": "every joint frame turned by 2 degrees (--sabotage): must fail",
+  "assets": [
+   {
+    "source": "asset.usda",
+    "verdict": "fail",
+    "worst_angle_rad": 0.0349065881247064
+   },
+   {
+    "source": "asset.usda",
+    "verdict": "fail",
+    "worst_angle_rad": 0.034906585039887326
+   }
+  ]
+ }
+}

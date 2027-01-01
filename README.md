@@ -11,6 +11,8 @@
 |---|---|
 | [`ATLAS.md`](ATLAS.md) | **The map.** Every NVIDIA surface × X3D touchpoint, each marked ✅ measured / 🔎 read / ⏳ not run |
 | [`STRATEGY.md`](STRATEGY.md) | **The plan.** Where USD is thin and X3D is not, the five moves (SimReady before export, behaviour, robots, ML beyond tokens, the web), the scoreboard |
+| [`docs/USD-TO-X3D.md`](docs/USD-TO-X3D.md) | **NVIDIA's robots and machines, draggable in a page.** USD joints to X3D sensors, judged by Newton; scenes in [`scenes/nvidia/`](scenes/nvidia/README.md) |
+| [`ECOSYSTEM.md`](ECOSYSTEM.md) | **NVIDIA's repositories**, each with a verdict for X3D; refreshed by `python tools/ecosystem.py scan`. Reading: [`docs/NVIDIA-ECOSYSTEM.md`](docs/NVIDIA-ECOSYSTEM.md) |
 | [`QUESTS.md`](QUESTS.md) | Ranked, claimable projects that make X3D's case on NVIDIA tech |
 | [`q12/`](q12/README.md) | **Q12 run 2.** X3D → Blender 5.3 → USD, judged by OpenUSD, the Omniverse Asset Validator and SimReady (executed), joined with x3d_mcp on 141 real files |
 | [`newton/`](newton/README.md) | **Q13.** X3D physics → UsdPhysics (`x3d2usdphysics`) → Newton 1.8, against the PhysX bridge's nine exact references; run records for x3d.loom's physics witness; Cycles renders |
@@ -24,6 +26,7 @@ One trained 3DGS cloud through **four standards** — `.ply` → **X3D 4.1** `Ga
 ```bash
 pip install -e ".[dev]"            # numpy; usd-core>=26.3 for USD
 pytest -q                           # 26 tests, offline
+x3dnv-usd2x3d robot.usd robot.x3d --demo   # joints become drag sensors
 x3dnv-splats cloud.ply out.x3d out.usda out.glb --max-splats 20000
 x3dnv-probe --out receipts/         # needs NVIDIA_API_KEY (see AGENTS.md)
 ```

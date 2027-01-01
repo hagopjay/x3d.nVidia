@@ -1,0 +1,2199 @@
+{
+ "repos": {
+  "AcademySoftwareFoundation/openvdb": {
+   "date": "2026-12-18",
+   "head": "d59cb0c",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "KhronosGroup/ANARI-SDK": {
+   "date": "2026-12-02",
+   "head": "e0e371d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-AI-Blueprints/3d-object-generation": {
+   "date": "2026-02-24",
+   "head": "67d7568",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-AI-Blueprints/digital-human": {
+   "date": "2025-07-24",
+   "head": "23dd2c8",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-AI-Blueprints/nemotron-voice-agent": {
+   "date": "2026-12-04",
+   "head": "541130e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-AI-Blueprints/rag": {
+   "date": "2026-11-23",
+   "head": "7406dc7",
+   "licence": "Apache-2.0",
+   "notice": "Deprecation notice (Oct 2026): This project is no longer actively maintained, and new production use is not recommended"
+  },
+  "NVIDIA-AI-Blueprints/video-search-and-summarization": {
+   "date": "2026-12-31",
+   "head": "b96307e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-AI-IOT/deepstream_python_apps": {
+   "date": "2026-04-01",
+   "head": "8ad0349",
+   "licence": "Apache-2.0",
+   "notice": "Since DeepStream Python bindings are deprecated, there will be no more wheel files released from DeepStream 9"
+  },
+  "NVIDIA-AI-IOT/jetson-generative-ai-playground": {
+   "date": "2026-12-23",
+   "head": "1291c46",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-BioNeMo/bionemo-framework": {
+   "date": "2026-12-18",
+   "head": "76c5c68",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-ISAAC-ROS/isaac_ros_common": {
+   "date": "2026-12-21",
+   "head": "e19c87e",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-ISAAC-ROS/isaac_ros_cumotion": {
+   "date": "2026-12-21",
+   "head": "01aa136",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-ISAAC-ROS/isaac_ros_nvblox": {
+   "date": "2026-12-21",
+   "head": "547f8ff",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation": {
+   "date": "2026-12-21",
+   "head": "9d7a0b6",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-ISAAC-ROS/isaac_ros_visual_slam": {
+   "date": "2026-12-21",
+   "head": "8af1886",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-ISAAC-ROS/mujoco_ros2_control": {
+   "date": "2026-10-07",
+   "head": "0c75738",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/Automodel": {
+   "date": "2026-12-31",
+   "head": "440071b",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/Curator": {
+   "date": "2026-12-31",
+   "head": "5e0163b",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/DataDesigner": {
+   "date": "2026-12-18",
+   "head": "49ec476",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/Evaluator": {
+   "date": "2026-12-22",
+   "head": "6ccc01c",
+   "licence": "Apache-2.0",
+   "notice": "NeMo Evaluator is in maintenance mode and will be deprecated in December 2026"
+  },
+  "NVIDIA-NeMo/Guardrails": {
+   "date": "2026-12-30",
+   "head": "2d427de",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/Gym": {
+   "date": "2026-12-31",
+   "head": "fff12cb",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/Megatron-Bridge": {
+   "date": "2026-12-21",
+   "head": "0ccde23",
+   "licence": "Apache-2.0",
+   "notice": "The standalone Megatron Bridge repository is now read-only"
+  },
+  "NVIDIA-NeMo/NeMo": {
+   "date": "2026-12-31",
+   "head": "9cb0cb0",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/Nemotron": {
+   "date": "2026-12-18",
+   "head": "3342218",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/RL": {
+   "date": "2027-01-01",
+   "head": "d8a3a32",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-NeMo/Skills": {
+   "date": "2026-12-03",
+   "head": "b123c1a",
+   "licence": "Apache-2.0",
+   "notice": "NeMo-Skills is deprecated and will be archived soon"
+  },
+  "NVIDIA-NeMo/eval-author": {
+   "date": "2026-12-22",
+   "head": "6716d31",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse-blueprints/digital-twins-for-fluid-simulation": {
+   "date": "2026-09-19",
+   "head": "6261054",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/.github": {
+   "date": "2026-09-03",
+   "head": "b34e665",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ANARI-USD": {
+   "date": "2026-08-19",
+   "head": "26da9e9",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/IsaacLab": {
+   "date": "2026-08-03",
+   "head": "796d1ad",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/IsaacSim-dockerfiles": {
+   "date": "2026-03-09",
+   "head": "be6bad7",
+   "licence": "Apache-2.0",
+   "notice": "\u26a0\ufe0f This repository is deprecated and will be made read-only; it is kept for reference only"
+  },
+  "NVIDIA-Omniverse/LearnOpenUSD": {
+   "date": "2026-12-29",
+   "head": "1d43318",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/OpenUSD": {
+   "date": "2026-07-17",
+   "head": "ee47c67",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/OpenUSD-Code-Samples": {
+   "date": "2026-10-31",
+   "head": "10d12d7",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/OpenUSD-plugin-samples": {
+   "date": "2026-10-22",
+   "head": "ff3f9ac",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ParaViewConnector": {
+   "date": "2026-10-31",
+   "head": "da219b7",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/PhysX": {
+   "date": "2026-11-30",
+   "head": "f87feb8",
+   "licence": "BSD-3-Clause",
+   "notice": null,
+   "released": "2026-12-01",
+   "version": "0.8.1.45833638316"
+  },
+  "NVIDIA-Omniverse/PhysicalAI-SimReady-Materials": {
+   "date": "2026-06-11",
+   "head": "8f80fbd",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/RC-Car-CAD": {
+   "date": "2022-12-06",
+   "head": "407bd55",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/USD-Tutorials-And-Examples": {
+   "date": "2024-11-07",
+   "head": "c1495c7",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/USD-proposals": {
+   "date": "2024-02-27",
+   "head": "8c039bc",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/aif-pipeline-samples": {
+   "date": "2026-03-13",
+   "head": "4103896",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/apple-configurator-sample": {
+   "date": "2026-01-22",
+   "head": "6c973bf",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/cae-openusd-plugins": {
+   "date": "2026-09-29",
+   "head": "463551d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/clash-detection-samples": {
+   "date": "2025-11-27",
+   "head": "710c9af",
+   "licence": "NVIDIA, proprietary",
+   "notice": "Important: This repository is deprecated and will be archived on February 2, 2026"
+  },
+  "NVIDIA-Omniverse/configurator-samples": {
+   "date": "2025-11-25",
+   "head": "83ccb7e",
+   "licence": "NVIDIA, proprietary",
+   "notice": "This repository will be deprecated on January 5, 2026"
+  },
+  "NVIDIA-Omniverse/connect-samples": {
+   "date": "2026-07-06",
+   "head": "d79899c",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/connection-editor-example": {
+   "date": "2024-12-23",
+   "head": "b8de405",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/deep-dive-into-microservices": {
+   "date": "2023-06-06",
+   "head": "0f4273e",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ext-7z": {
+   "date": "2023-11-14",
+   "head": "f10371c",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ext-cchardet": {
+   "date": "2020-03-17",
+   "head": "4fb55e8",
+   "licence": "MPL-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ext-eigen": {
+   "date": "2020-01-31",
+   "head": "cd05cf2",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ext-libiconv": {
+   "date": "2024-08-27",
+   "head": "08a5f66",
+   "licence": "GPL",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ext-openvdb": {
+   "date": "2021-02-04",
+   "head": "c47960c",
+   "licence": "MPL-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ext-qt5": {
+   "date": "2021-05-24",
+   "head": "609d532c",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/houdini-connector": {
+   "date": "2025-09-16",
+   "head": "2d8f379",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/iot-samples": {
+   "date": "2024-09-04",
+   "head": "e62108e",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-app-template": {
+   "date": "2026-12-10",
+   "head": "70b6e2d",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-app-template-launchable": {
+   "date": "2026-08-12",
+   "head": "6a2a1cc",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-automation-sample": {
+   "date": "2025-07-14",
+   "head": "fdd60eb",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-cae": {
+   "date": "2026-10-29",
+   "head": "2bb6979",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-apiconnect": {
+   "date": "2024-06-26",
+   "head": "9d35f2b",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-asset-search": {
+   "date": "2022-10-07",
+   "head": "0ecb092",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-csv-reader": {
+   "date": "2022-07-10",
+   "head": "1217efe",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-defectsgen": {
+   "date": "2023-08-23",
+   "head": "063b5b2",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-excel-connection": {
+   "date": "2024-07-15",
+   "head": "1a4c75f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-gestures": {
+   "date": "2024-06-26",
+   "head": "db17dfa",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-reticle": {
+   "date": "2022-09-09",
+   "head": "0a5de11",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-scatter": {
+   "date": "2022-07-09",
+   "head": "765c868",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-spawn-prims": {
+   "date": "2024-06-26",
+   "head": "1bb0a5e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-ui-scene": {
+   "date": "2022-07-12",
+   "head": "af6d9e7",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-sample-ui-window": {
+   "date": "2022-07-09",
+   "head": "165d72b",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-extension-template-cpp": {
+   "date": "2026-03-10",
+   "head": "86f4fd5",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-osc": {
+   "date": "2023-09-28",
+   "head": "8878e72",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-sample-extensions": {
+   "date": "2026-11-19",
+   "head": "f39d2f5",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-usd-agents": {
+   "date": "2026-12-21",
+   "head": "ec33da4",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/kit-xr-samples": {
+   "date": "2024-08-20",
+   "head": "fa0dfb6",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/nanousd": {
+   "date": "2026-06-29",
+   "head": "70470b0",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This repository has moved"
+  },
+  "NVIDIA-Omniverse/nanousd-labs": {
+   "date": "2026-06-29",
+   "head": "d71408e",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This fleet has moved"
+  },
+  "NVIDIA-Omniverse/nanousd-metal-renderer": {
+   "date": "2026-06-29",
+   "head": "075bd4f",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This repository has moved"
+  },
+  "NVIDIA-Omniverse/nanousd-opengl-renderer": {
+   "date": "2026-06-29",
+   "head": "088c936",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This repository has moved"
+  },
+  "NVIDIA-Omniverse/nanousd-python": {
+   "date": "2026-06-29",
+   "head": "8aeb47f",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This repository has moved"
+  },
+  "NVIDIA-Omniverse/nanousd-vulkan-renderer": {
+   "date": "2026-06-29",
+   "head": "d7769e1",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This repository has moved"
+  },
+  "NVIDIA-Omniverse/nanousdview": {
+   "date": "2026-06-29",
+   "head": "a65b4c2",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This repository has moved"
+  },
+  "NVIDIA-Omniverse/omniverse-kit": {
+   "date": "2026-11-18",
+   "head": "03cdf16",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/omniverse-labs": {
+   "date": "2026-12-08",
+   "head": "43c86d8",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/omniverse-performance": {
+   "date": "2026-11-30",
+   "head": "ac3f715",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ov-streaming-portal-sample": {
+   "date": "2026-08-19",
+   "head": "a18ec0a",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ovannotators": {
+   "date": "2026-11-24",
+   "head": "74ec787",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ovclash": {
+   "date": "2026-11-20",
+   "head": "cd35685",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ovfmi": {
+   "date": "2026-11-19",
+   "head": "3a66b5f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ovnewton": {
+   "date": "2026-11-18",
+   "head": "54c219f",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-11-18",
+   "version": "0.3.0"
+  },
+  "NVIDIA-Omniverse/ovpackage": {
+   "date": "2026-12-17",
+   "head": "79a103e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ovperf": {
+   "date": "2026-12-08",
+   "head": "31f67b3",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/ovrtx": {
+   "date": "2026-11-13",
+   "head": "82d5012",
+   "licence": "NVIDIA, proprietary",
+   "notice": null,
+   "released": "2026-11-14",
+   "version": "0.7.0.1794596436"
+  },
+  "NVIDIA-Omniverse/ovsensors": {
+   "date": "2026-11-19",
+   "head": "6333d9b",
+   "licence": "NVIDIA, proprietary",
+   "notice": null,
+   "released": "2026-11-19",
+   "version": "0.2.0.1794902779"
+  },
+  "NVIDIA-Omniverse/ovspatialquery": {
+   "date": "2026-11-18",
+   "head": "c179aab",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-11-18",
+   "version": "0.1.1"
+  },
+  "NVIDIA-Omniverse/ovstage": {
+   "date": "2026-11-13",
+   "head": "7bb9087",
+   "licence": "NVIDIA, proprietary",
+   "notice": null,
+   "released": "2026-11-13",
+   "version": "0.4.0.1794520352"
+  },
+  "NVIDIA-Omniverse/ovstorage": {
+   "date": "2026-12-17",
+   "head": "ea96b5e",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-17",
+   "version": "0.5.0"
+  },
+  "NVIDIA-Omniverse/ovstream": {
+   "date": "2026-10-13",
+   "head": "abc6147",
+   "licence": "NVIDIA, proprietary",
+   "notice": null,
+   "released": "2026-10-13",
+   "version": "0.5.7"
+  },
+  "NVIDIA-Omniverse/ovui": {
+   "date": "2026-11-12",
+   "head": "e8952ca",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-11-13",
+   "version": "0.3.1"
+  },
+  "NVIDIA-Omniverse/ovxr": {
+   "date": "2026-11-19",
+   "head": "9aab872",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/python-osc": {
+   "date": "2022-08-25",
+   "head": "aa93089",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/sample-ackermann-amr": {
+   "date": "2024-05-03",
+   "head": "ccf6b3e",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/shrinkwrap-sample": {
+   "date": "2024-08-23",
+   "head": "d5310a8",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/simready-central": {
+   "date": "2026-12-29",
+   "head": "072f4dc",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/streaming-self-hosted": {
+   "date": "2026-12-16",
+   "head": "d241de2",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/synthetic-data-examples": {
+   "date": "2026-09-01",
+   "head": "c6f0fd4",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-brep": {
+   "date": "2026-12-19",
+   "head": "f5aa90d",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-19",
+   "version": "2.0.0"
+  },
+  "NVIDIA-Omniverse/usd-content-agents": {
+   "date": "2026-10-21",
+   "head": "0709377",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-convert-asset": {
+   "date": "2026-11-05",
+   "head": "e91b350",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-11-05",
+   "version": "2.0.0"
+  },
+  "NVIDIA-Omniverse/usd-convert-cad": {
+   "date": "2026-11-19",
+   "head": "fa0d281",
+   "licence": "NVIDIA, proprietary",
+   "notice": null,
+   "released": "2026-11-19",
+   "version": "0.4.0"
+  },
+  "NVIDIA-Omniverse/usd-convert-gsplat": {
+   "date": "2026-11-05",
+   "head": "e4e6c7e",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-11-05",
+   "version": "0.2.1"
+  },
+  "NVIDIA-Omniverse/usd-developer-skillgraph": {
+   "date": "2026-06-29",
+   "head": "3d6fca0",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udce6 This repository has moved"
+  },
+  "NVIDIA-Omniverse/usd-exchange": {
+   "date": "2026-12-10",
+   "head": "2fda9b0",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-10",
+   "version": "3.1.0"
+  },
+  "NVIDIA-Omniverse/usd-exchange-samples": {
+   "date": "2026-12-10",
+   "head": "378ec3c",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-exporter-revit": {
+   "date": "2026-10-29",
+   "head": "f44fc6e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-mesh-operations": {
+   "date": "2026-10-16",
+   "head": "b81ee51",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-optimize": {
+   "date": "2026-11-05",
+   "head": "912cc26",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-11-05",
+   "version": "1.4.0"
+  },
+  "NVIDIA-Omniverse/usd-profiles-nvidia": {
+   "date": "2026-07-01",
+   "head": "a86e129",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-resolver": {
+   "date": "2026-11-04",
+   "head": "77db6ad",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-search": {
+   "date": "2026-11-20",
+   "head": "566e4f0",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usd-validate": {
+   "date": "2026-12-02",
+   "head": "38a6c72",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-02",
+   "version": "1.24.0"
+  },
+  "NVIDIA-Omniverse/usd-validation-nvidia": {
+   "date": "2026-12-02",
+   "head": "38a6c72",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-02",
+   "version": "1.24.0"
+  },
+  "NVIDIA-Omniverse/usd_scene_construction_utils": {
+   "date": "2023-06-28",
+   "head": "b2722b3",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/usdsearch-client": {
+   "date": "2026-11-20",
+   "head": "97a85b9",
+   "licence": "MIT",
+   "notice": "This project is deprecated and is no longer maintained"
+  },
+  "NVIDIA-Omniverse/usdsearch-samples": {
+   "date": "2024-11-14",
+   "head": "ecf96c6",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/vfi-samples": {
+   "date": "2026-10-06",
+   "head": "60f548f",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse/web-viewer-sample": {
+   "date": "2026-06-09",
+   "head": "ffabf42",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-RTX/Donut": {
+   "date": "2026-11-23",
+   "head": "6feeeb6",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/MathLib": {
+   "date": "2026-11-19",
+   "head": "f8a21ea",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/NRD": {
+   "date": "2026-12-29",
+   "head": "11387af",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/NRD-Sample": {
+   "date": "2026-12-30",
+   "head": "269a942",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/NRI": {
+   "date": "2026-12-30",
+   "head": "616b90d",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/NRIFramework": {
+   "date": "2026-12-30",
+   "head": "f1ec71d",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/NRISamples": {
+   "date": "2026-12-30",
+   "head": "fdd1c10",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/NVIGI": {
+   "date": "2026-11-18",
+   "head": "e8e4336",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/NVIGI-Core": {
+   "date": "2026-11-06",
+   "head": "f30c018",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/NVIGI-Plugins": {
+   "date": "2026-11-16",
+   "head": "adcaaee",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/NVRHI": {
+   "date": "2026-11-12",
+   "head": "648f745",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/OMM": {
+   "date": "2026-11-24",
+   "head": "b485825",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXCR": {
+   "date": "2026-09-10",
+   "head": "9db7dd3",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXDI": {
+   "date": "2026-11-09",
+   "head": "fdbd9b3",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXDI-Library": {
+   "date": "2026-11-09",
+   "head": "b67f61c",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXGI": {
+   "date": "2026-11-12",
+   "head": "04372d7",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXMG": {
+   "date": "2026-11-06",
+   "head": "5895f73",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXMG-Sample-Assets": {
+   "date": "2026-10-27",
+   "head": "e8531ae",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXNS": {
+   "date": "2026-11-23",
+   "head": "cf17371",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXNTC": {
+   "date": "2026-11-03",
+   "head": "8311b54",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXNTC-Library": {
+   "date": "2026-11-03",
+   "head": "a8dca62",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXPT": {
+   "date": "2026-10-24",
+   "head": "303b408",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXPT-Assets": {
+   "date": "2026-10-24",
+   "head": "a56be4e",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/RTXTF": {
+   "date": "2026-09-04",
+   "head": "9926789",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/Real-Time-BVH-Viewer": {
+   "date": "2026-12-04",
+   "head": "d4447f7",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-RTX/SHARC": {
+   "date": "2026-08-02",
+   "head": "4e21b58",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/ShaderMake": {
+   "date": "2026-12-29",
+   "head": "b3fc9f7",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/Streamline": {
+   "date": "2026-10-16",
+   "head": "625db07",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/Streamline_Sample": {
+   "date": "2026-10-16",
+   "head": "94da85b",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA-RTX/WaveWorks": {
+   "date": "2026-12-03",
+   "head": "f542135",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/WaveWorks-Library": {
+   "date": "2026-12-03",
+   "head": "1b2ea62",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA-RTX/Whitepapers": {
+   "date": "2026-12-17",
+   "head": "90b3b59",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA-RTX/godot": {
+   "date": "2026-11-02",
+   "head": "49a825d",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA/DALI": {
+   "date": "2026-12-31",
+   "head": "167c680",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/DLSS": {
+   "date": "2026-10-16",
+   "head": "9981c63",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIA/DeepLearningExamples": {
+   "date": "2024-04-04",
+   "head": "729963d",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA/FastPhotoStyle": {
+   "date": "2019-02-27",
+   "head": "af0c8fe",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVIDIA/Fuser": {
+   "date": "2026-04-13",
+   "head": "5198f11",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA/Isaac-GR00T": {
+   "date": "2026-12-08",
+   "head": "83485ee",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/MDL-SDK": {
+   "date": "2026-12-14",
+   "head": "a3df206",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA/Megatron-LM": {
+   "date": "2027-01-01",
+   "head": "ff7fe98",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/Model-Optimizer": {
+   "date": "2027-01-01",
+   "head": "354a73a",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/NOCA": {
+   "date": "2026-12-30",
+   "head": "3e901c0",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/NVTX": {
+   "date": "2026-09-14",
+   "head": "aeda87d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/NeMo-Agent-Toolkit": {
+   "date": "2026-12-08",
+   "head": "c4baaec",
+   "licence": "Apache-2.0",
+   "notice": "NVIDIA NeMo Agent Toolkit has reached end of life"
+  },
+  "NVIDIA/NemoClaw": {
+   "date": "2026-12-31",
+   "head": "ff1bc0e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/NvPipe": {
+   "date": "2020-06-03",
+   "head": "06e64a0",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA/OWL": {
+   "date": "2026-12-27",
+   "head": "afb60cd",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/OptiX_Apps": {
+   "date": "2026-12-09",
+   "head": "c634648",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA/Q2RTX": {
+   "date": "2025-12-10",
+   "head": "f2526e9",
+   "licence": "LGPL",
+   "notice": null
+  },
+  "NVIDIA/SkillEvaluator": {
+   "date": "2027-01-01",
+   "head": "5aef16f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/TensorRT": {
+   "date": "2026-12-31",
+   "head": "6f423b5",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/TensorRT-LLM": {
+   "date": "2027-01-01",
+   "head": "700486b",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA/TensorRT-Model-Connect": {
+   "date": "2027-01-01",
+   "head": "1acbc39",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/VideoProcessingFramework": {
+   "date": "2024-06-10",
+   "head": "529fb19",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/apex": {
+   "date": "2026-12-08",
+   "head": "dd26d1c",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA/barney": {
+   "date": "2026-12-28",
+   "head": "c511340",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/cccl": {
+   "date": "2027-01-01",
+   "head": "2c4a291",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/cosmos": {
+   "date": "2026-12-28",
+   "head": "0005b7f",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA/cosmos-framework": {
+   "date": "2026-12-31",
+   "head": "623d005",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA/cuEquivariance": {
+   "date": "2026-12-30",
+   "head": "4c5b6ba",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA/cuda-python": {
+   "date": "2026-12-30",
+   "head": "37c2ca5",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/cuda-quantum": {
+   "date": "2026-12-31",
+   "head": "f3f8079",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/cuopt": {
+   "date": "2026-12-31",
+   "head": "b744068",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/cutlass": {
+   "date": "2026-12-30",
+   "head": "c01754f",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA/dgx-spark-playbooks": {
+   "date": "2026-12-31",
+   "head": "77cac74",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/earth2studio": {
+   "date": "2026-12-29",
+   "head": "cc0ef89",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/flownet2-pytorch": {
+   "date": "2026-03-30",
+   "head": "bce69c8",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/garak": {
+   "date": "2026-12-30",
+   "head": "50a9171",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/gdrcopy": {
+   "date": "2026-11-17",
+   "head": "0d85ee3",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIA/gpu-operator": {
+   "date": "2026-12-29",
+   "head": "e54aec5",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/gvdb-voxels": {
+   "date": "2022-01-06",
+   "head": "8fa911f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/k8s-device-plugin": {
+   "date": "2026-12-18",
+   "head": "c196912",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/matx": {
+   "date": "2026-12-29",
+   "head": "350d4f1",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA/nccl": {
+   "date": "2026-11-23",
+   "head": "351f33f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/ncore": {
+   "date": "2026-12-25",
+   "head": "92bdda4",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/nvImageCodec": {
+   "date": "2026-11-19",
+   "head": "66a43a0",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/nvidia-container-toolkit": {
+   "date": "2026-12-16",
+   "head": "ff29e97",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/open-gpu-kernel-modules": {
+   "date": "2026-12-01",
+   "head": "f691356",
+   "licence": "GPL",
+   "notice": null
+  },
+  "NVIDIA/physicsnemo": {
+   "date": "2026-12-27",
+   "head": "867625f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/physicsnemo-cfd": {
+   "date": "2026-11-19",
+   "head": "06846c9",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/physicsnemo-sym": {
+   "date": "2026-04-28",
+   "head": "0c5f18c",
+   "licence": "Apache-2.0",
+   "notice": "\u26a0\ufe0f physicsnemo-sym has been upstreamed into NVIDIA/physicsnemo and this repository is now archived"
+  },
+  "NVIDIA/pix2pixHD": {
+   "date": "2024-09-30",
+   "head": "14b3b3c",
+   "licence": "BSD-2-Clause",
+   "notice": null
+  },
+  "NVIDIA/simready-foundation": {
+   "date": "2026-11-23",
+   "head": "c3bd1d8",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/skills": {
+   "date": "2026-12-31",
+   "head": "c158da3",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIA/spark-rapids": {
+   "date": "2026-12-30",
+   "head": "82ac0c9",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/stdexec": {
+   "date": "2026-12-31",
+   "head": "178dcd4",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/vid2vid": {
+   "date": "2019-07-03",
+   "head": "2e6d137",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVIDIA/warp": {
+   "date": "2027-01-01",
+   "head": "e96f38a",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-12",
+   "version": "1.20.1"
+  },
+  "NVIDIAGameWorks/Blast": {
+   "date": "2026-09-28",
+   "head": "636e7eb",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/ComfyUI": {
+   "date": "2025-10-08",
+   "head": "3e0eb8d",
+   "licence": "GPL",
+   "notice": null
+  },
+  "NVIDIAGameWorks/ComfyUI-RTX-Remix": {
+   "date": "2026-10-23",
+   "head": "dc99dbb",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIAGameWorks/Displacement-MicroMap-BaryFile": {
+   "date": "2023-03-21",
+   "head": "ed72ae0",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIAGameWorks/Displacement-MicroMap-SDK": {
+   "date": "2025-02-12",
+   "head": "bf41d65",
+   "licence": "see its licence file",
+   "notice": "This project has been archived and is no longer maintained"
+  },
+  "NVIDIAGameWorks/Displacement-MicroMap-Toolkit": {
+   "date": "2025-02-12",
+   "head": "01e6024",
+   "licence": "see its licence file",
+   "notice": "This project has been archived and is no longer maintained"
+  },
+  "NVIDIAGameWorks/DxrTutorials": {
+   "date": "2021-09-16",
+   "head": "9a9971e",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIAGameWorks/FaceWorks": {
+   "date": "2016-03-18",
+   "head": "1624b67",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIAGameWorks/Falcor": {
+   "date": "2026-09-21",
+   "head": "759aad0",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIAGameWorks/FleX": {
+   "date": "2021-04-15",
+   "head": "b1ea0f8",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIAGameWorks/Flow": {
+   "date": "2025-03-31",
+   "head": "5f7db82",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIAGameWorks/GeForceNOW-SDK": {
+   "date": "2026-10-05",
+   "head": "3194e9e",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIAGameWorks/GettingStartedWithRTXRayTracing": {
+   "date": "2020-05-19",
+   "head": "f194614",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/HBAOPlus": {
+   "date": "2021-04-22",
+   "head": "ea2885c",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIAGameWorks/KickstartRT": {
+   "date": "2022-12-08",
+   "head": "e761986",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/KickstartRT_demo": {
+   "date": "2022-12-08",
+   "head": "95ea014",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/NVIDIAImageScaling": {
+   "date": "2022-08-22",
+   "head": "35e13ba",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/NvCloth": {
+   "date": "2024-01-10",
+   "head": "6e86b18",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/Path-Tracing-SDK-Media": {
+   "date": "2024-03-19",
+   "head": "4fd69dc",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/PhysX": {
+   "date": "2022-11-09",
+   "head": "a2c0428",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIAGameWorks/PhysX-3.4": {
+   "date": "2018-12-04",
+   "head": "5e42a5f",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/RTXGI-DDGI": {
+   "date": "2024-02-05",
+   "head": "f33e496",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/UE4GitDepsPacker": {
+   "date": "2018-01-17",
+   "head": "d519538",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/USD": {
+   "date": "2019-06-28",
+   "head": "12ba59b",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "NVIDIAGameWorks/UnityPhysXPlugin": {
+   "date": "2021-06-15",
+   "head": "4fac646",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIAGameWorks/bridge-remix": {
+   "date": "2025-05-02",
+   "head": "7dbbd37",
+   "licence": null,
+   "notice": "This repository has been deprecated"
+  },
+  "NVIDIAGameWorks/dxvk-remix": {
+   "date": "2026-12-30",
+   "head": "fd5615d",
+   "licence": "Zlib",
+   "notice": null
+  },
+  "NVIDIAGameWorks/dxvk-remix-test": {
+   "date": "2026-07-21",
+   "head": "7e601b2",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/heightmap_rtx": {
+   "date": "2025-02-13",
+   "head": "896e7b7",
+   "licence": "Apache-2.0",
+   "notice": "This project has been archived and is no longer maintained"
+  },
+  "NVIDIAGameWorks/kaolin": {
+   "date": "2026-12-31",
+   "head": "1291f56",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2023-05-03",
+   "version": "0.1"
+  },
+  "NVIDIAGameWorks/kaolin-wisp": {
+   "date": "2024-05-02",
+   "head": "931707e",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVIDIAGameWorks/nas-sample": {
+   "date": "2021-10-13",
+   "head": "242ffb3",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/osim-rl": {
+   "date": "2017-11-01",
+   "head": "a20e97b",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/rtx-remix": {
+   "date": "2026-10-21",
+   "head": "a63740a",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/rtx-remix-stats": {
+   "date": "2026-10-28",
+   "head": "c03edb3",
+   "licence": null,
+   "notice": null
+  },
+  "NVIDIAGameWorks/rtx-remix-test": {
+   "date": "2026-09-18",
+   "head": "4b1211e",
+   "licence": "MIT",
+   "notice": null
+  },
+  "NVIDIAGameWorks/test-dxvk-remix": {
+   "date": "2025-04-30",
+   "head": "0c662b0",
+   "licence": "Zlib",
+   "notice": null
+  },
+  "NVIDIAGameWorks/test-toolkit-remix": {
+   "date": "2025-12-10",
+   "head": "7d04f44",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIAGameWorks/toolkit-remix": {
+   "date": "2026-12-18",
+   "head": "4427f46",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/BundleSDF": {
+   "date": "2025-07-10",
+   "head": "ffa67d4",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/Fast-FoundationStereo": {
+   "date": "2026-09-11",
+   "head": "476f424",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/FoundationPose": {
+   "date": "2026-04-29",
+   "head": "a1b694b",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/FoundationStereo": {
+   "date": "2025-12-18",
+   "head": "6e88068",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/GR00T-WholeBodyControl": {
+   "date": "2026-11-02",
+   "head": "1e1ec4f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/HMAR": {
+   "date": "2025-07-08",
+   "head": "595a9df",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/LongLive": {
+   "date": "2026-12-29",
+   "head": "53e5727",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/MambaVision": {
+   "date": "2026-03-11",
+   "head": "7860a50",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/PartPacker": {
+   "date": "2025-06-26",
+   "head": "178d6c9",
+   "licence": null,
+   "notice": null
+  },
+  "NVlabs/ProtoMotions": {
+   "date": "2026-12-01",
+   "head": "ad3be4d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/SPADE": {
+   "date": "2021-09-02",
+   "head": "fecacc9",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/Sana": {
+   "date": "2026-12-26",
+   "head": "e32b520",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/USDCraft": {
+   "date": "2027-01-01",
+   "head": "cf464f3",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/VILA": {
+   "date": "2026-03-12",
+   "head": "0f1426e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/VoxFormer": {
+   "date": "2023-12-07",
+   "head": "63da924",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/alpamayo": {
+   "date": "2026-09-09",
+   "head": "11a0e01",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/alpamayo-recipes": {
+   "date": "2026-12-29",
+   "head": "3676cab",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/alpamayo2": {
+   "date": "2026-10-06",
+   "head": "5977692",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/alpamayo2-edge-robotics": {
+   "date": "2026-12-18",
+   "head": "06ae903",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/curobo": {
+   "date": "2026-12-20",
+   "head": "6ff3042",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/edm": {
+   "date": "2024-03-16",
+   "head": "008a4e5",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/instant-ngp": {
+   "date": "2026-02-02",
+   "head": "abe236e",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/kda": {
+   "date": "2026-12-23",
+   "head": "0fdb470",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/neuralangelo": {
+   "date": "2023-10-02",
+   "head": "94390b6",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/nvdiffrast": {
+   "date": "2025-12-05",
+   "head": "253ac4f",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/nvdiffrec": {
+   "date": "2026-08-12",
+   "head": "abf3a34",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/sionna": {
+   "date": "2026-12-08",
+   "head": "4470fba",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/stylegan3": {
+   "date": "2023-04-26",
+   "head": "c233a91",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "NVlabs/tiny-cuda-nn": {
+   "date": "2026-09-29",
+   "head": "3daa6e5",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVlabs/vla0": {
+   "date": "2026-02-21",
+   "head": "b78db19",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "PixarAnimationStudios/OpenUSD": {
+   "date": "2026-12-24",
+   "head": "c906570",
+   "licence": "see its licence file",
+   "notice": null,
+   "released": "2026-10-21",
+   "version": "26.11"
+  },
+  "PixarAnimationStudios/OpenUSD-proposals": {
+   "date": "2026-12-11",
+   "head": "deeeb61",
+   "licence": null,
+   "notice": null
+  },
+  "google-deepmind/mujoco_warp": {
+   "date": "2026-12-21",
+   "head": "f2d09ae",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-16",
+   "version": "4.2.0"
+  },
+  "isaac-for-healthcare/i4h-asset-catalog": {
+   "date": "2026-09-02",
+   "head": "b835888",
+   "licence": "Apache-2.0",
+   "notice": "\ud83d\udca1 IMPORTANT NOTE: This repository has been archived"
+  },
+  "isaac-for-healthcare/i4h-sensor-simulation": {
+   "date": "2026-12-10",
+   "head": "25ed548",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "isaac-for-healthcare/i4h-workflows": {
+   "date": "2026-12-16",
+   "head": "4759a58",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "isaac-sim/IsaacAutomator": {
+   "date": "2027-01-01",
+   "head": "995684e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "isaac-sim/IsaacGymEnvs": {
+   "date": "2023-10-18",
+   "head": "aeed298",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "isaac-sim/IsaacLab": {
+   "date": "2027-01-01",
+   "head": "1d947f6",
+   "licence": "BSD-3-Clause",
+   "notice": null,
+   "released": "2026-12-19",
+   "version": "3.1.0"
+  },
+  "isaac-sim/IsaacLab-Arena": {
+   "date": "2026-12-22",
+   "head": "8c8778f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "isaac-sim/IsaacSim": {
+   "date": "2026-12-17",
+   "head": "ad7eb07",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-18",
+   "version": "6.3.0.0"
+  },
+  "isaac-sim/IsaacSim-ros_workspaces": {
+   "date": "2026-12-17",
+   "head": "ce31d7d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "isaac-sim/IsaacSimZMQ": {
+   "date": "2026-09-23",
+   "head": "11a07c9",
+   "licence": "MIT",
+   "notice": "This repository is archived and no longer maintained"
+  },
+  "isaac-sim/OmniIsaacGymEnvs": {
+   "date": "2024-06-06",
+   "head": "f8f91bc",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "isaac-sim/isaacsim-app-template": {
+   "date": "2025-10-21",
+   "head": "6c344c1",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "newton-physics/mujoco-usd-converter": {
+   "date": "2026-12-14",
+   "head": "3eec2d7",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-03",
+   "version": "0.11.0"
+  },
+  "newton-physics/newton": {
+   "date": "2026-12-30",
+   "head": "7b18fb9",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-10",
+   "version": "1.9.0"
+  },
+  "newton-physics/newton-actuators": {
+   "date": "2026-05-29",
+   "head": "134dacb",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "newton-physics/newton-assets": {
+   "date": "2026-12-14",
+   "head": "aec0b5b",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "newton-physics/newton-asv": {
+   "date": "2027-01-01",
+   "head": "14ced34",
+   "licence": null,
+   "notice": null
+  },
+  "newton-physics/newton-calibration": {
+   "date": "2026-12-23",
+   "head": "c77be83",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "newton-physics/newton-governance": {
+   "date": "2026-11-27",
+   "head": "5d6935b",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "newton-physics/newton-neural": {
+   "date": "2026-12-16",
+   "head": "0973e30",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "newton-physics/newton-usd-schemas": {
+   "date": "2026-12-18",
+   "head": "05d2e05",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-07",
+   "version": "0.9.0"
+  },
+  "newton-physics/urdf-usd-converter": {
+   "date": "2026-12-18",
+   "head": "1f9b86b",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-11-05",
+   "version": "0.4.0"
+  },
+  "nv-tlabs/3dgrut": {
+   "date": "2026-12-14",
+   "head": "30cd20e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/ArtiFixer": {
+   "date": "2026-12-02",
+   "head": "753543c",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/Difix3D": {
+   "date": "2025-06-27",
+   "head": "c76edc5",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "nv-tlabs/GEN3C": {
+   "date": "2026-06-15",
+   "head": "db2ffe1",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/GET3D": {
+   "date": "2024-09-27",
+   "head": "1ea45ce",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "nv-tlabs/LLaMA-Mesh": {
+   "date": "2025-03-28",
+   "head": "82a36bc",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "nv-tlabs/NKSR": {
+   "date": "2026-08-24",
+   "head": "e403368",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "nv-tlabs/TokenGS": {
+   "date": "2026-12-09",
+   "head": "6b18f0e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/XCube": {
+   "date": "2026-06-17",
+   "head": "8c4b837",
+   "licence": "non-commercial",
+   "notice": null
+  },
+  "nv-tlabs/ardy": {
+   "date": "2026-10-15",
+   "head": "e706e27",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/flexicubes": {
+   "date": "2025-04-04",
+   "head": "4cc7d6c",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/kimodo": {
+   "date": "2026-10-15",
+   "head": "e1c219c",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/lyra": {
+   "date": "2026-07-20",
+   "head": "9fffc9a",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/vipe": {
+   "date": "2026-12-11",
+   "head": "d3e4f09",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nv-tlabs/vomp": {
+   "date": "2026-10-13",
+   "head": "641a22d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-cosmos/cosmos-cookbook": {
+   "date": "2026-06-07",
+   "head": "d085736",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-cosmos/cosmos-predict2.5": {
+   "date": "2026-12-10",
+   "head": "102f032",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-cosmos/cosmos-reason2": {
+   "date": "2026-06-07",
+   "head": "a3b4a1d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-cosmos/cosmos-rl": {
+   "date": "2026-12-28",
+   "head": "33ebd6f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-cosmos/cosmos-transfer2.5": {
+   "date": "2026-06-07",
+   "head": "2ff49d0",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-holoscan/holohub": {
+   "date": "2026-12-16",
+   "head": "21fcbf6",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-holoscan/holoscan-sdk": {
+   "date": "2026-12-09",
+   "head": "c525b9f",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-04",
+   "version": "5.1.0"
+  },
+  "nvidia-holoscan/holoscan-sensor-bridge": {
+   "date": "2026-12-11",
+   "head": "16c6d10",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvidia-isaac/WBC-AGILE": {
+   "date": "2026-11-15",
+   "head": "862d135",
+   "licence": null,
+   "notice": null
+  },
+  "nvidia-isaac/cuVSLAM": {
+   "date": "2026-12-24",
+   "head": "c1f14f2",
+   "licence": "see its licence file",
+   "notice": null
+  },
+  "nvidia-isaac/nvblox": {
+   "date": "2026-10-23",
+   "head": "5bd2d73",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvpro-samples/nvpro_core2": {
+   "date": "2027-01-01",
+   "head": "8e77240",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvpro-samples/vk_gaussian_splatting": {
+   "date": "2026-11-26",
+   "head": "d925346",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvpro-samples/vk_gltf_renderer": {
+   "date": "2026-12-24",
+   "head": "7d31471",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "nvpro-samples/vk_lod_clusters": {
+   "date": "2026-12-04",
+   "head": "5da505b",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "openvdb/fvdb-core": {
+   "date": "2026-12-21",
+   "head": "e118665",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-02",
+   "version": "0.7.0"
+  },
+  "rapidsai/cudf": {
+   "date": "2026-12-31",
+   "head": "4084b7f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "rapidsai/cugraph": {
+   "date": "2026-12-14",
+   "head": "d8df103",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "rapidsai/cuml": {
+   "date": "2026-12-29",
+   "head": "d3dab2d",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "rapidsai/cuspatial": {
+   "date": "2025-07-28",
+   "head": "126ef13",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "rapidsai/cuvs": {
+   "date": "2026-12-22",
+   "head": "ae75e4e",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "rapidsai/raft": {
+   "date": "2026-12-18",
+   "head": "25f76a8",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "triton-inference-server/backend": {
+   "date": "2026-11-03",
+   "head": "c92e0b5",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "triton-inference-server/client": {
+   "date": "2026-12-22",
+   "head": "47c793c",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "triton-inference-server/dali_backend": {
+   "date": "2026-12-16",
+   "head": "01aad61",
+   "licence": "MIT",
+   "notice": null
+  },
+  "triton-inference-server/server": {
+   "date": "2026-12-22",
+   "head": "96069df",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "triton-inference-server/triton_cli": {
+   "date": "2026-12-09",
+   "head": "6c610e4",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  }
+ },
+ "scanned": "2027-01-01"
+}
