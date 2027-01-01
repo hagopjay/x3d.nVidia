@@ -1,0 +1,57 @@
+{
+ "panda-cell.usdc": {
+  "omniverse": {
+   "issues": {
+    "WARNING ZeroAreaFaceChecker": 1,
+    "WARNING ManifoldChecker": 9
+   },
+   "examples": {
+    "WARNING ZeroAreaFaceChecker": "The mesh contains zero area faces. @ SchemaBaseId(prim_id=PrimId(stage_id=StageId(root_layer=LayerId(identifier='panda-cell.usdc')), path=Sdf.Path('/World/fe",
+    "WARNING ManifoldChecker": "1 vertices are non-manifold. @ SchemaBaseId(prim_id=PrimId(stage_id=StageId(root_layer=LayerId(identifier='panda-cell.usdc')), path=Sdf.Path('/World/fe"
+   }
+  },
+  "openusd": {
+   "issues": {},
+   "examples": {},
+   "validators": 30
+  },
+  "counts": {
+   "bodies": 12,
+   "colliders": 13,
+   "joints": 11,
+   "articulations": 1
+  }
+ },
+ "robotics-lab-clipped.usdc": {
+  "omniverse": {
+   "issues": {
+    "WARNING ManifoldChecker": 10
+   },
+   "examples": {
+    "WARNING ManifoldChecker": "32 vertices are non-manifold. @ SchemaBaseId(prim_id=PrimId(stage_id=StageId(root_layer=LayerId(identifier='robotics-lab-clipped.usdc')), path=Sdf.Path("
+   }
+  },
+  "openusd": {
+   "issues": {},
+   "examples": {},
+   "validators": 30
+  },
+  "counts": {
+   "colliders": 110
+  }
+ },
+ "loomhall.usdc": {
+  "omniverse": {
+   "issues": {},
+   "examples": {}
+  },
+  "openusd": {
+   "issues": {},
+   "examples": {},
+   "validators": 30
+  },
+  "counts": {
+   "colliders": 799
+  }
+ }
+}

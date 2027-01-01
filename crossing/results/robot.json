@@ -1,0 +1,38 @@
+{
+ "mass_kg": 2.729547041724345e-07,
+ "joint_limits": 8.784849780951731e-08,
+ "mass_matrix": 4.156646054020996e-06,
+ "mass_matrix_largest": 3.0676223196417878,
+ "holding_torque_Nm": 2.7860142992608417e-05,
+ "link_place_mm": 0.0007364984603254635,
+ "hand_path_mm": 0.6375865727834051,
+ "hand_path_rms_mm": 0.46999595360753016,
+ "cube_place_mm": 0.3219233001194145,
+ "cube_top_m": 0.24009305238723755,
+ "base_force_N": 4.54609145229473,
+ "base_torque_Nm": 2.324100293490766,
+ "base_force_rms_N": 0.3601871965760531,
+ "base_torque_rms_Nm": 0.2302799289983394,
+ "base_torque_peak_Nm": 42.26718212090654,
+ "base_down_N": 166.59242714332206,
+ "pass": {
+  "mass_kg": true,
+  "mass_matrix": true,
+  "holding_torque_Nm": true,
+  "link_place_mm": true,
+  "hand_path_mm": true,
+  "cube_place_mm": true,
+  "base_force_rms_N": true,
+  "base_torque_rms_Nm": true
+ },
+ "limits": {
+  "mass_kg": 0.001,
+  "mass_matrix": 0.0001,
+  "holding_torque_Nm": 0.01,
+  "link_place_mm": 0.01,
+  "hand_path_mm": 1.0,
+  "cube_place_mm": 2.0,
+  "base_force_rms_N": 1.6,
+  "base_torque_rms_Nm": 0.42
+ }
+}

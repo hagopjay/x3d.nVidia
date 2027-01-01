@@ -1,0 +1,59 @@
+{
+ "print": {
+  "closed": true,
+  "one_piece": true,
+  "volume_cm3": 202.39700965598047,
+  "box_mm": [
+   110.0,
+   110.0,
+   55.0
+  ],
+  "overhang_area_mm2": 0.0,
+  "thinnest_wall_mm": 7.0
+ },
+ "cad_volume_cm3": 202.33807359635264,
+ "loads_N": {
+  "weight_on_a_lower_clip": 3337.362000000001,
+  "wind_on_each_clip": 3024.0,
+  "factors": "1.35 weight, 1.5 wind"
+ },
+ "tetrahedra": 35158,
+ "materials": {
+  "aluminium AlSi10Mg, laser melted": {
+   "grams": 540.2426565022615,
+   "limit": "yield 200 MPa, stress relieved (EOS data sheet), over 1.1",
+   "weight": {
+    "peak_stress_MPa": 38.38451189556467,
+    "strength_used": 0.21111481542560567,
+    "sag_mm": 0.07180782016227151,
+    "worst_move_mm": 0.09240952248862104,
+    "balance_error_N": 1.117427927965764e-09
+   },
+   "weight and wind": {
+    "peak_stress_MPa": 96.08915309406639,
+    "strength_used": 0.5284903420173652,
+    "sag_mm": 0.07984138980502824,
+    "worst_move_mm": 0.36362313920739464,
+    "balance_error_N": 2.261799636471551e-09
+   }
+  },
+  "nylon PA12, laser sintered": {
+   "grams": 188.174408444608,
+   "limit": "tensile 48 MPa, halved for safety, over 2.5 for years of creep",
+   "weight": {
+    "peak_stress_MPa": 37.41016603578742,
+    "strength_used": 3.896892295394523,
+    "sag_mm": 3.047894762456732,
+    "worst_move_mm": 3.9115627125836254,
+    "balance_error_N": 1.2001066806988092e-09
+   },
+   "weight and wind": {
+    "peak_stress_MPa": 93.17826098389733,
+    "strength_used": 9.706068852489304,
+    "sag_mm": 3.341751307458395,
+    "worst_move_mm": 15.114515431677969,
+    "balance_error_N": 1.3546923582907766e-09
+   }
+  }
+ }
+}

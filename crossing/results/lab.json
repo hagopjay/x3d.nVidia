@@ -1,0 +1,49 @@
+{
+ "elements": 62,
+ "weighed_against_the_files_own_volumes": 62,
+ "worst_weight_error": 0.000505238861114643,
+ "total_t": 447.25073878479003,
+ "ids_kept": 62,
+ "unsupported_by_contact": [
+  "Glass_panel_0_0",
+  "Glass_panel_0_1",
+  "Glass_panel_0_2",
+  "Glass_panel_1_0",
+  "Glass_panel_1_1",
+  "Glass_panel_1_2",
+  "Glass_panel_2_0",
+  "Glass_panel_2_1",
+  "Glass_panel_2_2",
+  "Glass_panel_3_0",
+  "Glass_panel_3_1",
+  "Glass_panel_3_2"
+ ],
+ "moved_in_omniverse": [
+  "Glass_panel_0_0",
+  "Glass_panel_0_1",
+  "Glass_panel_0_2",
+  "Glass_panel_1_0",
+  "Glass_panel_1_1",
+  "Glass_panel_1_2",
+  "Glass_panel_2_0",
+  "Glass_panel_2_1",
+  "Glass_panel_2_2",
+  "Glass_panel_3_0",
+  "Glass_panel_3_1",
+  "Glass_panel_3_2"
+ ],
+ "same": true,
+ "worst_shift_of_the_rest_mm": 0.0,
+ "roof": {
+  "declared_material": "Concrete C30/37",
+  "weight_t": 83.7883046875,
+  "beam": "GL28h 240 x 400 mm, 12 m, inner beam carries a quarter",
+  "bending_MPa": 49.380312292053226,
+  "characteristic_strength_MPa": 28.0,
+  "sag_mm": 293.9304303098405,
+  "span_over_sag": 40.82598724926322
+ },
+ "stair_t": {
+  "Mezzanine_stair": 20.543623046875
+ }
+}
