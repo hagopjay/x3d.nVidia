@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>X3D demo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="shared.css">
+</head><body>
+<main>
+<div class="stage"><x3d-canvas id="view" contextMenu="false" notifications="false" timings="false" splashScreen="false" update="auto"></x3d-canvas><div id="note" role="status">Loading the viewer</div></div>
+<div class="desk">
+<a class="back" href="../">All demos</a>
+<div class="head"><h1 id="title"></h1><p id="blurb"></p></div>
+<dl id="card" aria-live="polite" hidden></dl>
+<div class="row" id="scene" role="group" aria-label="Version" hidden><span>Version</span></div>
+<div class="row" id="look" role="group" aria-label="View" hidden><span>View</span></div>
+</div>
+<section class="band"><p id="about"></p><p class="foot"><span id="by"></span> <span id="credit"></span> <a id="proof">How it was checked</a>. <a id="file" download>Download the X3D file</a>. Shown with X_ITE 16.9.3 (MIT).</p></section>
+</main>
+<script src="x_ite/x_ite.min.js"></script>
+<script>{
+// shows any entry of demos.json that has no page of its own: view.html?d=ID
+const $=i=>document.getElementById(i),note=$('note'),root=new URL('../',location.href),repo='https://github.com/hagopjay/x3d.nVidia/blob/main/';
+let demo,cur,turn=0,view=0;
+const press=(box,i)=>$(box).querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+const keys=(box,names,fn)=>{$(box).querySelectorAll('button').forEach(b=>b.remove());$(box).hidden=names.length<2;names.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>fn(i);$(box).append(b)})};
+function camera({from,to}){ // an X3D Viewpoint at `from` looking at `to`, level
+  const n=v=>{const l=Math.hypot(...v);return v.map(c=>c/l)},x=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const z=n(from.map((c,i)=>c-to[i])),r=n(x([0,1,0],z)),u=x(z,r),a=Math.acos((r[0]+u[1]+z[2]-1)/2),k=n([u[2]-z[1],z[0]-r[2],r[1]-u[0]]);
+  return `<Viewpoint description="Overview" position="${from.join(' ')}" orientation="${[...k,a].map(c=>c.toFixed(5)).join(' ')}" centerOfRotation="${to.join(' ')}"/>`;
+}
+// building data: every labelled Shape gets a TouchSensor, and a click reads the label out
+function label(text){
+  const d=new DOMParser().parseFromString(text,'text/xml');let i=0;
+  for(const s of [...d.querySelectorAll('Shape')]){const m=s.querySelector(':scope > MetadataSet');if(!m)continue;
+    const g=d.createElement('Group'),t=d.createElement('TouchSensor');s.replaceWith(g);
+    const f=Object.fromEntries([...m.children].map(c=>[c.getAttribute('name'),c.getAttribute('value').replace(/^"|"$/g,'')]));
+    t.setAttribute('DEF','Part'+i++);t.setAttribute('description',f.Name||'');t.setAttribute('containerField','children');g.append(t,s);f.Kind=m.getAttribute('name');parts.push(f)}
+  return new XMLSerializer().serializeToString(d);
+}
+let parts=[];
+function show(f){$('card').replaceChildren(...[['Part',f.Name],['Kind',f.Kind.replace(/^Ifc/,'').replace(/([a-z])([A-Z])/g,'$1 $2').toLowerCase()],['Material',f.Material],['Density',f.Density&&f.Density+' kg per cubic metre']].filter(r=>r[1]).flatMap(r=>r.map((t,i)=>{const e=document.createElement(i?'dd':'dt');e.textContent=t;return e})))}
+async function open(i){
+  const me=++turn;cur=demo.scenes[i];press('scene',i);const url=new URL(cur.file,root).href;$('file').href=url;note.textContent='Loading';parts=[];
+  try{
+    if(!self.X3D)throw Error('the 3D viewer did not load');
+    const br=$('view').browser;
+    if(demo.parts||demo.camera){const r=await fetch(url);if(!r.ok)throw Error('file not found');let t=await r.text();if(demo.parts)t=label(t);if(demo.camera)t=t.replace(/<Scene[^>]*>/,m=>m+'<Background skyColor="0.055 0.065 0.08"/>'+camera(demo.camera));
+      if(me!==turn)return;const sc=await br.createX3DFromString(t);if(me!==turn)return;await br.replaceWorld(sc)}
+    else await br.loadURL(new X3D.MFString(url));
+    if(me!==turn)return;
+    parts.forEach((f,k)=>br.currentScene.getNamedNode('Part'+k).addFieldCallback('page','isActive',v=>v&&show(f)));
+    const vs=[];const walk=n=>{if(!n)return;if(n.getNodeTypeName()==='Viewpoint')vs.push(n);else if(n.children)for(const c of n.children)walk(c)};for(const n of br.currentScene.rootNodes)walk(n);
+    keys('look',vs.map((v,k)=>v.description||'View '+(k+1)),k=>{press('look',k);vs[k].set_bind=true});press('look',0);
+    if(demo.parts){$('card').hidden=false;const e=document.createElement('dt');e.textContent='Click any part of the building';$('card').replaceChildren(e)}
+    note.textContent='';
+  }catch(e){if(me===turn)note.textContent='Could not show this scene: '+(e?.message||e)}
+}
+(async()=>{try{
+  const r=await fetch('demos.json');if(!r.ok)throw Error('the list of demos did not load');const list=(await r.json()).demos;
+  demo=list.find(d=>d.id===new URLSearchParams(location.search).get('d'));if(!demo)throw Error('there is no demo by that name');
+  if(demo.page){location.replace(new URL(demo.page,root));return}
+  document.title=demo.title;$('title').textContent=demo.title;$('blurb').textContent=demo.blurb;$('about').textContent=demo.about||'';$('by').textContent=demo.by;$('credit').textContent=demo.credit||'';
+  if(demo.proof)$('proof').href=repo+demo.proof;
+  keys('scene',demo.scenes.map((s,i)=>s.title||'Scene '+(i+1)),open);open(0);
+}catch(e){$('title').textContent='Nothing to show';note.textContent='Sorry, '+e.message}})();
+}</script></body></html>

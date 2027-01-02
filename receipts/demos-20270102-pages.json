@@ -1,0 +1,59 @@
+{
+ "what": "every demo opened as GitHub Pages serves it",
+ "browser": "Chrome 159.0.8154.112, SwiftShader",
+ "pages": {
+  "wind": {
+   "errors": [],
+   "back_link": true,
+   "nodes": 37,
+   "scenes_opened": 1,
+   "ok": true
+  },
+  "objects": {
+   "errors": [],
+   "back_link": true,
+   "nodes": 16,
+   "scenes_opened": 1,
+   "ok": true
+  },
+  "radio": {
+   "errors": [],
+   "back_link": true,
+   "nodes": 21,
+   "scenes_opened": 1,
+   "ok": true
+  },
+  "building": {
+   "errors": [],
+   "back_link": true,
+   "nodes": 3,
+   "scenes_opened": 2,
+   "clicked_part": "Part Glass panel 3.2 Kind plate Material Glass, laminated Density 2500 kg per cubic metre",
+   "part_named": true,
+   "ok": true
+  },
+  "galaxy": {
+   "errors": [],
+   "back_link": true,
+   "nodes": 9,
+   "scenes_opened": 1,
+   "ok": true
+  },
+  "beads": {
+   "errors": [],
+   "back_link": true,
+   "nodes": 261,
+   "scenes_opened": 1,
+   "ok": true
+  },
+  "gallery": {
+   "errors": [],
+   "cards": 6,
+   "all_listed": true,
+   "links_work": true,
+   "pictures": true,
+   "ok": true
+  }
+ },
+ "ok": true
+}

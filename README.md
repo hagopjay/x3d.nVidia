@@ -6,6 +6,8 @@
 
 *`scenes/splat_galaxy.x3d`: 12,000 procedural Gaussians in an X3D 4.1 `GaussianSplats` node, slowly turned by a TimeSensor → OrientationInterpolator → ROUTE, drawn by X_ITE 16.8.1 (headless Chrome, llvmpipe) from its three Viewpoints. The same cloud ships as `.ply`, `.usda` and `.glb`.*
 
+**See it: [hagopjay.github.io/x3d.nVidia](https://hagopjay.github.io/x3d.nVidia/)**, every demo in your browser, nothing to install. To add one: [`demos/README.md`](demos/README.md).
+
 ## Start here
 | File | What |
 |---|---|

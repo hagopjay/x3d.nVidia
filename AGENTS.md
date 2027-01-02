@@ -36,4 +36,4 @@ This repo is the agentic home for **X3D × NVIDIA**. Several Claude sessions and
 Look it up in `ECOSYSTEM.md` first: many are retired. Run `python tools/ecosystem.py scan` monthly, and commit `state.json` and `ECOSYSTEM.md` together. Verdicts are edited by hand in `ecosystem/catalogue.tsv`. A new repository goes in the same change that first uses it.
 
 ## Definition of done for a quest
-A receipt in `receipts/`, a row updated in `ATLAS.md` (✅ with the receipt's name), the quest's status in `QUESTS.md`, and, where possible, a page or scene someone can open in a browser.
+A receipt in `receipts/`, a row updated in `ATLAS.md` (✅ with the receipt's name), the quest's status in `QUESTS.md`, and, where possible, a page or scene someone can open in a browser. A scene counts as open to people once it is in `demos/demos.json`, which puts it on the site (`demos/README.md`); `tests/test_demos.py` fails until it is.

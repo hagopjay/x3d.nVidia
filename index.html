@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>X3D meets NVIDIA: demos</title>
+<meta name="description" content="Wind, radio waves, robots, buildings and splats from NVIDIA's world, opened in a plain browser with X3D.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="demos/shared.css">
+<style>
+main{max-width:1400px;margin:auto;padding:44px max(4vw,16px) 64px;display:grid;gap:40px}
+header{display:grid;gap:12px}header h1{font-size:clamp(36px,5vw,64px)}header p{color:var(--soft);font-size:18px}
+.demo{display:grid;gap:14px;align-content:start;color:inherit;text-decoration:none}
+.demo img{display:block;width:100%;aspect-ratio:8/5;object-fit:cover;background:#0e1114;border-radius:4px}
+.demo h2{text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:3px;text-underline-offset:5px}
+.demo:hover h2,.demo:focus-visible h2{text-decoration-color:var(--red)}.demo:focus-visible{outline:3px solid var(--red);outline-offset:6px}
+.demo div{display:grid;gap:8px}.demo small{font-size:14px;color:var(--soft)}
+#first .demo{grid-template-columns:minmax(0,2.1fr) minmax(0,1fr);gap:32px;align-items:end}#first h2{font-size:clamp(28px,3.2vw,42px)}#first img{aspect-ratio:16/9}
+#rest{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:40px 28px}
+.next{border-top:1px solid var(--line);padding-top:28px;display:grid;gap:14px}.next ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}.next li span{color:var(--soft)}
+@media(max-width:820px){#first .demo{grid-template-columns:minmax(0,1fr);gap:14px}}
+</style></head><body>
+<main>
+<header><h1>X3D meets NVIDIA</h1><p>Turn them, click them, pull them apart. Every one is a real X3D scene running in your browser, with nothing to install.</p></header>
+<section id="first" aria-label="Newest demo"></section>
+<section id="rest" aria-label="More demos"><p id="note" style="position:static;color:inherit">Loading the demos</p></section>
+<section class="next"><h2>Coming next</h2><ul id="next"></ul></section>
+<p class="foot">The scenes, the tools that make them and the measurements behind them are in the <a href="https://github.com/hagopjay/x3d.nVidia">x3d.nVidia repository</a>. An independent project, not made or endorsed by NVIDIA. Shown with X_ITE 16.9.3 (MIT).</p>
+</main>
+<script>
+// the list is demos/demos.json: one entry there is one picture here, newest first
+fetch('demos/demos.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(list=>{
+  const el=(t,x)=>{const e=document.createElement(t);if(x)e.textContent=x;return e};
+  const card=(d,i)=>{const a=el('a');a.className='demo';a.href=d.page||'demos/view.html?d='+encodeURIComponent(d.id);
+    const p=el('img');p.src=d.picture;p.alt='';if(i>2)p.loading='lazy';const t=el('div');t.append(el('h2',d.title),el('p',d.blurb),el('small',d.by));a.append(p,t);return a};
+  const c=list.demos.map(card);document.getElementById('first').replaceChildren(c[0]);document.getElementById('rest').replaceChildren(...c.slice(1));
+  document.getElementById('next').replaceChildren(...list.next.map(n=>{const li=el('li');li.append(el('b',n.title+': '),el('span',n.text));return li}));
+}).catch(e=>{document.getElementById('note').textContent='The list of demos did not load ('+e.message+'). Try again in a moment.'});
+</script></body></html>
