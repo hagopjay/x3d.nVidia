@@ -1,0 +1,7 @@
+newton==1.9.0
+numpy==2.5.5
+omniverse-asset-validator==1.18.0
+scipy==1.18.1
+trimesh==5.2.6
+usd-core==26.11
+usd-validate==1.24.0

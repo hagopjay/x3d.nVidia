@@ -1,0 +1,716 @@
+{
+ "held_by_glass_only": {
+  "Music_feather_spine": {
+   "nearest_timber": "Warp_strand_24",
+   "gap_m": 0.26
+  }
+ },
+ "assumed": {
+  "wind_Pa": 1000.0,
+  "drag": {
+   "timber": 1.2,
+   "glass": 1.8
+  },
+  "timber": {
+   "E": 12600000000.0,
+   "G": 650000000.0,
+   "bend": 28000000.0,
+   "tension": 22300000.0,
+   "compression": 28000000.0
+  },
+  "k_mod": {
+   "weight": 0.6,
+   "wind": 0.9
+  },
+  "gamma_M": 1.25,
+  "load_factors": {
+   "weight": 1.35,
+   "wind": 1.5
+  },
+  "joints": "perfectly stiff"
+ },
+ "weight_t": {
+  "glass_and_solar": 69.82176844659949,
+  "copper_head": 34.099638546952185,
+  "timber": 17.09499040764927
+ },
+ "as_drawn": {
+  "nodes": 3571,
+  "beams": 3891,
+  "joints": 477,
+  "carried_t": 121.01639740120093,
+  "cases": {
+   "weight": {
+    "strength_used": 179.20824939814335,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      179.21
+     ],
+     [
+      "Warp_strand_14",
+      123.85
+     ],
+     [
+      "Weft_strand_24",
+      120.79
+     ],
+     [
+      "Weft_strand_15",
+      118.1
+     ],
+     [
+      "Warp_strand_03",
+      112.51
+     ],
+     [
+      "Weft_strand_10",
+      111.17
+     ]
+    ],
+    "members_over_100_percent": 81,
+    "sway_mm": 85235.55147934101,
+    "buckling_factor": 0.10160111112275937
+   },
+   "wind towards 0 degrees": {
+    "strength_used": 119.70624241523618,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      119.71
+     ],
+     [
+      "Warp_strand_14",
+      83.05
+     ],
+     [
+      "Weft_strand_24",
+      80.64
+     ],
+     [
+      "Weft_strand_10",
+      76.97
+     ],
+     [
+      "Warp_strand_24",
+      71.4
+     ],
+     [
+      "Weft_strand_15",
+      71.17
+     ]
+    ],
+    "members_over_100_percent": 81,
+    "sway_mm": 75303.05698115773,
+    "buckling_factor": 0.1074573224748957
+   },
+   "wind towards 45 degrees": {
+    "strength_used": 167.11651116092884,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      167.12
+     ],
+     [
+      "Warp_strand_03",
+      122.21
+     ],
+     [
+      "Branch_101",
+      120.13
+     ],
+     [
+      "Weft_strand_15",
+      115.0
+     ],
+     [
+      "Warp_strand_02",
+      111.28
+     ],
+     [
+      "Warp_strand_14",
+      108.68
+     ]
+    ],
+    "members_over_100_percent": 85,
+    "sway_mm": 102672.27330656449,
+    "buckling_factor": 0.12474708383941692
+   },
+   "wind towards 90 degrees": {
+    "strength_used": 193.47954673766696,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      193.48
+     ],
+     [
+      "Branch_101",
+      173.48
+     ],
+     [
+      "Warp_strand_03",
+      152.64
+     ],
+     [
+      "Warp_strand_02",
+      144.31
+     ],
+     [
+      "Weft_strand_15",
+      137.78
+     ],
+     [
+      "Weft_strand_11",
+      136.6
+     ]
+    ],
+    "members_over_100_percent": 85,
+    "sway_mm": 149611.2668572376,
+    "buckling_factor": 0.12843427225353204
+   },
+   "wind towards 135 degrees": {
+    "strength_used": 169.4677574580439,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      169.47
+     ],
+     [
+      "Branch_101",
+      140.0
+     ],
+     [
+      "Weft_strand_15",
+      124.64
+     ],
+     [
+      "Warp_strand_03",
+      124.31
+     ],
+     [
+      "Warp_strand_14",
+      112.24
+     ],
+     [
+      "Weft_strand_11",
+      107.13
+     ]
+    ],
+    "members_over_100_percent": 85,
+    "sway_mm": 113022.95866422834,
+    "buckling_factor": 0.11401437195559765
+   },
+   "wind towards 180 degrees": {
+    "strength_used": 119.30262024956251,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      119.3
+     ],
+     [
+      "Weft_strand_15",
+      86.61
+     ],
+     [
+      "Warp_strand_14",
+      82.08
+     ],
+     [
+      "Warp_strand_03",
+      81.18
+     ],
+     [
+      "Weft_strand_24",
+      80.42
+     ],
+     [
+      "Weft_strand_10",
+      71.26
+     ]
+    ],
+    "members_over_100_percent": 80,
+    "sway_mm": 95190.23817125754,
+    "buckling_factor": 0.09634835316053739
+   },
+   "wind towards 225 degrees": {
+    "strength_used": 107.07011846952372,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_03",
+      107.07
+     ],
+     [
+      "Warp_strand_23",
+      106.58
+     ],
+     [
+      "Weft_strand_15",
+      99.21
+     ],
+     [
+      "Weft_strand_12",
+      85.88
+     ],
+     [
+      "Warp_strand_14",
+      84.78
+     ],
+     [
+      "Weft_strand_24",
+      82.71
+     ]
+    ],
+    "members_over_100_percent": 84,
+    "sway_mm": 131107.7663222151,
+    "buckling_factor": 0.08563683556225891
+   },
+   "wind towards 270 degrees": {
+    "strength_used": 134.64878576406997,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      134.65
+     ],
+     [
+      "Branch_101",
+      123.64
+     ],
+     [
+      "Weft_strand_12",
+      117.31
+     ],
+     [
+      "Warp_strand_03",
+      116.28
+     ],
+     [
+      "Warp_strand_02",
+      113.03
+     ],
+     [
+      "Warp_strand_01",
+      113.0
+     ]
+    ],
+    "members_over_100_percent": 84,
+    "sway_mm": 139841.32606025643,
+    "buckling_factor": 0.08389778066753321
+   },
+   "wind towards 315 degrees": {
+    "strength_used": 110.46319843666251,
+    "with_second_order": null,
+    "first_to_fail": [
+     [
+      "Warp_strand_23",
+      110.46
+     ],
+     [
+      "Warp_strand_03",
+      97.7
+     ],
+     [
+      "Weft_strand_15",
+      95.42
+     ],
+     [
+      "Weft_strand_12",
+      93.65
+     ],
+     [
+      "Warp_strand_01",
+      90.17
+     ],
+     [
+      "Branch_101",
+      89.69
+     ]
+    ],
+    "members_over_100_percent": 83,
+    "sway_mm": 115718.46865062532,
+    "buckling_factor": 0.0915268840720057
+   }
+  },
+  "wind_directions": "0 is sideways, 90 blows from the head to the tail, 270 from the tail to the head",
+  "sway_under_own_weight_mm": 63137.44553145691,
+  "where": "Maths_feather_spine",
+  "buckling_factor_own_weight": 0.1371614999354172,
+  "periods_s": [
+   18.00919798866765,
+   17.154157063126252,
+   11.735485642843187
+  ],
+  "opensees": {
+   "worst_displacement_difference_mm": 3.0126166450372693e-05,
+   "worst_period_difference": 3.853422025912323e-10
+  }
+ },
+ "changed": {
+  "nodes": 3816,
+  "beams": 4165,
+  "joints": 653,
+  "carried_t": 83.79560888322666,
+  "cases": {
+   "weight": {
+    "strength_used": 0.6543608246308645,
+    "with_second_order": 0.6632790955177998,
+    "first_to_fail": [
+     [
+      "Neck_strut",
+      0.65
+     ],
+     [
+      "Weft_strand_01",
+      0.45
+     ],
+     [
+      "Warp_strand_13",
+      0.43
+     ],
+     [
+      "Warp_strand_14",
+      0.4
+     ],
+     [
+      "Weft_strand_24",
+      0.39
+     ],
+     [
+      "Ring_beam_5",
+      0.38
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 18.43861142256801,
+    "buckling_factor": 74.37305997168804
+   },
+   "wind towards 0 degrees": {
+    "strength_used": 0.5217611006813739,
+    "with_second_order": 0.6003937623243877,
+    "first_to_fail": [
+     [
+      "Branch_012",
+      0.52
+     ],
+     [
+      "Neck_strut",
+      0.5
+     ],
+     [
+      "Branch_041",
+      0.47
+     ],
+     [
+      "Branch_113",
+      0.47
+     ],
+     [
+      "Branch_042",
+      0.46
+     ],
+     [
+      "Branch_028",
+      0.41
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 35.816246266571504,
+    "buckling_factor": 7.635424641354879
+   },
+   "wind towards 45 degrees": {
+    "strength_used": 0.5741757398322779,
+    "with_second_order": 0.6418464494433263,
+    "first_to_fail": [
+     [
+      "Game_development_feather_spine",
+      0.57
+     ],
+     [
+      "Physics_feather_spine",
+      0.57
+     ],
+     [
+      "Gameplay_feather_spine",
+      0.56
+     ],
+     [
+      "Music_feather_spine",
+      0.55
+     ],
+     [
+      "STEM_feather_spine",
+      0.54
+     ],
+     [
+      "Data_intensity_feather_spine",
+      0.53
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 94.21969980687791,
+    "buckling_factor": 9.484848808775224
+   },
+   "wind towards 90 degrees": {
+    "strength_used": 0.7790324570366743,
+    "with_second_order": 0.8807153842865284,
+    "first_to_fail": [
+     [
+      "Physics_feather_spine",
+      0.78
+     ],
+     [
+      "Game_development_feather_spine",
+      0.78
+     ],
+     [
+      "Music_feather_spine",
+      0.76
+     ],
+     [
+      "Gameplay_feather_spine",
+      0.76
+     ],
+     [
+      "Data_intensity_feather_spine",
+      0.73
+     ],
+     [
+      "STEM_feather_spine",
+      0.73
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 124.90213765275062,
+    "buckling_factor": 8.661388967711808
+   },
+   "wind towards 135 degrees": {
+    "strength_used": 0.5743121804775081,
+    "with_second_order": 0.6471951438723271,
+    "first_to_fail": [
+     [
+      "Physics_feather_spine",
+      0.57
+     ],
+     [
+      "Game_development_feather_spine",
+      0.57
+     ],
+     [
+      "Branch_113",
+      0.56
+     ],
+     [
+      "Music_feather_spine",
+      0.56
+     ],
+     [
+      "Gameplay_feather_spine",
+      0.55
+     ],
+     [
+      "Data_intensity_feather_spine",
+      0.54
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 91.74261591321432,
+    "buckling_factor": 8.879923561372834
+   },
+   "wind towards 180 degrees": {
+    "strength_used": 0.5072237811511267,
+    "with_second_order": 0.582070489982117,
+    "first_to_fail": [
+     [
+      "Branch_012",
+      0.51
+     ],
+     [
+      "Neck_strut",
+      0.46
+     ],
+     [
+      "Branch_028",
+      0.43
+     ],
+     [
+      "Branch_023",
+      0.41
+     ],
+     [
+      "Branch_061",
+      0.41
+     ],
+     [
+      "Branch_003",
+      0.4
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 36.386564353411195,
+    "buckling_factor": 7.776834801066237
+   },
+   "wind towards 225 degrees": {
+    "strength_used": 0.7594238852489228,
+    "with_second_order": 0.829696464599634,
+    "first_to_fail": [
+     [
+      "Weft_strand_16",
+      0.76
+     ],
+     [
+      "Fan_arch",
+      0.72
+     ],
+     [
+      "Ring_beam_4",
+      0.71
+     ],
+     [
+      "Ring_beam_7",
+      0.63
+     ],
+     [
+      "Neck_strut",
+      0.63
+     ],
+     [
+      "Ring_beam_5",
+      0.61
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 87.50556717227212,
+    "buckling_factor": 11.806830946945128
+   },
+   "wind towards 270 degrees": {
+    "strength_used": 0.9524970162977117,
+    "with_second_order": 0.9685462154646834,
+    "first_to_fail": [
+     [
+      "Weft_strand_16",
+      0.95
+     ],
+     [
+      "Fan_arch",
+      0.85
+     ],
+     [
+      "Warp_strand_22",
+      0.83
+     ],
+     [
+      "Ring_beam_4",
+      0.8
+     ],
+     [
+      "Ring_beam_7",
+      0.79
+     ],
+     [
+      "Ring_beam_5",
+      0.79
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 111.89396688140448,
+    "buckling_factor": 60.348569756545196
+   },
+   "wind towards 315 degrees": {
+    "strength_used": 0.7439529715119068,
+    "with_second_order": 0.8197385708723816,
+    "first_to_fail": [
+     [
+      "Branch_113",
+      0.74
+     ],
+     [
+      "Branch_042",
+      0.74
+     ],
+     [
+      "Fan_arch",
+      0.73
+     ],
+     [
+      "Weft_strand_24",
+      0.71
+     ],
+     [
+      "Weft_strand_16",
+      0.71
+     ],
+     [
+      "Warp_strand_23",
+      0.67
+     ]
+    ],
+    "members_over_100_percent": 0,
+    "sway_mm": 86.43908939732002,
+    "buckling_factor": 10.816547969400991
+   }
+  },
+  "wind_directions": "0 is sideways, 90 blows from the head to the tail, 270 from the tail to the head",
+  "sway_under_own_weight_mm": 13.658230683393917,
+  "where": "Neck",
+  "buckling_factor_own_weight": 100.40363096179976,
+  "periods_s": [
+   0.3107554341829009,
+   0.2546636536984686,
+   0.2490774007105609
+  ],
+  "opensees": {
+   "worst_displacement_difference_mm": 5.059735182916247e-10,
+   "worst_period_difference": 4.193534408614141e-12
+  },
+  "sizes": {
+   "strand": 2.2,
+   "Ring_beam": 1.6,
+   "spine": 2.2,
+   "Branch": 1.2,
+   "Leg": 1.6
+  },
+  "added": {
+   "Cup": {
+    "count": 12,
+    "diameter_mm": 360,
+    "length_m": 71.7
+   },
+   "Root_arch": {
+    "count": 1,
+    "diameter_mm": 340,
+    "length_m": 7.0
+   },
+   "Fan_arch": {
+    "count": 1,
+    "diameter_mm": 340,
+    "length_m": 24.7
+   },
+   "Prop": {
+    "count": 12,
+    "diameter_mm": 400,
+    "length_m": 185.2
+   },
+   "Fan_brace": {
+    "count": 10,
+    "diameter_mm": 400,
+    "length_m": 163.1
+   },
+   "Neck_strut": {
+    "count": 1,
+    "diameter_mm": 400,
+    "length_m": 7.7
+   }
+  },
+  "weight_t": {
+   "timber": 70.01971448514638,
+   "skins": 13.775894398080316
+  }
+ }
+}

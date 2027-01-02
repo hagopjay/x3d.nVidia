@@ -1,0 +1,56 @@
+{
+ "light": {
+  "tube_mm": [
+   80.0,
+   3.0
+  ],
+  "gusset_mm": 0.0,
+  "kg": 17.167583199536974,
+  "tetrahedra": 12121,
+  "unknowns": 73167,
+  "miss_max_mm": 0.21509733138019366,
+  "miss_at_pick_mm": 0.1521795888308765,
+  "miss_at_place_mm": 0.1380076623680296,
+  "stress_MPa": 3.3983335525729017,
+  "first_ring_Hz": 21.17440435137565,
+  "tilt_per_Nm_urad": 5.048863663254956,
+  "column_only_urad": 2.999454474217499,
+  "asymmetry": 6.091859154044978e-11
+ },
+ "light_gussets": {
+  "tube_mm": [
+   80.0,
+   3.0
+  ],
+  "gusset_mm": 90.0,
+  "kg": 18.18494288635792,
+  "tetrahedra": 13386,
+  "unknowns": 80592,
+  "miss_max_mm": 0.18165753171692475,
+  "miss_at_pick_mm": 0.12904793918052462,
+  "miss_at_place_mm": 0.11674540667637566,
+  "stress_MPa": 2.969881513738968,
+  "first_ring_Hz": 23.53083991201714,
+  "tilt_per_Nm_urad": 4.386531699147835,
+  "column_only_urad": 2.999454474217499,
+  "asymmetry": 3.942091345368875e-11
+ },
+ "sturdy": {
+  "tube_mm": [
+   150.0,
+   6.0
+  ],
+  "gusset_mm": 0.0,
+  "kg": 28.61627439953698,
+  "tetrahedra": 16315,
+  "unknowns": 97854,
+  "miss_max_mm": 0.029735310551663594,
+  "miss_at_pick_mm": 0.020760687991450196,
+  "miss_at_place_mm": 0.019020447844386074,
+  "stress_MPa": 1.559633845322175,
+  "first_ring_Hz": 54.22883695144227,
+  "tilt_per_Nm_urad": 0.6434554674075752,
+  "column_only_urad": 0.22924632976626017,
+  "asymmetry": 6.39183444317741e-12
+ }
+}
