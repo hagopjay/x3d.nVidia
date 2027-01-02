@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>A car in the wind</title>
+<meta name="description" content="A sports car in five shapes in a 3D wind tunnel you can turn round: pressure, moving air, a slice to drag, and the wake.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="../shared.css"></head><body>
+<main>
+<div class="stage"><x3d-canvas id="view" contextMenu="false" notifications="false" timings="false" splashScreen="false" update="auto"></x3d-canvas><div id="note" role="status">Loading the viewer</div></div>
+<div class="desk">
+<a class="back" href="../../">All demos</a>
+<div class="head"><h1>A car in the wind</h1><p id="lead"></p></div>
+<div class="row" id="scene" role="group" aria-label="Scene"><span>Show</span></div>
+<div class="row" id="shape" role="group" aria-label="Car shape"><span>Shape</span></div>
+<div class="row" id="layer" role="group" aria-label="Layers"><span>Layers</span></div>
+<div class="row" id="look" role="group" aria-label="View"><span>View</span></div>
+</div>
+<section class="band">
+<h2>What each change does</h2>
+<p>Every shape went through the same wind twice, on a fine grid and on a coarser one. A difference counts only when both runs agree and it is well clear of the noise.</p>
+<div class="wide"><table>
+<thead><tr><th>Against the road car</th><th>Drag, 4 cm grid</th><th>Drag, 5 cm grid</th><th>What it shows</th></tr></thead>
+<tbody>
+<tr><td>Air brake</td><td>+21%</td><td>+21%</td><td>Settled. Tipping the wing up adds a fifth to the drag and a lot of downforce.</td></tr>
+<tr><td>No wing</td><td>−12%</td><td>−11%</td><td>Settled. The wing costs about a tenth of the drag, and without it the car loses downforce.</td></tr>
+<tr><td>Open top</td><td>+6%</td><td>+2%</td><td>Too close to call. Both runs say more drag, but the coarse one is within its noise.</td></tr>
+<tr><td>Long tail</td><td>−2%</td><td>−2%</td><td>Too close to call. Both runs say a little less, but not clear of the noise.</td></tr>
+</tbody></table></div>
+<h2>How far to trust it</h2>
+<p>Trust the comparison, not the absolute figure. A test shape whose drag was measured in a real tunnel, the Ahmed body, comes out about 1.7 times too high here, because its smooth nose is built from 4 cm steps. It also misses a small change at that body's rear which a real tunnel sees, so the long tail may do more than this shows. The wheels do not turn.</p>
+<p>Away from the car, where air should lose no energy, it keeps it to within about 1%. And 1.3 million pressures and speeds were read back out of the finished X3D file: every one matches the solver within the limit worked out beforehand.</p>
+<p class="foot">The Gobbler GT was modelled in Blender. The air was computed with our own lattice-Boltzmann solver on four processor cores, no graphics card. Shown with X_ITE 16.9.3 (MIT).</p>
+</section>
+</main>
+<script src="../x_ite/x_ite.min.js"></script>
+<script>{
+const $=i=>document.getElementById(i),note=$('note');
+const scenes=[
+ {k:'tunnel',mb:8,t:'Wind tunnel',n:'Tunnel',p:'Colour on the car is air pressure: red pushes, blue pulls. The moving dashes are air at its true relative speed. Turn on the slice and drag its yellow handle through the flow.',v:[['V0','Three-quarter'],['V1','Side'],['V2','Behind'],['V3','Above'],['V4','Nose']]},
+ {k:'forces',mb:5,t:'Where the drag comes from',n:'Forces',p:'Each arrow is the air pushing on, or pulling at, one spot of the skin. The curtain above the car adds the drag up from nose to tail: where it climbs the shape is costing you, where it falls the air gives some back. Thin lines are the other shapes.',v:[['V0','Three-quarter'],['V1','Side'],['V2','Nose'],['V3','Tail']]},
+ {k:'wake',mb:9,t:'The wake',n:'Wake',p:'Live swirls show the spinning air behind the road car, moment by moment. Pick a shape to see the whole region where the averaged air has lost half its energy: a bigger one usually means more drag.',v:[['V0','From behind'],['V1','Side'],['V2','Above'],['V3','In the wake']]},
+ {k:'volume',mb:4,t:'The wake as a cloud',n:'Volume',p:'The same lost energy drawn as a cloud you can see into. This is the heaviest scene here: on a weak graphics card it will be slow.',v:[['V0','From behind'],['V1','Side'],['V2','Above']]}];
+const shapes=['Road car','Open top','No wing','Air brake','Long tail'],layers=['Pressure','Moving air','Slice'];
+let cur=scenes.find(s=>'#'+s.k===location.hash)||scenes[0],shape=0,live=true,on=[true,true,false],view='V0',turn=0,ready=false;
+const add=(box,id,text,fn)=>{const b=document.createElement('button');b.id=id;b.textContent=text;b.onclick=fn;$(box).append(b);return b};
+scenes.forEach(s=>add('scene','c-'+s.k,s.t,()=>open(s)));
+shapes.forEach((t,i)=>add('shape','s-'+i,t,()=>{shape=i;live=false;send()}));
+add('shape','s-live','Live swirls',()=>{live=true;send()});
+layers.forEach((t,i)=>add('layer','l-'+i,t,()=>{on[i]=!on[i];send()}));
+const node=n=>$('view').browser.currentScene.getNamedNode(n);
+function marks(){
+  for(const s of scenes)$('c-'+s.k).setAttribute('aria-pressed',s===cur);
+  const w=cur.k==='wake';$('s-live').hidden=!w;$('layer').hidden=cur.k!=='tunnel';
+  shapes.forEach((t,i)=>$('s-'+i).setAttribute('aria-pressed',shape===i&&!(w&&live)));$('s-live').setAttribute('aria-pressed',live);
+  on.forEach((v,i)=>$('l-'+i).setAttribute('aria-pressed',v));
+  for(const b of $('look').querySelectorAll('button'))b.setAttribute('aria-pressed',b.dataset.v===view);
+}
+function send(){marks();if(!ready)return;
+  const n=node(cur.n);
+  if(cur.k==='wake'&&live)n.set_live=true;else n.set_shape=shape;
+  if(cur.k==='tunnel')n.set_show=new X3D.MFBool(...on);
+}
+function look(v){view=v;marks();if(ready)node(v).set_bind=true}
+async function open(s){
+  const me=++turn;cur=s;ready=false;view='V0';live=true;$('lead').textContent=s.p;
+  for(const b of [...$('look').querySelectorAll('button')])b.remove();
+  for(const [v,t] of s.v)add('look','v-'+v,t,()=>look(v)).dataset.v=v;
+  marks();note.textContent='Loading '+s.t.toLowerCase()+', '+s.mb+' MB';
+  try{
+    if(!self.X3D)throw Error('the 3D viewer did not load');
+    const br=$('view').browser,r=await fetch('../../scenes/nvidia/wind-'+s.k+'.x3d');if(!r.ok)throw Error('file not found');const x=await r.text();if(me!==turn)return;
+    const sc=await br.createX3DFromString(x);if(me!==turn)return;await br.replaceWorld(sc);if(me!==turn)return;
+    ready=true;send();note.textContent='';
+    if(matchMedia('(prefers-reduced-motion:reduce)').matches)for(const c of ['Blow','Clock'])try{node(c).enabled=false}catch{}
+  }catch(e){if(me===turn)note.textContent='Could not show this scene: '+(e?.message||e)}
+}
+// clicks on the keys inside the 3D scene keep the page's own keys in step
+setInterval(()=>{if(!ready)return;try{
+  const at={tunnel:'Numbers',forces:'CarShape',volume:'CarShape'}[cur.k];
+  if(at){const i=node(at).whichChoice;if(i>=0&&i!==shape){shape=i;marks()}}
+  else{const i=node('Words').whichChoice;if((i===0)!==live||(i>0&&i-1!==shape)){live=i===0;if(i>0)shape=i-1;marks()}}
+  if(cur.k==='tunnel'){const s=[node('BodyLook').whichChoice===0,node('Streams').whichChoice>=0,node('Slices').whichChoice>=0];if(s.some((v,i)=>v!==on[i])){on=s;marks()}}
+}catch{}},250);
+open(cur);
+}</script></body></html>

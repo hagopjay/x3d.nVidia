@@ -1,0 +1,94 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "loom.acoustic.ir/1",
+ "title": "Impulse response used by an X3D Convolver",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "fs",
+  "channels",
+  "length",
+  "method",
+  "normalize",
+  "embedding",
+  "sha256"
+ ],
+ "properties": {
+  "schema": {
+   "const": "loom.acoustic.ir/1"
+  },
+  "id": {
+   "type": "string"
+  },
+  "fs": {
+   "type": "integer",
+   "minimum": 8000
+  },
+  "channels": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "length": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "method": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "synthetic",
+      "ism",
+      "measured",
+      "geometric"
+     ]
+    },
+    "params": {
+     "type": "object"
+    }
+   }
+  },
+  "t60": {
+   "type": "object",
+   "properties": {
+    "estimator": {
+     "type": "string"
+    },
+    "t60_s": {
+     "type": "number"
+    },
+    "dynamic_range_db": {
+     "type": "number"
+    }
+   }
+  },
+  "normalize": {
+   "type": "boolean"
+  },
+  "embedding": {
+   "type": "object",
+   "required": [
+    "mode"
+   ],
+   "properties": {
+    "mode": {
+     "enum": [
+      "inline_mffloat",
+      "wav"
+     ]
+    },
+    "digits": {
+     "type": "integer"
+    }
+   }
+  },
+  "sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  }
+ }
+}

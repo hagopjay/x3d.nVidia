@@ -1,0 +1,36 @@
+{
+ "demos": [
+  {"id": "wind", "title": "A car in the wind", "blurb": "Five shapes of one car in a wind tunnel. Drag a slice through the air, see where the drag comes from, walk into the wake.",
+   "by": "Our own wind solver. NVIDIA's DoMINO is next, on the same five shapes.", "page": "demos/wind/", "picture": "demos/pictures/wind.jpg",
+   "scenes": [{"file": "scenes/nvidia/wind-tunnel.x3d"}, {"file": "scenes/nvidia/wind-forces.x3d"}, {"file": "scenes/nvidia/wind-wake.x3d"}, {"file": "scenes/nvidia/wind-volume.x3d"}]},
+  {"id": "objects", "title": "Robots and machines to take hold of", "blurb": "A robot arm, a gripper, an oven, a crane and five more. Pull a door, a knob or a joint.",
+   "by": "NVIDIA's USDCraft and Newton examples, turned from OpenUSD into X3D.", "page": "demos/objects/", "picture": "demos/pictures/objects.jpg",
+   "scenes": [{"file": "scenes/nvidia/so101.x3d"}, {"file": "scenes/nvidia/robotiq.x3d"}, {"file": "scenes/nvidia/chest.x3d"}, {"file": "scenes/nvidia/appliance.x3d"}, {"file": "scenes/nvidia/mixer.x3d"}, {"file": "scenes/nvidia/midi.x3d"}, {"file": "scenes/nvidia/drawer.x3d"}, {"file": "scenes/nvidia/telescope.x3d"}, {"file": "scenes/nvidia/crane.x3d"}]},
+  {"id": "radio", "title": "Where the signal reaches", "blurb": "Six places to put an antenna in one street. Click a numbered pin to see its coverage.",
+   "by": "Worked out by NVIDIA Sionna RT.", "picture": "demos/pictures/radio.jpg",
+   "about": "Each coloured square is how well a 3.5 GHz signal reaches that patch of ground: red is strong, blue is weak, grey is none. It is a simulation, not a site survey. Read back out of the file, every square matches Sionna's number to within 0.03 dB.",
+   "proof": "receipts/rf-20270102-canyon.json", "credit": "Maps: NVIDIA Sionna RT 2.2.1 and its street canyon scene, Apache-2.0.",
+   "scenes": [{"file": "scenes/nvidia/radio-street-canyon.x3d"}]},
+  {"id": "building", "title": "A building that knows its parts", "blurb": "Click a beam, a wall or a pane of glass and it tells you what it is made of.",
+   "by": "Dropped into NVIDIA Omniverse's physics engine to see what holds.", "picture": "demos/pictures/building.jpg",
+   "about": "A robotics lab from a building file (IFC), with every part still carrying its name, material and density. In NVIDIA's physics engine, with gravity on, 12 glass panels fell, because 30 mm of air separates them from the columns. The second version adds 48 printed clips, and nothing falls.",
+   "proof": "crossing/README.md", "parts": true, "camera": {"from": [15, 9, 17], "to": [0, 1.5, 0]},
+   "scenes": [{"file": "crossing/scenes/robotics-lab.x3d", "title": "As drawn"}, {"file": "crossing/scenes/robotics-lab-clipped.x3d", "title": "With the clips"}]},
+  {"id": "galaxy", "title": "A galaxy of splats", "blurb": "12,000 soft points of light, the same kind of picture a 3D scan makes, slowly turning.",
+   "by": "Written as X3D and as OpenUSD; our writer and NVIDIA's agree to rounding.", "picture": "demos/pictures/galaxy.jpg",
+   "about": "Gaussian splats are how tools such as NVIDIA's 3DGRUT store a scanned place. This cloud went through four file formats and back with nothing lost beyond rounding. Here it is an X3D 4.1 GaussianSplats node.",
+   "proof": "receipts/rosetta-20261126-amethyst-llvmpipe.json", "scenes": [{"file": "scenes/splat_galaxy.x3d"}]},
+  {"id": "beads", "title": "A bead machine with real physics", "blurb": "240 glass beads find their own way down through the pins, worked out live as you watch.",
+   "by": "Passes NVIDIA's SimReady check for robot props.", "picture": "demos/pictures/beads.jpg",
+   "about": "Nothing here is recorded. The weights, bounce and friction are in the X3D file, and your browser works out every collision. The same file passes NVIDIA's own validator for simulation-ready props.",
+   "proof": "q12/real-assets/README.md", "scenes": [{"file": "q12/real-assets/upgraded/demos/galton-board.x3d"}]}
+ ],
+ "next": [
+  {"title": "Humanoid motion", "text": "a robot performing what NVIDIA's motion models plan"},
+  {"title": "DoMINO on the car", "text": "NVIDIA's AI wind model against our solver, on a rented graphics card"},
+  {"title": "A building you can hear", "text": "click between a dry room and its echo"},
+  {"title": "A scanned room with solid floors", "text": "a splat scan a robot can train in"},
+  {"title": "A storm over real ground", "text": "an Earth-2 forecast moving across terrain"}
+ ],
+ "not_shown": {"scenes/trellis_input_rocket.x3d": "the source of a test picture, not a demo"}
+}

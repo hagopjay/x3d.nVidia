@@ -6,11 +6,16 @@
 
 *`scenes/splat_galaxy.x3d`: 12,000 procedural Gaussians in an X3D 4.1 `GaussianSplats` node, slowly turned by a TimeSensor → OrientationInterpolator → ROUTE, drawn by X_ITE 16.8.1 (headless Chrome, llvmpipe) from its three Viewpoints. The same cloud ships as `.ply`, `.usda` and `.glb`.*
 
+**See it: [hagopjay.github.io/x3d.nVidia](https://hagopjay.github.io/x3d.nVidia/)**, every demo in your browser, nothing to install. To add one: [`demos/README.md`](demos/README.md).
+
 ## Start here
 | File | What |
 |---|---|
 | [`ATLAS.md`](ATLAS.md) | **The map.** Every NVIDIA surface × X3D touchpoint, each marked ✅ measured / 🔎 read / ⏳ not run |
 | [`STRATEGY.md`](STRATEGY.md) | **The plan.** Where USD is thin and X3D is not, the five moves (SimReady before export, behaviour, robots, ML beyond tokens, the web), the scoreboard |
+| [`docs/USD-TO-X3D.md`](docs/USD-TO-X3D.md) | **NVIDIA's robots and machines, draggable in a page.** USD joints to X3D sensors, judged by Newton; scenes in [`scenes/nvidia/`](scenes/nvidia/README.md) |
+| [`tracks/`](tracks/README.md) | **NVIDIA science and simulation in X3D.** Eight tracks with one shared contract; radio coverage and sound have results. What waits for a graphics card: [`docs/GPU-RUNLIST.md`](docs/GPU-RUNLIST.md) |
+| [`ECOSYSTEM.md`](ECOSYSTEM.md) | **NVIDIA's repositories**, each with a verdict for X3D; refreshed by `python tools/ecosystem.py scan`. Reading: [`docs/NVIDIA-ECOSYSTEM.md`](docs/NVIDIA-ECOSYSTEM.md) |
 | [`QUESTS.md`](QUESTS.md) | Ranked, claimable projects that make X3D's case on NVIDIA tech |
 | [`q12/`](q12/README.md) | **Q12 run 2.** X3D → Blender 5.3 → USD, judged by OpenUSD, the Omniverse Asset Validator and SimReady (executed), joined with x3d_mcp on 141 real files |
 | [`crossing/`](crossing/README.md) | **Q18.** X3D → Blender → Omniverse with physics, joints, motors and IFC data kept: a robot, a building and a structure, each checked by an independent solver. Includes the Blender add-on and a printable part |
@@ -24,7 +29,8 @@ One trained 3DGS cloud through **four standards** — `.ply` → **X3D 4.1** `Ga
 
 ```bash
 pip install -e ".[dev]"            # numpy; usd-core>=26.3 for USD
-pytest -q                           # 26 tests, offline
+pytest -q                           # offline
+x3dnv-usd2x3d robot.usd robot.x3d --demo   # joints become drag sensors
 x3dnv-splats cloud.ply out.x3d out.usda out.glb --max-splats 20000
 x3dnv-probe --out receipts/         # needs NVIDIA_API_KEY (see AGENTS.md)
 ```

@@ -1,0 +1,68 @@
+{
+ "tool": "tools/gsplat_vs_nvidia.py",
+ "usd": "0.26.11",
+ "theirs": "usd-convert-gsplat 0.2.1",
+ "ours": "splat_galaxy.usda",
+ "same_type": true,
+ "applied_schemas": [
+  [
+   "ParticleFieldPositionAttributeAPI",
+   "ParticleFieldPositionBaseAPI",
+   "ParticleFieldOrientationAttributeAPI",
+   "ParticleFieldScaleAttributeAPI",
+   "ParticleFieldOpacityAttributeAPI",
+   "ParticleFieldKernelGaussianEllipsoidAPI",
+   "ParticleFieldKernelBaseAPI",
+   "ParticleFieldSphericalHarmonicsAttributeAPI",
+   "ParticleFieldRadianceBaseAPI"
+  ],
+  [
+   "ParticleFieldPositionAttributeAPI",
+   "ParticleFieldPositionBaseAPI",
+   "ParticleFieldOrientationAttributeAPI",
+   "ParticleFieldScaleAttributeAPI",
+   "ParticleFieldOpacityAttributeAPI",
+   "ParticleFieldKernelGaussianEllipsoidAPI",
+   "ParticleFieldKernelBaseAPI",
+   "ParticleFieldSphericalHarmonicsAttributeAPI",
+   "ParticleFieldRadianceBaseAPI"
+  ]
+ ],
+ "up_axis": [
+  "Y",
+  "Y"
+ ],
+ "attributes_in_both": {
+  "extent": {
+   "max_abs_difference": 0.177046537399292
+  },
+  "opacities": {
+   "max_abs_difference": 1.4901161193847656e-08
+  },
+  "orientations": {
+   "max_abs_difference": 5.960464477539063e-08
+  },
+  "positions": {
+   "max_abs_difference": 0.0
+  },
+  "radiance:sphericalHarmonicsCoefficients": {
+   "max_abs_difference": 0.0
+  },
+  "radiance:sphericalHarmonicsDegree": {
+   "max_abs_difference": 0.0
+  },
+  "scales": {
+   "max_abs_difference": 1.4901161193847656e-08
+  }
+ },
+ "only_ours": [],
+ "only_theirs": [
+  "primvars:displayColor",
+  "projectionModeHint",
+  "sortingModeHint",
+  "xformOp:rotateXYZ",
+  "xformOp:scale",
+  "xformOp:translate",
+  "xformOpOrder"
+ ]
+}

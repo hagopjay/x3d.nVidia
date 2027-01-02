@@ -1,0 +1,165 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "loom.fold.design/1",
+ "title": "One published binder design as shown in x3d.fold",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "source",
+  "target",
+  "binder",
+  "provenance_tiers"
+ ],
+ "properties": {
+  "schema": {
+   "const": "loom.fold.design/1"
+  },
+  "id": {
+   "type": "string"
+  },
+  "source": {
+   "type": "object",
+   "required": [
+    "release",
+    "url",
+    "sha256",
+    "licence"
+   ],
+   "properties": {
+    "release": {
+     "type": "string"
+    },
+    "url": {
+     "type": "string"
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "licence": {
+     "type": "string"
+    }
+   }
+  },
+  "target": {
+   "type": "object",
+   "required": [
+    "name",
+    "chains"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "pdb_id": {
+     "type": [
+      "string",
+      "null"
+     ]
+    },
+    "chains": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    }
+   }
+  },
+  "binder": {
+   "type": "object",
+   "required": [
+    "modality",
+    "chains"
+   ],
+   "properties": {
+    "modality": {
+     "enum": [
+      "nanobody",
+      "protein",
+      "peptide"
+     ]
+    },
+    "chains": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     },
+     "minItems": 1
+    },
+    "length": {
+     "type": "integer"
+    }
+   }
+  },
+  "provenance_tiers": {
+   "type": "object",
+   "required": [
+    "target_structure",
+    "complex",
+    "binding"
+   ],
+   "properties": {
+    "target_structure": {
+     "enum": [
+      "experimental",
+      "predicted"
+     ]
+    },
+    "complex": {
+     "const": "predicted"
+    },
+    "binding": {
+     "enum": [
+      "measured",
+      "none"
+     ]
+    }
+   }
+  },
+  "metrics": {
+   "type": "object",
+   "description": "verbatim columns from the release's ranking table; names are NOT assumed"
+  },
+  "measured": {
+   "type": [
+    "object",
+    "null"
+   ],
+   "properties": {
+    "assay": {
+     "type": "string"
+    },
+    "kd_nM": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "source": {
+     "type": "string"
+    }
+   }
+  },
+  "interface": {
+   "type": "object",
+   "required": [
+    "cutoff_A",
+    "residues"
+   ],
+   "properties": {
+    "cutoff_A": {
+     "type": "number",
+     "exclusiveMinimum": 0
+    },
+    "residues": {
+     "type": "array",
+     "items": {
+      "type": "string"
+     }
+    }
+   }
+  }
+ }
+}

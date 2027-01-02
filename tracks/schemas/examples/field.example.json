@@ -1,0 +1,63 @@
+{
+ "schema": "loom.field/1",
+ "id": "rf-street-canyon-3p5ghz",
+ "producer": {
+  "name": "sionna-rt",
+  "version": "2.2.1",
+  "variant": "llvm_ad_mono_polarized"
+ },
+ "quantity": {
+  "name": "path_gain",
+  "unit": "dB",
+  "transform": "10log10"
+ },
+ "domain": {
+  "kind": "grid2d",
+  "origin_m": [
+   -95,
+   -95,
+   1.5
+  ],
+  "cell_size_m": [
+   5,
+   5
+  ],
+  "shape": [
+   38,
+   25
+  ],
+  "frame": "scene",
+  "up_axis": "Z"
+ },
+ "values": {
+  "encoding": "f32le",
+  "file": "values.f32",
+  "count": 950,
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "range": {
+  "min": -140,
+  "max": -60
+ },
+ "colormap": {
+  "stops_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "vmin": -140,
+  "vmax": -60,
+  "bits": null,
+  "decimals": 3,
+  "dt_bound": 0.0009621
+ },
+ "provenance": {
+  "inputs": [
+   {
+    "path": "scene.xml",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+   }
+  ],
+  "seed": 1,
+  "tool_versions": {
+   "sionna-rt": "2.2.1"
+  }
+ },
+ "grade": "L"
+}

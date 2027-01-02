@@ -1,0 +1,172 @@
+{
+ "tool": "tools/usd2x3d_drag.mjs --grid 8",
+ "browser": "headless Chrome, SwiftShader",
+ "date": "2027-01-01",
+ "note": "a blind grid of presses: a joint not listed was not hit, which is not the same as not draggable",
+ "scenes": [
+  {
+   "scene": "appliance",
+   "xite": "16.9.3",
+   "joints": 5,
+   "moved": {
+    "J_body_to_mode_knob": [
+     -0.40755,
+     -0.37298
+    ],
+    "J_body_to_drop_door": [
+     0.03191,
+     0.93278
+    ],
+    "J_body_to_temperature_knob": [
+     -2.53073,
+     1.1018
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "chest",
+   "xite": "16.9.3",
+   "joints": 3,
+   "moved": {
+    "J_lid_hinge": [
+     1.39626,
+     1.39626
+    ],
+    "J_cylinder_pivot": [
+     -0.40616,
+     -0.40616
+    ],
+    "J_strut_slide": [
+     0.18441,
+     0.18441
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "drawer",
+   "xite": "16.9.3",
+   "joints": 1,
+   "moved": {
+    "J_cabinet_to_drawer": [
+     0,
+     0.09614
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "telescope",
+   "xite": "16.9.3",
+   "joints": 2,
+   "moved": {
+    "J_elevation_axis": [
+     0,
+     0.65858
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "crane",
+   "xite": "16.9.3",
+   "joints": 2,
+   "moved": {
+    "J_slewing_rotation": [
+     0.39187,
+     0.39187
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "midi",
+   "xite": "16.9.3",
+   "joints": 42,
+   "moved": {
+    "J_chassis_to_white_key_3": [
+     0,
+     0.0045
+    ],
+    "J_chassis_to_black_key_5": [
+     0,
+     0.0032
+    ],
+    "J_chassis_to_pad_1_1": [
+     0,
+     0.0025
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "mixer",
+   "xite": "16.9.3",
+   "joints": 4,
+   "moved": {
+    "J_neck_to_head": [
+     1.13446,
+     1.13446
+    ],
+    "J_head_to_hub": [
+     -0.86511,
+     -0.45067
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "so101",
+   "xite": "16.9.3",
+   "joints": 6,
+   "moved": {
+    "J_shoulder_lift": [
+     0.82511,
+     1.74533
+    ],
+    "J_shoulder_pan": [
+     -1.91986,
+     -1.91986
+    ],
+    "J_wrist_roll": [
+     -1.62475,
+     2.74385
+    ]
+   },
+   "errors": []
+  },
+  {
+   "scene": "robotiq",
+   "xite": "16.9.3",
+   "joints": 6,
+   "moved": {
+    "J_left_driver_joint": [
+     0.23823,
+     0.89997
+    ],
+    "J_left_spring_link_joint": [
+     0.23824,
+     0.9
+    ],
+    "J_left_follower": [
+     0.23824,
+     0.89999
+    ],
+    "J_right_driver_joint": [
+     0.33083,
+     0.33083
+    ],
+    "J_right_spring_link_joint": [
+     0.33084,
+     0.33084
+    ],
+    "J_right_follower_joint": [
+     0.33084,
+     0.33084
+    ]
+   },
+   "errors": []
+  }
+ ]
+}

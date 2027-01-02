@@ -1,0 +1,372 @@
+# One NVIDIA-side repository per line: repo <TAB> area <TAB> verdict <TAB> pypi <TAB> what it means for X3D.
+# verdict: use = we have run it on X3D work; trial = worth a quest next; watch = could matter, no job for it yet; skip = no X3D job; gone = archived, deprecated or moved (the note says where to).
+# Edit this file by hand. `python tools/ecosystem.py scan` refreshes state.json; `render` rewrites ECOSYSTEM.md.
+NVlabs/USDCraft	assets	use		words or a picture to a jointed USD object, as Python code. Our best source of things to make interactive in X3D: 8 of its examples convert and pass. Writing new ones needs an OpenAI key; compiling its code does not. Code lives on branches v1 and v2, not main
+newton-physics/newton-assets	assets	use		21 robots and props, licence per folder. 12 of them convert to X3D and agree with Newton
+NVIDIA-Omniverse/simready-central	assets	watch		the intake queue for NVIDIA's SimReady catalogue: where an X3D-made prop would be submitted
+NVIDIA-Omniverse/PhysicalAI-SimReady-Materials	assets	trial		MaterialX and OpenPBR materials in USD: a test set for materials to X3D PhysicalMaterial
+NVIDIA-Omniverse/RC-Car-CAD	assets	watch		CAD for a small car; a possible jointed sample
+NVIDIA-Omniverse/usd-content-agents	assets	trial		agents that build, enrich and validate USD, physics included: a second source of jointed assets beside USDCraft
+NVlabs/PartPacker	assets	watch		one picture to an object already split into parts, which is what joints need
+NVIDIA-AI-Blueprints/3d-object-generation	assets	gone		deprecated February 2026 (ATLAS section 2)
+nv-tlabs/LLaMA-Mesh	assets	watch		meshes by chatting; a comparison for model-written X3D
+nv-tlabs/GET3D	assets	skip		2022 textured mesh generator, overtaken
+nv-tlabs/XCube	assets	watch		large voxel scenes from a prompt
+isaac-for-healthcare/i4h-asset-catalog	assets	gone		archived; content moved
+PixarAnimationStudios/OpenUSD	usd	use	usd-core	the standard itself; every converter here sits on usd-core
+NVIDIA-Omniverse/OpenUSD	usd	watch		NVIDIA's fork; upstream is the one to follow
+NVIDIA-Omniverse/usd-exchange	usd	use	usd-exchange	NVIDIA's helpers for writing USD well. Bundles its own USD, so it needs an environment apart from usd-core
+NVIDIA-Omniverse/usd-exchange-samples	usd	watch		sample converters: the house style a USD to X3D plug-in would be judged against
+NVIDIA-Omniverse/usd-validate	usd	use	usd-validate	the current validator. Our round-tripped chest gets the same single remark as NVIDIA's own file (text instead of binary)
+NVIDIA-Omniverse/usd-validation-nvidia	usd	gone	usd-validation-nvidia	now a thin layer over usd-validate
+NVIDIA-Omniverse/usd-profiles-nvidia	usd	gone		archived; folded into usd-validate
+NVIDIA-Omniverse/usd-optimize	usd	use	usd-optimize	cuts meshes to a stated error: a robot arm went from 17.1 MB to 0.40 MB of X3D at 0.3 mm. Python 3.12
+NVIDIA-Omniverse/usd-convert-gsplat	usd	use	usd-convert-gsplat	splat file to USD. Same result as our own writer, to rounding
+NVIDIA-Omniverse/usd-convert-cad	usd	trial	usd-convert-cad	STEP and other CAD to USD, and through us to X3D: the industrial way in
+NVIDIA-Omniverse/usd-convert-asset	usd	trial	usd-convert-asset	glTF, FBX and OBJ to USD: a second opinion on x3d.lab's Foundry exports
+NVIDIA-Omniverse/usd-brep	usd	watch	usd-brep	exact CAD surfaces in USD; X3D's CAD and NURBS nodes are the other half
+NVIDIA-Omniverse/LearnOpenUSD	usd	watch		the course; useful for naming X3D ideas in USD words
+PixarAnimationStudios/OpenUSD-proposals	usd	trial		where changes to USD are argued: behaviour and interactivity are where X3D has something to show
+NVIDIA-Omniverse/USD-proposals	usd	gone		old copy; the live one is PixarAnimationStudios/OpenUSD-proposals
+NVIDIA-Omniverse/omniverse-labs	usd	watch		experiments, including the nanousd family: small USD readers that could one day load USD in a page
+NVIDIA-Omniverse/cae-openusd-plugins	usd	watch		engineering data formats opened as USD; the pattern for an .x3d file-format plug-in
+NVIDIA-Omniverse/OpenUSD-plugin-samples	usd	gone		no longer maintained; still the clearest example of a file-format plug-in
+NVIDIA-Omniverse/OpenUSD-Code-Samples	usd	watch		short USD recipes
+NVIDIA-Omniverse/usd-resolver	usd	skip		finds files on Nucleus servers
+NVIDIA-Omniverse/connect-samples	usd	skip		Nucleus client samples
+NVIDIA-Omniverse/usd-mesh-operations	usd	watch		the mesh engine under the scene optimizer
+NVIDIA-Omniverse/usd_scene_construction_utils	usd	skip		early USD scene helpers
+NVIDIA-Omniverse/USD-Tutorials-And-Examples	usd	gone		moved to NVIDIA's learning path
+NVIDIA-Omniverse/usd-exporter-revit	usd	watch		Revit buildings to USD; X3D has the web viewer side
+NVIDIA-Omniverse/houdini-connector	usd	skip		Nucleus paths inside Houdini
+NVIDIA-Omniverse/ParaViewConnector	usd	watch		ParaView to USD; ParaView also writes X3D, so the two can be compared
+NVIDIA-Omniverse/ANARI-USD	usd	trial		turns any ANARI renderer call into USD: a route from X3D browsers that speak ANARI
+NVIDIA-Omniverse/usd-search	usd	trial		find a 3D asset by describing it, now open source: intake for X3D scenes
+NVIDIA-Omniverse/usdsearch-client	usd	gone		deprecated; use usd-search
+NVIDIA-Omniverse/usdsearch-samples	usd	skip		scripts for the old search service
+NVIDIA-Omniverse/vfi-samples	usd	skip		factory CAD scripts
+NVIDIA-Omniverse/aif-pipeline-samples	usd	watch		a worked CAD to SimReady pipeline with metadata
+NVIDIA/simready-foundation	usd	use		the rules Isaac Sim checks assets against; x3d_mcp answers the 41 X3D can break
+newton-physics/newton	physics	use	newton	the open physics engine. The judge for this work: 28 of 28 assets agree with it joint by joint
+newton-physics/newton-usd-schemas	physics	use	newton-usd-schemas	how USD says "this joint follows that one"; the converter reads it
+newton-physics/urdf-usd-converter	physics	use	urdf-usd-converter	any URDF robot to USD, then to X3D. Needs tinyobjloader 2.0.0rc13
+newton-physics/mujoco-usd-converter	physics	use	mujoco-usd-converter	any MuJoCo model to USD, then to X3D. Drops lights and sensors
+newton-physics/newton-neural	physics	watch		learned robot motion for Newton, in preview
+newton-physics/newton-calibration	physics	watch		fits simulation values to real recordings
+newton-physics/newton-asv	physics	skip		Newton's own speed charts
+newton-physics/newton-governance	physics	watch		how the Linux Foundation project is run; where to take an X3D importer
+newton-physics/newton-actuators	physics	gone		moved into Newton
+google-deepmind/mujoco_warp	physics	use	mujoco-warp	the contact solver inside Newton (Q13)
+NVIDIA-Omniverse/PhysX	physics	use	ovphysx	PhysX 5. ovphysx runs it from Python on a plain CPU with no Isaac Sim, and the crossing (Q18) already uses it. The source is BSD; the ready-made ovphysx package carries NVIDIA's Omniverse licence
+NVIDIA-Omniverse/ovnewton	physics	watch	ovnewton	Newton inside the Omniverse libraries; experimental
+NVIDIA-Omniverse/ovspatialquery	physics	trial	ovspatialquery	ray, sweep and overlap tests on a CPU: a judge for X3D picking sensors
+NVIDIA-Omniverse/ovclash	physics	trial		finds parts that run into each other: checks a jointed X3D through its whole swing
+NVIDIA-Omniverse/clash-detection-samples	physics	gone		archived; see ovclash
+NVIDIA-Omniverse/ovfmi	physics	trial		engineering behaviour models stepped from a USD stage: X3D Scripts and ROUTEs are the browser side of the same idea
+NVIDIAGameWorks/PhysX	physics	gone		PhysX 4; the live one is NVIDIA-Omniverse/PhysX
+NVIDIAGameWorks/PhysX-3.4	physics	gone		2018
+NVIDIAGameWorks/UnityPhysXPlugin	physics	gone		PhysX 4 in Unity
+NVIDIAGameWorks/Blast	physics	watch		breaking objects; now also inside the PhysX repo. X3D has no fracture, so it would be baked
+NVIDIAGameWorks/Flow	physics	watch		fire and smoke; now also inside the PhysX repo. Bakes to X3D volume nodes
+NVIDIAGameWorks/NvCloth	physics	watch		cloth solver; Newton and Warp cover it now
+NVIDIAGameWorks/FleX	physics	gone		particle physics from 2017; Newton replaces it
+NVIDIAGameWorks/osim-rl	physics	gone		a 2017 contest
+nv-tlabs/vomp	physics	trial		guesses stiffness and density inside a mesh or splat: the physics values most X3D files leave out
+NVIDIA-Omniverse/ovrtx	render	trial	ovrtx	Omniverse's renderer as a library: the RTX frame to compare with X_ITE (Q5). Needs an RTX card; proprietary
+NVIDIA-Omniverse/ovstage	render	watch	ovstage	shared scene memory between the Omniverse libraries; proprietary
+NVIDIA-Omniverse/ovsensors	render	watch	ovsensors	camera, lidar and radar simulation; proprietary
+NVIDIA-Omniverse/ovannotators	render	watch		labels for training pictures; X3D metadata could feed it
+NVIDIA-Omniverse/ovperf	render	watch		repeatable speed tests for Omniverse
+NVIDIA/barney	render	trial		a path tracer behind the ANARI standard, for scientific data: a second witness for X3D frames
+KhronosGroup/ANARI-SDK	render	trial		the standard renderer interface from the same people as glTF; an X3D browser on it gets NVIDIA, Intel and AMD back ends
+NVIDIA/OWL	render	watch		makes OptiX easier; only if we write our own ray tracer
+NVIDIA/OptiX_Apps	render	watch		OptiX samples
+NVIDIA/MDL-SDK	render	trial		NVIDIA's material language. We read its common constants; this would bake the rest to textures
+NVIDIAGameWorks/Falcor	render	watch		research renderer that reads USD
+nvpro-samples/vk_gaussian_splatting	render	trial		a splat viewer comparing several methods, with USD and ray tracing: a witness for the X3D splat node
+nvpro-samples/vk_gltf_renderer	render	trial		a path tracer and material reference for glTF, so for X3D's PhysicalMaterial too
+nvpro-samples/vk_lod_clusters	render	watch		detail levels for huge meshes; an idea for x3d.wgpu
+nvpro-samples/nvpro_core2	render	skip		the samples' own framework
+NVIDIA-RTX/RTXPT	render	watch		path tracing sample; a reference frame if ovrtx does not serve
+NVIDIA-RTX/Donut	render	watch		small renderer behind the RTX samples
+NVIDIA-RTX/NVRHI	render	skip		graphics plumbing for C++ engines
+NVIDIA-RTX/NRI	render	skip		graphics plumbing for C++ engines
+NVIDIA-RTX/NRD	render	watch		cleans up noisy ray tracing; native engines only
+NVIDIA-RTX/RTXNTC	render	watch		neural texture compression; no browser decoder to rely on yet
+NVIDIA-RTX/RTXNS	render	watch		small neural nets in shaders
+NVIDIA-RTX/OMM	render	skip		ray tracing speed-up for cut-out textures
+NVIDIA-RTX/RTXMG	render	watch		dense geometry for ray tracing
+NVIDIA-RTX/RTXDI	render	skip		many-light sampling for native engines
+NVIDIA-RTX/RTXGI	render	skip		indirect light for native engines
+NVIDIA-RTX/SHARC	render	skip		light cache for path tracers
+NVIDIA-RTX/RTXCR	render	watch		skin and hair; the H-Anim look, natively
+NVIDIA-RTX/RTXTF	render	skip		texture filtering method
+NVIDIA-RTX/Streamline	render	skip		plugs DLSS into games
+NVIDIA/DLSS	render	skip		upscaler for native engines; not in browsers
+NVIDIA-RTX/Real-Time-BVH-Viewer	render	skip		debugging tool
+NVIDIA/Q2RTX	render	skip		Quake II ray traced
+NVIDIAGameWorks/RTXGI-DDGI	render	gone		replaced by NVIDIA-RTX/RTXGI
+NVIDIAGameWorks/KickstartRT	render	gone		no current release
+NVIDIAGameWorks/KickstartRT_demo	render	gone		demo for the above
+NVIDIAGameWorks/Path-Tracing-SDK-Media	render	skip		art for the path tracing sample
+NVIDIAGameWorks/DxrTutorials	render	skip		DirectX lessons
+NVIDIAGameWorks/GettingStartedWithRTXRayTracing	render	skip		DirectX lessons
+NVIDIAGameWorks/nas-sample	render	skip		variable-rate shading sample
+NVIDIAGameWorks/NVIDIAImageScaling	render	watch		MIT upscaler in plain shaders; could be ported to WebGPU
+NVIDIAGameWorks/HBAOPlus	render	skip		2010s ambient occlusion
+NVIDIAGameWorks/FaceWorks	render	gone		2013 skin shading; see RTXCR
+NVIDIAGameWorks/heightmap_rtx	render	gone		archived; its Vulkan extension is gone
+NVIDIAGameWorks/Displacement-MicroMap-Toolkit	render	gone		archived; its Vulkan extension is gone
+NVIDIAGameWorks/Displacement-MicroMap-SDK	render	gone		archived; its Vulkan extension is gone
+NVIDIAGameWorks/Displacement-MicroMap-BaryFile	render	gone		file format for the above
+nv-tlabs/3dgrut	splats	trial		trains and ray traces splats and writes USD; its output is a direct test of our splat bridge
+nv-tlabs/lyra	splats	trial		one picture to a splat world (Q4)
+nv-tlabs/GEN3C	splats	watch		camera-controlled video with 3D memory
+nv-tlabs/Difix3D	splats	watch		repairs bad views of a captured scene
+nv-tlabs/ArtiFixer	splats	watch		repairs and extends captured scenes
+nv-tlabs/TokenGS	splats	watch		splats from a feed-forward model
+nv-tlabs/vipe	splats	trial		camera path and depth from any video: a video becomes an X3D Viewpoint tour
+nv-tlabs/NKSR	splats	watch		point cloud to surface
+nv-tlabs/flexicubes	splats	watch		clean meshes from learned shapes
+NVIDIAGameWorks/kaolin	splats	watch	kaolin	3D deep-learning toolbox with USD input and a browser viewer
+NVIDIAGameWorks/kaolin-wisp	splats	skip		neural-field viewer, quiet
+NVlabs/instant-ngp	splats	watch		the fast NeRF; splats are the form X3D can show
+NVlabs/neuralangelo	splats	watch		video to detailed surface mesh
+NVlabs/nvdiffrast	splats	watch		differentiable rendering: fits X3D materials to photographs
+NVlabs/nvdiffrec	splats	watch		mesh, material and light from photographs
+NVlabs/tiny-cuda-nn	splats	skip		the net inside instant-ngp
+openvdb/fvdb-core	splats	watch	fvdb-core	huge sparse volumes and splats
+AcademySoftwareFoundation/openvdb	splats	watch		the volume format; X3D's volume nodes need a slice or texture step
+NVIDIA-Omniverse/ext-openvdb	splats	skip		build copy
+NVIDIA/gvdb-voxels	splats	gone		superseded by NanoVDB
+NVlabs/BundleSDF	splats	watch		object shape from a handheld video
+NVlabs/FoundationPose	splats	watch		tracks a known object: real object drives its X3D twin
+NVlabs/FoundationStereo	splats	watch		depth from two cameras
+NVlabs/Fast-FoundationStereo	splats	watch		the same, real time
+NVlabs/VoxFormer	splats	skip		driving research
+nv-tlabs/kimodo	motion	trial		text to human and humanoid motion, trained on licensed capture: a source for H-Anim
+nv-tlabs/ardy	motion	trial		motion written as you type: an H-Anim figure that follows instructions
+NVlabs/ProtoMotions	motion	watch		simulated people; its motion could be baked to H-Anim
+NVlabs/GR00T-WholeBodyControl	motion	trial		SONIC: a released policy that makes a Unitree G1 follow human motion; the humanoid track and Q15
+nvidia-isaac/WBC-AGILE	motion	watch		humanoid training recipes
+NVIDIA-AI-Blueprints/digital-human	motion	watch		talking avatar reference; X3D H-Anim could be the light front end
+isaac-sim/IsaacSim	robots	watch	isaacsim	the robot simulator. Source now open; needs an RTX card. Loads what our X3D to USD path writes
+isaac-sim/IsaacLab	robots	watch	isaaclab	robot learning; its assets are USD and so convertible
+NVIDIA-Omniverse/IsaacLab	robots	gone		development branch; isaac-sim/IsaacLab is the home
+isaac-sim/IsaacLab-Arena	robots	watch		robot skill tests
+isaac-sim/IsaacAutomator	robots	skip		puts Isaac on a cloud
+isaac-sim/IsaacSim-ros_workspaces	robots	watch		ROS 2 workspaces
+isaac-sim/IsaacGymEnvs	robots	gone		Isaac Gym era
+isaac-sim/OmniIsaacGymEnvs	robots	gone		replaced by Isaac Lab
+isaac-sim/IsaacSimZMQ	robots	gone		archived; now inside Isaac Sim
+isaac-sim/isaacsim-app-template	robots	gone		final release was 5.1
+NVIDIA-Omniverse/IsaacSim-dockerfiles	robots	gone		deprecated
+NVIDIA-Omniverse/sample-ackermann-amr	robots	skip		old steering sample
+NVIDIA/Isaac-GR00T	robots	watch		the robot foundation model; X3D could replay its actions on a converted robot
+NVlabs/vla0	robots	watch		a simple robot action model
+NVlabs/curobo	robots	trial		arm motion planning: plans become X3D interpolators on the converted arm
+NVlabs/alpamayo-recipes	robots	watch		driving model recipes
+NVlabs/alpamayo2	robots	skip		driving model
+NVlabs/alpamayo2-edge-robotics	robots	watch		navigation model for small robots
+NVlabs/alpamayo	robots	gone		no longer maintained; see alpamayo-recipes
+NVIDIA-ISAAC-ROS/isaac_ros_nvblox	robots	trial		a robot's live 3D map; X3D can be its web view
+nvidia-isaac/nvblox	robots	watch		the mapper under it
+NVIDIA-ISAAC-ROS/isaac_ros_visual_slam	robots	watch		camera tracking; the path draws as an X3D line and Viewpoint
+nvidia-isaac/cuVSLAM	robots	watch		the tracker under it
+NVIDIA-ISAAC-ROS/mujoco_ros2_control	robots	trial		ROS 2 controllers on MuJoCo: joint states could drive the same robot in X3D over a socket
+NVIDIA-ISAAC-ROS/isaac_ros_common	robots	skip		build tools
+NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation	robots	watch		object pose on a robot
+NVIDIA-ISAAC-ROS/isaac_ros_cumotion	robots	watch		arm planning on a robot
+NVIDIA/ncore	robots	watch		multi-sensor recordings; X3D could replay them
+isaac-for-healthcare/i4h-workflows	robots	watch		surgical robots and a patient-twin tool; needs a 16 GB RTX card, 48 recommended
+isaac-for-healthcare/i4h-sensor-simulation	robots	watch		simulated ultrasound
+NVIDIA-Omniverse/ovstream	web	trial	ovstream	sends rendered pixels to a browser and input back: X3D in the page, RTX behind it
+NVIDIA-Omniverse/web-viewer-sample	web	watch		the older streamed viewer; NVIDIA now points to its OV Web SDK sample
+NVIDIA-Omniverse/ov-streaming-portal-sample	web	skip		portal for hosted streaming
+NVIDIA-Omniverse/streaming-self-hosted	web	watch		agent skills to host the streaming yourself
+NVIDIA-Omniverse/ovxr	web	watch		headset output from RTX
+NVIDIA-Omniverse/kit-xr-samples	web	skip		headset samples for Kit
+NVIDIA-Omniverse/apple-configurator-sample	web	watch		product configurator on Vision Pro: X3D does configurators without a GPU server
+NVIDIA-Omniverse/configurator-samples	web	gone		deprecated January 2026. The job is still a fair head-to-head: X3D Switch and TouchSensor make a configurator in a plain page
+NVIDIAGameWorks/GeForceNOW-SDK	web	skip		cloud gaming
+NVIDIA-Omniverse/omniverse-kit	kit	watch		the application framework, now being rebuilt on the separate libraries
+NVIDIA-Omniverse/kit-app-template	kit	trial		the starting point for an Omniverse app; an X3D import button would live here
+NVIDIA-Omniverse/kit-app-template-launchable	kit	watch		the same, in a rented browser session: no local RTX card needed
+NVIDIA-Omniverse/kit-usd-agents	kit	trial		MCP servers for Kit and USD: pairs with x3d_mcp (Q16)
+NVIDIA-Omniverse/kit-cae	kit	watch		engineering results in USD
+NVIDIA-Omniverse/kit-sample-extensions	kit	watch		how extensions are written
+NVIDIA-Omniverse/kit-extension-template-cpp	kit	watch		the C++ version
+NVIDIA-Omniverse/ovui	kit	skip	ovui	Omniverse's interface toolkit
+NVIDIA-Omniverse/ovstorage	kit	watch	ovstorage	one way to read files from disk, web or cloud
+NVIDIA-Omniverse/ovpackage	kit	watch		versioned packages of assets; a way to publish X3D-made ones
+NVIDIA-Omniverse/omniverse-performance	kit	watch		performance advice written for agents
+NVIDIA-Omniverse/kit-osc	kit	watch		control messages from music gear; X3D sensors could send the same
+NVIDIA-Omniverse/iot-samples	kit	watch		live sensor values into USD; X3D does this with ROUTEs
+NVIDIA-Omniverse/synthetic-data-examples	kit	watch		training pictures from 3D
+NVIDIA-Omniverse/kit-automation-sample	kit	skip		Kit interface tests
+NVIDIA-Omniverse/connection-editor-example	kit	watch		draws USD connections; the nearest thing to a ROUTE editor
+NVIDIA-Omniverse/shrinkwrap-sample	kit	skip		convex hull sample
+NVIDIA-Omniverse/deep-dive-into-microservices	kit	skip		course files
+NVIDIA-Omniverse-blueprints/digital-twins-for-fluid-simulation	kit	watch		live wind-tunnel demo; X3D could be its web view
+NVIDIA-Omniverse/.github	kit	skip		organisation page
+NVIDIA-Omniverse/ext-qt5	kit	skip		build copy
+NVIDIA-Omniverse/ext-eigen	kit	skip		build copy
+NVIDIA-Omniverse/ext-libiconv	kit	skip		build copy
+NVIDIA-Omniverse/ext-7z	kit	skip		build copy
+NVIDIA-Omniverse/python-osc	kit	skip		build copy
+NVIDIA-Omniverse/ext-cchardet	kit	skip		build copy
+NVIDIAGameWorks/rtx-remix	remix	watch		remasters old games and stores them as USD; a captured scene could be shown in X3D where the rights allow
+NVIDIAGameWorks/toolkit-remix	remix	watch		its editor
+NVIDIAGameWorks/dxvk-remix	remix	skip		its renderer
+NVIDIAGameWorks/ComfyUI-RTX-Remix	remix	watch		AI texture upgrades for its assets
+NVIDIAGameWorks/bridge-remix	remix	gone		moved into dxvk-remix
+NVIDIAGameWorks/rtx-remix-stats	remix	skip		statistics
+NVIDIAGameWorks/rtx-remix-test	remix	skip		test copy
+NVIDIAGameWorks/dxvk-remix-test	remix	skip		test copy
+NVIDIAGameWorks/test-toolkit-remix	remix	skip		test copy
+NVIDIAGameWorks/test-dxvk-remix	remix	skip		test copy
+NVIDIAGameWorks/ComfyUI	remix	skip		fork
+NVIDIAGameWorks/USD	remix	gone		old USD fork
+NVIDIAGameWorks/UE4GitDepsPacker	remix	gone		old Unreal tool
+NVIDIA/cosmos	models	trial		world model that can see, predict and generate: second judge of X3D frames, and realistic video from an X3D scene (Q7)
+NVIDIA-NeMo/Nemotron	models	use		the open models behind our X3D-writing probes
+NVIDIA-NeMo/Gym	models	trial		scores agents on tasks: x3d_mcp as the scorer makes "write valid X3D" a published benchmark
+NVIDIA-NeMo/RL	models	watch		trains a model on that score; needs GPUs
+NVIDIA-NeMo/DataDesigner	models	trial		builds training sets: X3D scenes with validator verdicts
+NVIDIA-NeMo/eval-author	models	watch		writes test cases for agents
+NVIDIA-NeMo/Automodel	models	watch		fine-tuning recipes
+NVIDIA-NeMo/Curator	models	skip		cleans training text
+NVIDIA-NeMo/NeMo	models	skip		speech models now
+NVIDIA-NeMo/Guardrails	models	skip		chat safety rules
+NVIDIA-NeMo/Evaluator	models	gone		to be archived; use Gym
+NVIDIA-NeMo/Skills	models	gone		deprecated; use Gym
+NVIDIA-NeMo/Megatron-Bridge	models	gone		read-only
+NVIDIA/NeMo-Agent-Toolkit	models	gone		end of life
+NVIDIA/skills	models	trial		NVIDIA's public library of agent skills: the format an X3D skill should ship in
+NVIDIA/SkillEvaluator	models	trial		tests such a skill before it ships
+NVIDIA/NemoClaw	models	watch		deploys agents from a file
+NVIDIA/NOCA	models	watch		runs agents across desktops
+NVIDIA/garak	models	skip		attacks models to find holes
+NVIDIA/Model-Optimizer	models	watch		shrinks models; only if we train one
+NVIDIA/TensorRT-LLM	models	skip		fast model serving
+NVIDIA/TensorRT	models	skip		fast model serving
+NVIDIA/TensorRT-Model-Connect	models	skip		Hugging Face to TensorRT
+NVIDIA/Megatron-LM	models	skip		trains very large models
+NVIDIA/apex	models	skip		PyTorch training add-ons
+NVIDIA/cosmos-framework	models	watch		training code for Cosmos
+NVIDIA/DeepLearningExamples	models	gone		old examples
+NVlabs/kda	models	watch		agents speed up CUDA code against an isolated judge: the same loop as our fidelity flywheel, pointed at GPU code
+NVlabs/Sana	models	watch		fast pictures and video: reference images for X3D scenes
+NVlabs/LongLive	models	watch		long interactive video
+NVlabs/VILA	models	watch		small vision models that could judge frames locally
+NVlabs/HMAR	models	skip		image research
+NVlabs/MambaVision	models	skip		vision research
+NVlabs/edm	models	skip		diffusion research
+NVlabs/stylegan3	models	skip		2021 image generator
+NVlabs/SPADE	models	gone		2019 image generator
+NVIDIA/pix2pixHD	models	gone		2018
+NVIDIA/vid2vid	models	gone		2018
+NVIDIA/flownet2-pytorch	models	gone		2017
+NVIDIA/FastPhotoStyle	models	gone		2018; non-commercial
+nvidia-cosmos/cosmos-predict2.5	models	gone		replaced by Cosmos 3
+nvidia-cosmos/cosmos-transfer2.5	models	gone		replaced by Cosmos 3
+nvidia-cosmos/cosmos-reason2	models	gone		replaced by Cosmos 3
+nvidia-cosmos/cosmos-rl	models	gone		moved to NVIDIA/cosmos-framework
+nvidia-cosmos/cosmos-cookbook	models	gone		points to Cosmos 3
+NVIDIA-AI-Blueprints/video-search-and-summarization	models	watch		asks questions of video; could watch a running X3D scene
+NVIDIA-AI-Blueprints/nemotron-voice-agent	models	watch		voice in and out: talk to an X3D world
+NVIDIA-AI-Blueprints/rag	models	gone		deprecated October 2026
+NVIDIA/warp	compute	use	warp-lang	GPU physics and geometry from Python; runs Newton here on a CPU
+NVIDIA/cuda-python	compute	watch		CUDA from Python
+NVIDIA/physicsnemo	compute	trial		learned physics, including the DoMINO wind model: pressure on a car body through the Field Layer (tracks/, FL-06)
+NVIDIA/physicsnemo-cfd	compute	trial		benchmarks and metrics for DoMINO and its relatives: the judge for the wind track
+NVIDIA/physicsnemo-sym	compute	gone		merged into physicsnemo
+NVIDIA/earth2studio	compute	trial		weather models: rasters over time on Geospatial terrain (tracks/, after FL-06)
+NVIDIA/cuEquivariance	compute	skip		maths for molecule models
+NVIDIA/cccl	compute	skip		C++ CUDA libraries
+NVIDIA/cutlass	compute	skip		matrix maths
+NVIDIA/matx	compute	skip		array maths in C++
+NVIDIA/stdexec	compute	skip		C++ scheduling
+NVIDIA/Fuser	compute	skip		PyTorch compiler
+NVIDIA/nccl	compute	skip		links between GPUs
+NVIDIA/gdrcopy	compute	skip		memory copies
+NVIDIA/DALI	compute	skip		loads training data
+NVIDIA/nvImageCodec	compute	skip		fast JPEG and friends
+NVIDIA/VideoProcessingFramework	compute	gone		replaced by PyNvVideoCodec
+NVIDIA/NvPipe	compute	gone		deprecated
+NVIDIA/cuopt	compute	watch		route planning; results draw well as X3D lines
+NVIDIA/cuda-quantum	compute	skip		quantum
+NVIDIA/NVTX	compute	skip		profiler marks
+NVIDIA/spark-rapids	compute	skip		data processing
+rapidsai/cudf	compute	skip		tables on the GPU
+rapidsai/cuml	compute	skip		classic machine learning
+rapidsai/cugraph	compute	watch		graph layouts that X3D could show in 3D
+rapidsai/cuvs	compute	skip		vector search
+rapidsai/cuspatial	compute	gone		final release April 2025
+rapidsai/raft	compute	skip		building blocks for the above
+NVlabs/sionna	compute	use		radio links and waves; its ray tracer is sionna-rt, which drew scenes/nvidia/radio-street-canyon.x3d
+NVIDIA/open-gpu-kernel-modules	infra	skip		the Linux driver
+NVIDIA/nvidia-container-toolkit	infra	skip		GPUs in containers
+NVIDIA/gpu-operator	infra	skip		GPUs in Kubernetes
+NVIDIA/k8s-device-plugin	infra	skip		GPUs in Kubernetes
+NVIDIA/dgx-spark-playbooks	infra	watch		step-by-step local setups if a DGX Spark turns up
+triton-inference-server/server	infra	skip		model server
+triton-inference-server/client	infra	skip		its client
+triton-inference-server/dali_backend	infra	skip		its image step
+triton-inference-server/triton_cli	infra	skip		its command line
+triton-inference-server/backend	infra	skip		its plug-in interface
+nvidia-holoscan/holoscan-sdk	infra	watch	holoscan	live sensor pipelines, often medical; X3D could be the remote view
+nvidia-holoscan/holohub	infra	watch		its example library
+nvidia-holoscan/holoscan-sensor-bridge	infra	skip		sensor hardware
+NVIDIA-AI-IOT/deepstream_python_apps	infra	watch		camera analytics; detections could place objects in an X3D twin
+NVIDIA-AI-IOT/jetson-generative-ai-playground	infra	watch		models on a Jetson board
+NVIDIA-BioNeMo/bionemo-framework	infra	watch		biology models; the x3d.fold track shows published protein designs, not new ones
+NVIDIA-Omniverse/kit-extension-sample-excel-connection	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-gestures	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-apiconnect	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-spawn-prims	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-defectsgen	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-ui-scene	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-asset-search	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-reticle	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-ui-window	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-csv-reader	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/kit-extension-sample-scatter	kit	skip		a small Kit extension lesson
+NVIDIA-Omniverse/nanousd	usd	gone		a small, independent USD reader; could load USD in a page without the full library; now in omniverse-labs
+NVIDIA-Omniverse/nanousd-python	usd	gone		its Python side; now in omniverse-labs
+NVIDIA-Omniverse/nanousdview	usd	gone		its viewer; now in omniverse-labs
+NVIDIA-Omniverse/nanousd-labs	usd	gone		its experiments; now in omniverse-labs
+NVIDIA-Omniverse/nanousd-opengl-renderer	usd	gone		its OpenGL drawing; now in omniverse-labs
+NVIDIA-Omniverse/nanousd-vulkan-renderer	usd	gone		its Vulkan drawing; now in omniverse-labs
+NVIDIA-Omniverse/nanousd-metal-renderer	usd	gone		its Mac drawing; now in omniverse-labs
+NVIDIA-Omniverse/usd-developer-skillgraph	usd	gone		USD know-how written for agents; now in omniverse-labs
+NVIDIA-RTX/NRD-Sample	render	skip		sample for NRD
+NVIDIA-RTX/NRIFramework	render	skip		sample framework
+NVIDIA-RTX/NRISamples	render	skip		samples for NRI
+NVIDIA-RTX/ShaderMake	render	skip		shader build tool
+NVIDIA-RTX/Whitepapers	render	watch		NVIDIA's rendering papers
+NVIDIA-RTX/RTXDI-Library	render	skip		library part of RTXDI
+NVIDIA-RTX/WaveWorks	render	watch		ocean simulation; X3D has no water node, so it would be baked
+NVIDIA-RTX/WaveWorks-Library	render	skip		library part of WaveWorks
+NVIDIA-RTX/MathLib	render	skip		maths for shaders
+NVIDIA-RTX/NVIGI	render	skip		runs AI models inside games
+NVIDIA-RTX/NVIGI-Plugins	render	skip		its plug-ins
+NVIDIA-RTX/NVIGI-Core	render	skip		its core
+NVIDIA-RTX/RTXNTC-Library	render	skip		library part of RTXNTC
+NVIDIA-RTX/godot	render	watch		path-traced Godot fork; Godot also exports to the web
+NVIDIA-RTX/RTXMG-Sample-Assets	render	skip		art for RTXMG
+NVIDIA-RTX/RTXPT-Assets	render	skip		art for RTXPT
+NVIDIA-RTX/Streamline_Sample	render	skip		sample for Streamline
+NVlabs/sionna-rt	compute	use	sionna-rt	radio ray tracer, Apache-2.0, runs on a CPU; aim can be optimised by gradient, position cannot (Q20)
+NVlabs/GENMO	motion	trial		human motion from video, text or music, now called GEM; feeds SONIC and H-Anim
+NVlabs/GEM-X	motion	trial		the newer GEM models; weights on Hugging Face
+NVIDIA/physicsnemo-curator	compute	watch		prepares simulation data for physicsnemo training
+NVIDIA-Omniverse-blueprints/earth2-weather-analytics	kit	watch		Omniverse weather viewer: the closest thing to compare an X3D weather page with
+NVIDIA/data-federation-mesh	infra	watch		serves weather data to that viewer
+NVIDIA/earth2mip	compute	skip		an older weather model runner, last changed January 2026; earth2studio is the live one
+isaac-for-healthcare/i4h-physics-simulation	robots	watch		medical physics, catheters in vessels: the surgery viewer would start here
+NVIDIA/audio2face-3d	motion	watch		face movement from speech; X3D has H-Anim displacers for faces
+colmap/colmap	splats	watch		not NVIDIA; finds camera positions from photos, the first step to a splat room
+HannesStark/boltzgen	compute	watch	boltzgen	not NVIDIA; protein binder design, MIT. We show published designs only
+jwohlwend/boltz	compute	watch	boltz	not NVIDIA; structure prediction that BoltzGen builds on
+mitsuba-renderer/mitsuba-blender	render	watch		not NVIDIA; Blender to the scene format sionna-rt reads

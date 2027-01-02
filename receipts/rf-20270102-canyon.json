@@ -1,0 +1,291 @@
+{
+ "what": "Sionna RT radio maps of a street canyon shown in X3D",
+ "host": {
+  "cpu": "Intel Xeon 2.30GHz",
+  "cores": 4,
+  "gpu": null
+ },
+ "asset": {
+  "path": "scenes/nvidia/radio-street-canyon.x3d",
+  "bytes": 193762,
+  "sha256": "c2842156442ae531207a4479932edbdbd8eda4ac885756a0732249f17118f090"
+ },
+ "maps": {
+  "rows": [
+   {
+    "mast": 1,
+    "position_m": [
+     -80.0,
+     0.5,
+     10.0
+    ],
+    "mean_gain_db": {
+     "mean": -75.66318254991955,
+     "std": 0.0017648382214693807
+    },
+    "mean_of_db": {
+     "mean": -88.3558402831124,
+     "std": 0.05830825353085496
+    },
+    "p5_db": {
+     "mean": -130.0,
+     "std": 0.0
+    },
+    "covered": {
+     "mean": 0.481678486997636,
+     "std": 0.001354189035152446
+    }
+   },
+   {
+    "mast": 2,
+    "position_m": [
+     -46.0,
+     0.5,
+     10.0
+    ],
+    "mean_gain_db": {
+     "mean": -76.2528437521284,
+     "std": 0.001097905303695003
+    },
+    "mean_of_db": {
+     "mean": -84.76628323880189,
+     "std": 0.045531020724302755
+    },
+    "p5_db": {
+     "mean": -102.9371747067468,
+     "std": 0.47649564200671735
+    },
+    "covered": {
+     "mean": 0.5700354609929078,
+     "std": 0.0031964107051985265
+    }
+   },
+   {
+    "mast": 3,
+    "position_m": [
+     -23.0,
+     0.5,
+     10.0
+    ],
+    "mean_gain_db": {
+     "mean": -75.31437540687696,
+     "std": 0.0023618926386559064
+    },
+    "mean_of_db": {
+     "mean": -83.15656344931155,
+     "std": 0.017972074593817708
+    },
+    "p5_db": {
+     "mean": -98.94657464489912,
+     "std": 0.11274513066132455
+    },
+    "covered": {
+     "mean": 0.6205673758865249,
+     "std": 0.0017730496453901012
+    }
+   },
+   {
+    "mast": 4,
+    "position_m": [
+     0.0,
+     0.5,
+     10.0
+    ],
+    "mean_gain_db": {
+     "mean": -76.60784772624031,
+     "std": 0.0014769319193374212
+    },
+    "mean_of_db": {
+     "mean": -83.79785309837531,
+     "std": 0.0036908221189829228
+    },
+    "p5_db": {
+     "mean": -96.28951305513245,
+     "std": 0.17510872183436513
+    },
+    "covered": {
+     "mean": 0.5434397163120567,
+     "std": 0.003196410705198588
+    }
+   },
+   {
+    "mast": 5,
+    "position_m": [
+     24.0,
+     0.5,
+     10.0
+    ],
+    "mean_gain_db": {
+     "mean": -75.4366057639887,
+     "std": 0.0023642501561546656
+    },
+    "mean_of_db": {
+     "mean": -83.25283492082303,
+     "std": 0.015369784020523572
+    },
+    "p5_db": {
+     "mean": -97.26571392671342,
+     "std": 0.17842181504746332
+    },
+    "covered": {
+     "mean": 0.5526004728132388,
+     "std": 0.0005118353450262567
+    }
+   },
+   {
+    "mast": 6,
+    "position_m": [
+     48.0,
+     0.5,
+     10.0
+    ],
+    "mean_gain_db": {
+     "mean": -76.17126268586408,
+     "std": 0.001488461266362784
+    },
+    "mean_of_db": {
+     "mean": -84.76960079346019,
+     "std": 0.038774239048235834
+    },
+    "p5_db": {
+     "mean": -102.51070060732609,
+     "std": 0.1399143471171371
+    },
+    "covered": {
+     "mean": 0.5514184397163121,
+     "std": 0.0008865248226950784
+    }
+   }
+  ],
+  "best_mast_by_objective": {
+   "mean_gain_db": 3,
+   "mean_of_db": 3,
+   "p5_db": 4,
+   "covered": 3
+  },
+  "covered_means": "path gain of at least -85.0 dB",
+  "outdoor_cells": 1128,
+  "cells": 1457,
+  "seeds": [
+   1,
+   2,
+   3
+  ],
+  "same_seed_same_map": false,
+  "tools": {
+   "sionna-rt": "2.2.1",
+   "mitsuba": "3.9.1",
+   "drjit": "1.5.0",
+   "numpy": "2.6.0",
+   "python": "3.13.18"
+  }
+ },
+ "round_trip": [
+  {
+   "field": "canyon-mast-1",
+   "ok": true,
+   "cells": 1457,
+   "max_error": 0.025363607759402385,
+   "bound": 0.06736022823234127,
+   "unit": "dB",
+   "gap_mismatches": 0,
+   "misplaced_m": 3.6834716794942324e-05
+  },
+  {
+   "field": "canyon-mast-2",
+   "ok": true,
+   "cells": 1457,
+   "max_error": 0.023280770012263474,
+   "bound": 0.06736022823234127,
+   "unit": "dB",
+   "gap_mismatches": 0,
+   "misplaced_m": 3.6834716794942324e-05
+  },
+  {
+   "field": "canyon-mast-3",
+   "ok": true,
+   "cells": 1457,
+   "max_error": 0.025157679307596936,
+   "bound": 0.06736022823234127,
+   "unit": "dB",
+   "gap_mismatches": 0,
+   "misplaced_m": 3.6834716794942324e-05
+  },
+  {
+   "field": "canyon-mast-4",
+   "ok": true,
+   "cells": 1457,
+   "max_error": 0.023500467886520937,
+   "bound": 0.06736022823234127,
+   "unit": "dB",
+   "gap_mismatches": 0,
+   "misplaced_m": 3.6834716794942324e-05
+  },
+  {
+   "field": "canyon-mast-5",
+   "ok": true,
+   "cells": 1457,
+   "max_error": 0.024808099164786768,
+   "bound": 0.06736022823234127,
+   "unit": "dB",
+   "gap_mismatches": 0,
+   "misplaced_m": 3.6834716794942324e-05
+  },
+  {
+   "field": "canyon-mast-6",
+   "ok": true,
+   "cells": 1457,
+   "max_error": 0.025920605720614276,
+   "bound": 0.06736022823234127,
+   "unit": "dB",
+   "gap_mismatches": 0,
+   "misplaced_m": 3.6834716794942324e-05
+  }
+ ],
+ "clicks": {
+  "xite": "16.9.3",
+  "chrome": "159.0.8154.112",
+  "clicks": 6,
+  "maps_shown": 6,
+  "errors": []
+ },
+ "physics": {
+  "what": "Sionna RT physics witnesses",
+  "two_ray": {
+   "eps_r": 5.239999771118164,
+   "sigma": 0.12308694422245026,
+   "distances_m": [
+    12,
+    400
+   ],
+   "receivers": 60,
+   "error": 0.0019523669708530857,
+   "bound": 0.0034992638480608905,
+   "control_no_ground": 0.8251298205344162,
+   "max_db": 0.09643769687051043,
+   "pass": true
+  },
+  "repeat": {
+   "bit_identical": false,
+   "same_seed_max_db": 6.561919195527685e-06,
+   "other_seed_max_db": 5.960225296272411
+  },
+  "tools": {
+   "sionna-rt": "2.2.1",
+   "mitsuba": "3.9.1",
+   "drjit": "1.5.0",
+   "numpy": "2.6.0",
+   "python": "3.13.18"
+  }
+ },
+ "x3d_mcp": {
+  "xsd": "pass",
+  "semantic_errors": 0,
+  "warnings": 0
+ },
+ "not_run": [
+  "CUDA variant",
+  "comparison with measured signal",
+  "translation and material witnesses (RF-09)"
+ ]
+}

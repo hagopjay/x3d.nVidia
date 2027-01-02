@@ -15,3 +15,12 @@ npm = "2.0.0-dev.3.10"  # does not know KHR_gaussian_splatting yet (ATLAS §1.2)
 chat = "https://integrate.api.nvidia.com/v1"
 genai = "https://ai.api.nvidia.com/v1/genai"
 rpm_default = 36        # free developer tier is ~40 rpm; shared with x3d.lab
+
+# Quest 19 (USD joints to X3D), 1 Jan 2027. Newer than the pins above on purpose; older receipts keep the older versions.
+[q19]
+newton = "1.9.0"
+warp_lang = "1.20.1"
+x_ite = "16.9.3"
+usd_optimize = "1.4.0"      # Python 3.12, own environment
+usd_convert_gsplat = "0.2.1"
+usd_validate = "1.24.0"     # with usd-exchange 3.1.0; cannot share an environment with usd-core

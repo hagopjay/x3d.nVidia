@@ -1,0 +1,87 @@
+{
+ "schema": "loom.receipt/1",
+ "what": "ISM shoebox T60 vs Sabine/Eyring",
+ "room_m": [
+  10.0,
+  8.0,
+  3.0
+ ],
+ "alpha": 0.2,
+ "fs": 16000,
+ "reference": {
+  "sabine_s": 0.7208955223880597,
+  "eyring_s": 0.6461271393614799,
+  "axial_floor_ceiling_s": 1.0830281099317265,
+  "axial_x_s": 3.610093699772422,
+  "axial_y_s": 2.8880749598179376
+ },
+ "rows": [
+  {
+   "max_order": 10,
+   "len": 4981,
+   "seconds": 0.0,
+   "t60_s": 0.405964684408068,
+   "slope_db_per_s": -147.79610716012218,
+   "dynamic_range_db": 60.887677594909135,
+   "fit_db": [
+    -5.0,
+    -25.0
+   ],
+   "err_vs_eyring_pct": -37.2,
+   "err_vs_axial_pct": -62.5,
+   "err_vs_sabine_pct": -43.7
+  },
+  {
+   "max_order": 20,
+   "len": 9646,
+   "seconds": 0.0,
+   "t60_s": 0.7751938286971843,
+   "slope_db_per_s": -77.39999697990105,
+   "dynamic_range_db": 65.54160378868963,
+   "fit_db": [
+    -5.0,
+    -25.0
+   ],
+   "err_vs_eyring_pct": 20.0,
+   "err_vs_axial_pct": -28.4,
+   "err_vs_sabine_pct": 7.5
+  },
+  {
+   "max_order": 40,
+   "len": 18975,
+   "seconds": 0.02,
+   "t60_s": 1.0173025424501365,
+   "slope_db_per_s": -58.97950461766483,
+   "dynamic_range_db": 81.72728445952565,
+   "fit_db": [
+    -5.0,
+    -25.0
+   ],
+   "err_vs_eyring_pct": 57.4,
+   "err_vs_axial_pct": -6.1,
+   "err_vs_sabine_pct": 41.1
+  },
+  {
+   "max_order": 60,
+   "len": 28304,
+   "seconds": 0.05,
+   "t60_s": 1.0226745808992659,
+   "slope_db_per_s": -58.66968938177808,
+   "dynamic_range_db": 99.58360840065849,
+   "fit_db": [
+    -5.0,
+    -25.0
+   ],
+   "err_vs_eyring_pct": 58.3,
+   "err_vs_axial_pct": -5.6,
+   "err_vs_sabine_pct": 41.9
+  }
+ ],
+ "tools": {
+  "pyroomacoustics": "0.11.1",
+  "numpy": "2.5.4",
+  "python": "3.12.3"
+ },
+ "host": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+ "script_sha256": "f904ff19a58d4b62024b1bf15a664727027a18b05cbbfc1daf9b0044cfbc3412"
+}

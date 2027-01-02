@@ -1,0 +1,1509 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE X3D PUBLIC "ISO//Web3D//DTD X3D 4.0//EN" "https://www.web3d.org/specifications/x3d-4.0.dtd">
+<X3D profile="Immersive" version="4.0">
+  <head>
+    <meta name="title" content="MIDI keyboard"/>
+    <meta name="source" content="https://github.com/NVlabs/USDCraft branch v1, sdk/_examples/base/midi_keyboard_with_articulated_keys_knobs_and_pads.md"/>
+    <meta name="generator" content="x3dnv.usd2x3d"/>
+    <meta name="license" content="Apache-2.0, Copyright (c) 2026 NVIDIA CORPORATION and AFFILIATES"/>
+  </head>
+  <Scene>
+    <NavigationInfo type="&quot;EXAMINE&quot; &quot;ANY&quot;" headlight="true"/>
+    <Background skyColor="0.44 0.48 0.52"/>
+    <Viewpoint DEF="View" description="Whole asset" position="0.3266433 0.2957227 0.596397" orientation="-0.587931758 0.794689212 0.15101425 0.625236107" centerOfRotation="0 0.02846901 0.002500001" nearDistance="0.002698458" farDistance="53.96915"/>
+    <DirectionalLight direction="-0.4 -0.7 -0.5" intensity="0.9" global="true"/>
+    <DirectionalLight direction="0.8 -0.3 -0.2" intensity="0.35" global="true"/>
+    <DirectionalLight direction="0.1 0.9 -0.4" intensity="0.3" global="true"/>
+    <Transform DEF="Stage" rotation="-1 0 0 1.57079633">
+      <Transform DEF="B_chassis">
+        <MetadataSet containerField="metadata" name="usd">
+          <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/chassis&quot;"/>
+          <MetadataSet containerField="value" name="semantics:labels">
+            <MetadataString containerField="value" name="class" value="&quot;chassis&quot;"/>
+          </MetadataSet>
+        </MetadataSet>
+        <Transform>
+          <Shape>
+            <Appearance DEF="M_body_charcoal">
+              <PhysicalMaterial baseColor="0.024515 0.027212 0.033105" metallic="0" roughness="0.5"/>
+            </Appearance>
+            <IndexedFaceSet DEF="G_Geom" coordIndex="2 1 0 -1 3 2 0 -1 6 7 4 -1 5 6 4 -1 5 4 0 -1 1 5 0 -1 6 5 1 -1 2 6 1 -1 7 6 2 -1 3 7 2 -1 4 7 3 -1 0 4 3 -1" solid="true" normalIndex="6 6 6 -1 6 6 6 -1 5 5 5 -1 5 5 5 -1 4 4 4 -1 4 4 4 -1 10 8 9 -1 11 10 9 -1 7 7 7 -1 7 7 7 -1 2 0 1 -1 3 2 1 -1">
+              <Coordinate point="-0.25 0 0 0.25 0 0 0.25 0.095 0 -0.25 0.095 0 -0.246 0 0.028 0.246 0 0.028 0.248 0.095 0.044 -0.248 0.095 0.044"/>
+              <Normal vector="-0.9986 -0.0287 0.0454 -0.9977 -0.0234 0.0631 -0.9932 -0.0075 0.1164 -0.9899 0 0.1414 0 -1 0 0 -0.1661 0.9861 0 0 -1 0 1 0 0.989 -0.0446 0.1413 0.9928 -0.0323 0.1149 0.9979 -0.0086 0.0639 0.999 0 0.0454"/>
+            </IndexedFaceSet>
+          </Shape>
+        </Transform>
+        <Transform translation="0 -0.05 0.009">
+          <Shape>
+            <Appearance USE="M_body_charcoal"/>
+            <IndexedFaceSet DEF="G_front_base" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+              <Coordinate point="-0.25 -0.05 -0.009 -0.25 -0.05 0.009 -0.25 0.05 -0.009 -0.25 0.05 0.009 0.25 -0.05 -0.009 0.25 -0.05 0.009 0.25 0.05 -0.009 0.25 0.05 0.009"/>
+              <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+            </IndexedFaceSet>
+          </Shape>
+        </Transform>
+        <Transform translation="0 0.03 0.01">
+          <Shape>
+            <Appearance DEF="M_deck_black">
+              <PhysicalMaterial baseColor="0.010023 0.011645 0.013412" metallic="0" roughness="0.5"/>
+            </Appearance>
+            <IndexedFaceSet DEF="G_rear_key_wall" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+              <Coordinate point="-0.191 -0.005 -0.01 -0.191 -0.005 0.01 -0.191 0.005 -0.01 -0.191 0.005 0.01 0.191 -0.005 -0.01 0.191 -0.005 0.01 0.191 0.005 -0.01 0.191 0.005 0.01"/>
+              <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+            </IndexedFaceSet>
+          </Shape>
+        </Transform>
+        <Transform translation="-0.186 -0.026 0.012">
+          <Shape>
+            <Appearance USE="M_deck_black"/>
+            <IndexedFaceSet DEF="G_left_key_cheek" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+              <Coordinate point="-0.005 -0.0575 -0.012 -0.005 -0.0575 0.012 -0.005 0.0575 -0.012 -0.005 0.0575 0.012 0.005 -0.0575 -0.012 0.005 -0.0575 0.012 0.005 0.0575 -0.012 0.005 0.0575 0.012"/>
+              <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+            </IndexedFaceSet>
+          </Shape>
+        </Transform>
+        <Transform translation="0.186 -0.026 0.012">
+          <Shape>
+            <Appearance USE="M_deck_black"/>
+            <IndexedFaceSet USE="G_left_key_cheek"/>
+          </Shape>
+        </Transform>
+        <Transform translation="0 -0.026 0.017">
+          <Shape>
+            <Appearance USE="M_deck_black"/>
+            <IndexedFaceSet DEF="G_keybed_seat" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+              <Coordinate point="-0.179 -0.057 -0.001 -0.179 -0.057 0.001 -0.179 0.057 -0.001 -0.179 0.057 0.001 0.179 -0.057 -0.001 0.179 -0.057 0.001 0.179 0.057 -0.001 0.179 0.057 0.001"/>
+              <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+            </IndexedFaceSet>
+          </Shape>
+        </Transform>
+        <Transform translation="0 -0.004 0.023">
+          <Shape>
+            <Appearance USE="M_deck_black"/>
+            <IndexedFaceSet DEF="G_black_key_seat" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+              <Coordinate point="-0.161 -0.017 -0.001 -0.161 -0.017 0.001 -0.161 0.017 -0.001 -0.161 0.017 0.001 0.161 -0.017 -0.001 0.161 -0.017 0.001 0.161 0.017 -0.001 0.161 0.017 0.001"/>
+              <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+            </IndexedFaceSet>
+          </Shape>
+        </Transform>
+        <Transform translation="0 -0.094 0.015">
+          <Shape>
+            <Appearance DEF="M_accent_grey">
+              <PhysicalMaterial baseColor="0.16265 0.17887 0.2049" metallic="0" roughness="0.5"/>
+            </Appearance>
+            <IndexedFaceSet DEF="G_front_trim" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+              <Coordinate point="-0.248 -0.004 -0.003 -0.248 -0.004 0.003 -0.248 0.004 -0.003 -0.248 0.004 0.003 0.248 -0.004 -0.003 0.248 -0.004 0.003 0.248 0.004 -0.003 0.248 0.004 0.003"/>
+              <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+            </IndexedFaceSet>
+          </Shape>
+        </Transform>
+        <Transform translation="0 -0.026 0.019">
+          <Shape>
+            <Appearance USE="M_deck_black"/>
+            <IndexedFaceSet USE="G_keybed_seat"/>
+          </Shape>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_0" translation="-0.164499998 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_0&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_0" description="drag to move chassis to white key 0" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_0" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_0_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_0_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 0 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance DEF="M_key_white">
+                    <PhysicalMaterial baseColor="0.8689 0.89001 0.91141" metallic="0" roughness="0.5"/>
+                  </Appearance>
+                  <IndexedFaceSet DEF="G_Geom_2" coordIndex="0 1 16 -1 0 16 15 -1 1 2 17 -1 1 17 16 -1 2 3 18 -1 2 18 17 -1 3 4 19 -1 3 19 18 -1 4 5 20 -1 4 20 19 -1 5 6 21 -1 5 21 20 -1 6 7 22 -1 6 22 21 -1 7 8 23 -1 7 23 22 -1 8 9 24 -1 8 24 23 -1 9 10 25 -1 9 25 24 -1 10 11 26 -1 10 26 25 -1 11 12 27 -1 11 27 26 -1 12 13 28 -1 12 28 27 -1 13 14 29 -1 13 29 28 -1 14 0 15 -1 14 15 29 -1 0 14 13 -1 1 0 13 -1 13 12 11 -1 2 1 13 -1 2 13 11 -1 2 11 10 -1 3 2 10 -1 3 10 9 -1 4 3 9 -1 4 9 8 -1 5 4 8 -1 5 8 7 -1 5 7 6 -1 28 29 15 -1 28 15 16 -1 26 27 28 -1 28 16 17 -1 26 28 17 -1 25 26 17 -1 25 17 18 -1 24 25 18 -1 24 18 19 -1 23 24 19 -1 23 19 20 -1 22 23 20 -1 21 22 20 -1" solid="true" normalIndex="0 0 0 -1 0 0 0 -1 0 2 1 -1 0 1 0 -1 2 4 3 -1 2 3 1 -1 4 5 6 -1 4 6 3 -1 5 7 8 -1 5 8 6 -1 7 9 10 -1 7 10 8 -1 9 16 15 -1 9 15 10 -1 16 18 17 -1 16 17 15 -1 18 20 19 -1 18 19 17 -1 20 21 22 -1 20 22 19 -1 21 23 24 -1 21 24 22 -1 23 26 26 -1 23 26 24 -1 14 14 14 -1 14 14 14 -1 25 25 25 -1 25 25 25 -1 13 13 13 -1 13 13 13 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1">
+                    <Coordinate point="-0.010212 0.04 0 -0.010212 -0.01 0 -0.010212 -0.0375 0 -0.010022 -0.038457 0 -0.00948 -0.039268 0 -0.008669 -0.03981 0 -0.007712 -0.04 0 0.007712 -0.04 0 0.008669 -0.03981 0 0.00948 -0.039268 0 0.010022 -0.038457 0 0.010212 -0.0375 0 0.010212 -0.01 0 0.006438 -0.01 0 0.006438 0.04 0 -0.009312 0.0392 0.014 -0.009312 -0.0094 0.014 -0.009312 -0.0367 0.014 -0.009122 -0.037657 0.014 -0.00858 -0.038468 0.014 -0.007769 -0.03901 0.014 -0.006812 -0.0392 0.014 0.006812 -0.0392 0.014 0.007769 -0.03901 0.014 0.00858 -0.038468 0.014 0.009122 -0.037657 0.014 0.009312 -0.0367 0.014 0.009312 -0.0094 0.014 0.005438 -0.0094 0.014 0.005438 0.0392 0.014"/>
+                    <Normal vector="-0.9979 0 0.0642 -0.9931 -0.0945 0.0692 -0.9925 -0.1007 0.0696 -0.9223 -0.378 0.0809 -0.9196 -0.3845 0.0811 -0.7049 -0.7041 0.0856 -0.7041 -0.705 0.0855 -0.3856 -0.9194 0.0773 -0.3771 -0.923 0.077 -0.1012 -0.9929 0.0632 -0.094 -0.9936 0.0628 0 0 -1 0 0 1 0 0.9984 0.057 0 0.9991 -0.0428 0.094 -0.9936 0.0628 0.1012 -0.9929 0.0632 0.3771 -0.923 0.077 0.3856 -0.9194 0.0773 0.7041 -0.705 0.0855 0.7049 -0.7041 0.0856 0.9196 -0.3845 0.0811 0.9223 -0.378 0.0809 0.9925 -0.1007 0.0696 0.9931 -0.0945 0.0692 0.9975 0 0.0712 0.9979 0 0.0642"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_1" translation="-0.141000003 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_1&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_1" description="drag to move chassis to white key 1" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_1" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_1_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_1_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 1 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet DEF="G_Geom_3" coordIndex="0 1 17 -1 0 17 16 -1 1 2 18 -1 1 18 17 -1 2 3 19 -1 2 19 18 -1 3 4 20 -1 3 20 19 -1 4 5 21 -1 4 21 20 -1 5 6 22 -1 5 22 21 -1 6 7 23 -1 6 23 22 -1 7 8 24 -1 7 24 23 -1 8 9 25 -1 8 25 24 -1 9 10 26 -1 9 26 25 -1 10 11 27 -1 10 27 26 -1 11 12 28 -1 11 28 27 -1 12 13 29 -1 12 29 28 -1 13 14 30 -1 13 30 29 -1 14 15 31 -1 14 31 30 -1 15 0 16 -1 15 16 31 -1 0 15 14 -1 1 0 14 -1 3 2 1 -1 14 13 12 -1 3 1 14 -1 3 14 12 -1 3 12 11 -1 4 3 11 -1 4 11 10 -1 5 4 10 -1 5 10 9 -1 6 5 9 -1 6 9 8 -1 6 8 7 -1 30 31 16 -1 30 16 17 -1 17 18 19 -1 28 29 30 -1 30 17 19 -1 28 30 19 -1 27 28 19 -1 27 19 20 -1 26 27 20 -1 26 20 21 -1 25 26 21 -1 25 21 22 -1 24 25 22 -1 23 24 22 -1" solid="true" normalIndex="1 1 1 -1 1 1 1 -1 15 15 15 -1 15 15 15 -1 0 3 2 -1 0 2 0 -1 3 5 4 -1 3 4 2 -1 5 6 7 -1 5 7 4 -1 6 8 9 -1 6 9 7 -1 8 10 11 -1 8 11 9 -1 10 17 16 -1 10 16 11 -1 17 19 18 -1 17 18 16 -1 19 21 20 -1 19 20 18 -1 21 22 23 -1 21 23 20 -1 22 24 25 -1 22 25 23 -1 24 27 27 -1 24 27 25 -1 15 15 15 -1 15 15 15 -1 26 26 26 -1 26 26 26 -1 14 14 14 -1 14 14 14 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1">
+                    <Coordinate point="-0.006438 0.04 0 -0.006438 -0.01 0 -0.010212 -0.01 0 -0.010212 -0.0375 0 -0.010022 -0.038457 0 -0.00948 -0.039268 0 -0.008669 -0.03981 0 -0.007712 -0.04 0 0.007712 -0.04 0 0.008669 -0.03981 0 0.00948 -0.039268 0 0.010022 -0.038457 0 0.010212 -0.0375 0 0.010212 -0.01 0 0.006438 -0.01 0 0.006438 0.04 0 -0.005438 0.0392 0.014 -0.005438 -0.0094 0.014 -0.009312 -0.0094 0.014 -0.009312 -0.0367 0.014 -0.009122 -0.037657 0.014 -0.00858 -0.038468 0.014 -0.007769 -0.03901 0.014 -0.006812 -0.0392 0.014 0.006812 -0.0392 0.014 0.007769 -0.03901 0.014 0.00858 -0.038468 0.014 0.009122 -0.037657 0.014 0.009312 -0.0367 0.014 0.009312 -0.0094 0.014 0.005438 -0.0094 0.014 0.005438 0.0392 0.014"/>
+                    <Normal vector="-0.9979 0 0.0642 -0.9975 0 0.0712 -0.9931 -0.0945 0.0692 -0.9925 -0.1007 0.0696 -0.9223 -0.378 0.0809 -0.9196 -0.3845 0.0811 -0.7049 -0.7041 0.0856 -0.7041 -0.705 0.0855 -0.3856 -0.9194 0.0773 -0.3771 -0.923 0.077 -0.1012 -0.9929 0.0632 -0.094 -0.9936 0.0628 0 0 -1 0 0 1 0 0.9984 0.057 0 0.9991 -0.0428 0.094 -0.9936 0.0628 0.1012 -0.9929 0.0632 0.3771 -0.923 0.077 0.3856 -0.9194 0.0773 0.7041 -0.705 0.0855 0.7049 -0.7041 0.0856 0.9196 -0.3845 0.0811 0.9223 -0.378 0.0809 0.9925 -0.1007 0.0696 0.9931 -0.0945 0.0692 0.9975 0 0.0712 0.9979 0 0.0642"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_2" translation="-0.1175 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_2&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_2" description="drag to move chassis to white key 2" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_2" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_2_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_2_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 2 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet DEF="G_Geom_4" coordIndex="0 1 15 -1 0 15 14 -1 1 2 16 -1 1 16 15 -1 2 3 17 -1 2 17 16 -1 3 4 18 -1 3 18 17 -1 4 5 19 -1 4 19 18 -1 5 6 20 -1 5 20 19 -1 6 7 21 -1 6 21 20 -1 7 8 22 -1 7 22 21 -1 8 9 23 -1 8 23 22 -1 9 10 24 -1 9 24 23 -1 10 11 25 -1 10 25 24 -1 11 12 26 -1 11 26 25 -1 12 13 27 -1 12 27 26 -1 13 0 14 -1 13 14 27 -1 3 2 1 -1 1 0 13 -1 1 13 12 -1 3 1 12 -1 3 12 11 -1 4 3 11 -1 4 11 10 -1 5 4 10 -1 5 10 9 -1 6 5 9 -1 6 9 8 -1 6 8 7 -1 15 16 17 -1 27 14 15 -1 26 27 15 -1 26 15 17 -1 25 26 17 -1 25 17 18 -1 24 25 18 -1 24 18 19 -1 23 24 19 -1 23 19 20 -1 22 23 20 -1 21 22 20 -1" solid="true" normalIndex="1 1 1 -1 1 1 1 -1 15 15 15 -1 15 15 15 -1 0 3 2 -1 0 2 0 -1 3 5 4 -1 3 4 2 -1 5 6 7 -1 5 7 4 -1 6 8 9 -1 6 9 7 -1 8 10 11 -1 8 11 9 -1 10 17 16 -1 10 16 11 -1 17 19 18 -1 17 18 16 -1 19 21 20 -1 19 20 18 -1 21 22 23 -1 21 23 20 -1 22 24 25 -1 22 25 23 -1 24 26 26 -1 24 26 25 -1 14 14 14 -1 14 14 14 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1 13 13 13 -1">
+                    <Coordinate point="-0.006438 0.04 0 -0.006438 -0.01 0 -0.010212 -0.01 0 -0.010212 -0.0375 0 -0.010022 -0.038457 0 -0.00948 -0.039268 0 -0.008669 -0.03981 0 -0.007712 -0.04 0 0.007712 -0.04 0 0.008669 -0.03981 0 0.00948 -0.039268 0 0.010022 -0.038457 0 0.010212 -0.0375 0 0.010212 0.04 0 -0.005438 0.0392 0.014 -0.005438 -0.0094 0.014 -0.009312 -0.0094 0.014 -0.009312 -0.0367 0.014 -0.009122 -0.037657 0.014 -0.00858 -0.038468 0.014 -0.007769 -0.03901 0.014 -0.006812 -0.0392 0.014 0.006812 -0.0392 0.014 0.007769 -0.03901 0.014 0.00858 -0.038468 0.014 0.009122 -0.037657 0.014 0.009312 -0.0367 0.014 0.009312 0.0392 0.014"/>
+                    <Normal vector="-0.9979 0 0.0642 -0.9975 0 0.0712 -0.9931 -0.0945 0.0692 -0.9925 -0.1007 0.0696 -0.9223 -0.378 0.0809 -0.9196 -0.3845 0.0811 -0.7049 -0.7041 0.0856 -0.7041 -0.705 0.0855 -0.3856 -0.9194 0.0773 -0.3771 -0.923 0.077 -0.1012 -0.9929 0.0632 -0.094 -0.9936 0.0628 0 0 -1 0 0 1 0 0.9984 0.057 0 0.9991 -0.0428 0.094 -0.9936 0.0628 0.1012 -0.9929 0.0632 0.3771 -0.923 0.077 0.3856 -0.9194 0.0773 0.7041 -0.705 0.0855 0.7049 -0.7041 0.0856 0.9196 -0.3845 0.0811 0.9223 -0.378 0.0809 0.9925 -0.1007 0.0696 0.9931 -0.0945 0.0692 0.9979 0 0.0642"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_3" translation="-0.0939999968 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_3&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_3" description="drag to move chassis to white key 3" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_3" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_3_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_3_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 3 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_2"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_4" translation="-0.0705000013 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_4&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_4" description="drag to move chassis to white key 4" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_4" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_4_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_4_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 4 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_3"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_5" translation="-0.0469999984 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_5&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_5" description="drag to move chassis to white key 5" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_5" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_5_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_5_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 5 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_3"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_6" translation="-0.0234999992 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_6&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_6" description="drag to move chassis to white key 6" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_6" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_6_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_6_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 6 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_4"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_7" translation="0 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_7&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_7" description="drag to move chassis to white key 7" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_7" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_7_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_7_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 7 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_2"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_8" translation="0.0234999992 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_8&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_8" description="drag to move chassis to white key 8" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_8" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_8_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_8_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 8 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_3"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_9" translation="0.0469999984 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_9&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_9" description="drag to move chassis to white key 9" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_9" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_9_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_9_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 9 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_4"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_10" translation="0.0705000013 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_10&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_10" description="drag to move chassis to white key 10" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_10" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_10_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_10_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 10 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_2"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_11" translation="0.0939999968 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_11&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_11" description="drag to move chassis to white key 11" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_11" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_11_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_11_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 11 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_3"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_12" translation="0.1175 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_12&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_12" description="drag to move chassis to white key 12" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_12" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_12_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_12_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 12 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_3"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_13" translation="0.141000003 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_13&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_13" description="drag to move chassis to white key 13" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_13" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_13_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_13_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 13 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet USE="G_Geom_4"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_white_key_14" translation="0.164499998 -0.0260000005 0.0189999994" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_white_key_14&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_white_key_14" description="drag to move chassis to white key 14" minPosition="0 0" maxPosition="0.00449999981 0"/>
+          <Transform DEF="J_chassis_to_white_key_14" translation="-6.10947608e-10 0 0">
+            <Transform DEF="B_white_key_14_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/white_key_14_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;white key 14 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.018 0.001">
+                <Shape>
+                  <Appearance USE="M_key_white"/>
+                  <IndexedFaceSet DEF="G_Geom_5" coordIndex="0 1 14 -1 0 14 13 -1 1 2 15 -1 1 15 14 -1 2 3 16 -1 2 16 15 -1 3 4 17 -1 3 17 16 -1 4 5 18 -1 4 18 17 -1 5 6 19 -1 5 19 18 -1 6 7 20 -1 6 20 19 -1 7 8 21 -1 7 21 20 -1 8 9 22 -1 8 22 21 -1 9 10 23 -1 9 23 22 -1 10 11 24 -1 10 24 23 -1 11 12 25 -1 11 25 24 -1 12 0 13 -1 12 13 25 -1 1 0 12 -1 1 12 11 -1 2 1 11 -1 2 11 10 -1 3 2 10 -1 3 10 9 -1 4 3 9 -1 4 9 8 -1 5 4 8 -1 5 8 7 -1 5 7 6 -1 25 13 14 -1 24 25 14 -1 24 14 15 -1 23 24 15 -1 23 15 16 -1 22 23 16 -1 22 16 17 -1 21 22 17 -1 21 17 18 -1 20 21 18 -1 19 20 18 -1" solid="true" normalIndex="0 0 0 -1 0 0 0 -1 0 2 1 -1 0 1 0 -1 2 4 3 -1 2 3 1 -1 4 5 6 -1 4 6 3 -1 5 7 8 -1 5 8 6 -1 7 9 10 -1 7 10 8 -1 9 15 14 -1 9 14 10 -1 15 17 16 -1 15 16 14 -1 17 19 18 -1 17 18 16 -1 19 20 21 -1 19 21 18 -1 20 22 23 -1 20 23 21 -1 22 24 24 -1 22 24 23 -1 13 13 13 -1 13 13 13 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 11 11 11 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1 12 12 12 -1">
+                    <Coordinate point="-0.010212 0.04 0 -0.010212 -0.01 0 -0.010212 -0.0375 0 -0.010022 -0.038457 0 -0.00948 -0.039268 0 -0.008669 -0.03981 0 -0.007712 -0.04 0 0.007712 -0.04 0 0.008669 -0.03981 0 0.00948 -0.039268 0 0.010022 -0.038457 0 0.010212 -0.0375 0 0.010212 0.04 0 -0.009312 0.0392 0.014 -0.009312 -0.0094 0.014 -0.009312 -0.0367 0.014 -0.009122 -0.037657 0.014 -0.00858 -0.038468 0.014 -0.007769 -0.03901 0.014 -0.006812 -0.0392 0.014 0.006812 -0.0392 0.014 0.007769 -0.03901 0.014 0.00858 -0.038468 0.014 0.009122 -0.037657 0.014 0.009312 -0.0367 0.014 0.009312 0.0392 0.014"/>
+                    <Normal vector="-0.9979 0 0.0642 -0.9931 -0.0945 0.0692 -0.9925 -0.1007 0.0696 -0.9223 -0.378 0.0809 -0.9196 -0.3845 0.0811 -0.7049 -0.7041 0.0856 -0.7041 -0.705 0.0855 -0.3856 -0.9194 0.0773 -0.3771 -0.923 0.077 -0.1012 -0.9929 0.0632 -0.094 -0.9936 0.0628 0 0 -1 0 0 1 0 0.9984 0.057 0.094 -0.9936 0.0628 0.1012 -0.9929 0.0632 0.3771 -0.923 0.077 0.3856 -0.9194 0.0773 0.7041 -0.705 0.0855 0.7049 -0.7041 0.0856 0.9196 -0.3845 0.0811 0.9223 -0.378 0.0809 0.9925 -0.1007 0.0696 0.9931 -0.0945 0.0692 0.9979 0 0.0642"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_0" translation="-0.15275 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_0&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_0" description="drag to move chassis to black key 0" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_0" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_0_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_0_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 0 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance DEF="M_key_black">
+                    <PhysicalMaterial baseColor="0.0071944 0.0071944 0.0085404" metallic="0" roughness="0.5"/>
+                  </Appearance>
+                  <IndexedFaceSet DEF="G_black_key_filler" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+                    <Coordinate point="-0.0043 -0.01 -0.004 -0.0043 -0.01 0.004 -0.0043 0.01 -0.004 -0.0043 0.01 0.004 0.0043 -0.01 -0.004 0.0043 -0.01 0.004 0.0043 0.01 -0.004 0.0043 0.01 0.004"/>
+                    <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet DEF="G_Geom_6" coordIndex="0 1 13 -1 0 13 12 -1 1 2 14 -1 1 14 13 -1 2 3 15 -1 2 15 14 -1 3 4 16 -1 3 16 15 -1 4 5 17 -1 4 17 16 -1 5 6 18 -1 5 18 17 -1 6 7 19 -1 6 19 18 -1 7 8 20 -1 7 20 19 -1 8 9 21 -1 8 21 20 -1 9 10 22 -1 9 22 21 -1 10 11 23 -1 10 23 22 -1 11 0 12 -1 11 12 23 -1 12 13 25 -1 12 25 24 -1 13 14 26 -1 13 26 25 -1 14 15 27 -1 14 27 26 -1 15 16 28 -1 15 28 27 -1 16 17 29 -1 16 29 28 -1 17 18 30 -1 17 30 29 -1 18 19 31 -1 18 31 30 -1 19 20 32 -1 19 32 31 -1 20 21 33 -1 20 33 32 -1 21 22 34 -1 21 34 33 -1 22 23 35 -1 22 35 34 -1 23 12 24 -1 23 24 35 -1 11 1 0 -1 11 10 1 -1 10 2 1 -1 10 9 2 -1 9 3 2 -1 9 8 3 -1 8 4 3 -1 8 7 4 -1 7 5 4 -1 7 6 5 -1 24 25 35 -1 25 34 35 -1 25 26 34 -1 26 33 34 -1 26 27 33 -1 27 32 33 -1 27 28 32 -1 28 31 32 -1 28 29 31 -1 29 30 31 -1" solid="true" normalIndex="0 3 4 -1 0 4 1 -1 3 8 7 -1 3 7 4 -1 8 9 10 -1 8 10 7 -1 9 13 14 -1 9 14 10 -1 13 17 18 -1 13 18 14 -1 17 27 26 -1 17 26 18 -1 27 31 30 -1 27 30 26 -1 31 35 34 -1 31 34 30 -1 35 36 37 -1 35 37 34 -1 36 41 40 -1 36 40 37 -1 41 44 43 -1 41 43 40 -1 24 24 23 -1 24 23 23 -1 1 4 5 -1 1 5 2 -1 4 7 6 -1 4 6 5 -1 7 10 12 -1 7 12 11 -1 10 14 16 -1 10 16 12 -1 14 18 19 -1 14 19 16 -1 18 26 25 -1 18 25 19 -1 26 30 28 -1 26 28 25 -1 30 34 32 -1 30 32 28 -1 34 37 33 -1 34 33 32 -1 37 40 39 -1 37 39 38 -1 40 43 42 -1 40 42 39 -1 23 23 22 -1 23 22 22 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 20 20 20 -1 21 21 21 -1 21 21 21 -1 21 15 21 -1 15 29 21 -1 15 12 29 -1 12 32 29 -1 12 16 32 -1 16 28 32 -1 16 19 28 -1 19 25 28 -1">
+                    <Coordinate point="-0.0066 0.005 0 -0.0066 -0.0396 0 -0.006417 -0.040518 0 -0.005897 -0.041297 0 -0.005118 -0.041817 0 -0.0042 -0.042 0 0.0042 -0.042 0 0.005118 -0.041817 0 0.005897 -0.041297 0 0.006417 -0.040518 0 0.0066 -0.0396 0 0.0066 0.005 0 -0.0064 0.003 0.006 -0.0064 -0.0348 0.006 -0.006233 -0.035642 0.006 -0.005756 -0.036356 0.006 -0.005042 -0.036833 0.006 -0.0042 -0.037 0.006 0.0042 -0.037 0.006 0.005042 -0.036833 0.006 0.005756 -0.036356 0.006 0.006233 -0.035642 0.006 0.0064 -0.0348 0.006 0.0064 0.003 0.006 -0.0052 0 0.012 -0.0052 -0.0271 0.012 -0.005055 -0.027827 0.012 -0.004644 -0.028444 0.012 -0.004027 -0.028855 0.012 -0.0033 -0.029 0.012 0.0033 -0.029 0.012 0.004027 -0.028855 0.012 0.004644 -0.028444 0.012 0.005055 -0.027827 0.012 0.0052 -0.0271 0.012 0.0052 0 0.012"/>
+                    <Normal vector="-0.9994 0 0.0333 -0.9956 0 0.094 -0.9806 0 0.1961 -0.9801 -0.1378 0.1428 -0.9702 -0.0985 0.2216 -0.9683 -0.0411 0.2464 -0.8356 -0.2497 0.4892 -0.8331 -0.335 0.4402 -0.8328 -0.4169 0.3643 -0.5674 -0.629 0.5313 -0.5658 -0.5489 0.6153 -0.5268 -0.1574 0.8353 -0.3188 -0.2759 0.9068 -0.2822 -0.7362 0.6151 -0.2813 -0.659 0.6976 -0.17 -0.1132 0.9789 -0.1479 -0.3287 0.9328 -0.0727 -0.7662 0.6385 -0.0696 -0.689 0.7214 -0.0324 -0.3308 0.9432 0 0 -1 0 0 1 0 0.8944 0.4472 0 0.9258 0.3781 0 0.9487 0.3162 0.0324 -0.3308 0.9431 0.0695 -0.689 0.7215 0.0727 -0.7662 0.6385 0.1479 -0.3287 0.9328 0.17 -0.1132 0.9789 0.2814 -0.6589 0.6976 0.2823 -0.7362 0.6151 0.3188 -0.2759 0.9068 0.5267 -0.1574 0.8353 0.5658 -0.5489 0.6153 0.5674 -0.6291 0.5313 0.8328 -0.4168 0.3643 0.8331 -0.335 0.4402 0.8356 -0.2497 0.4893 0.9683 -0.0411 0.2464 0.9702 -0.0985 0.2215 0.9801 -0.1378 0.1429 0.9806 0 0.1961 0.9956 0 0.094 0.9994 0 0.0333"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_1" translation="-0.129250005 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_1&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_1" description="drag to move chassis to black key 1" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_1" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_1_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_1_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 1 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_2" translation="-0.082249999 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_2&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_2" description="drag to move chassis to black key 2" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_2" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_2_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_2_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 2 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_3" translation="-0.0587499999 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_3&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_3" description="drag to move chassis to black key 3" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_3" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_3_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_3_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 3 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_4" translation="-0.0352500007 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_4&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_4" description="drag to move chassis to black key 4" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_4" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_4_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_4_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 4 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_5" translation="0.0117499996 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_5&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_5" description="drag to move chassis to black key 5" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_5" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_5_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_5_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 5 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_6" translation="0.0352500007 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_6&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_6" description="drag to move chassis to black key 6" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_6" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_6_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_6_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 6 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_7" translation="0.082249999 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_7&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_7" description="drag to move chassis to black key 7" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_7" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_7_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_7_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 7 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_8" translation="0.105750002 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_8&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_8" description="drag to move chassis to black key 8" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_8" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_8_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_8_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 8 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_black_key_9" translation="0.129250005 -0.00400000019 0.0260000005" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_black_key_9&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_black_key_9" description="drag to move chassis to black key 9" minPosition="0 0" maxPosition="0.00319999992 0"/>
+          <Transform DEF="J_chassis_to_black_key_9" translation="5.36441804e-10 0 0">
+            <Transform DEF="B_black_key_9_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/black_key_9_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;black key 9 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 -0.01 0.004">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_black_key_filler"/>
+                </Shape>
+              </Transform>
+              <Transform translation="0 -0.005 0.008">
+                <Shape>
+                  <Appearance USE="M_key_black"/>
+                  <IndexedFaceSet USE="G_Geom_6"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="B_display_module" translation="-0.0120000001 0.0668613315 0.0392608568" rotation="0.0830430085 -0.0830430085 0.993079915 1.57774041">
+          <MetadataSet containerField="metadata" name="usd">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/display_module&quot;"/>
+            <MetadataSet containerField="value" name="semantics:labels">
+              <MetadataString containerField="value" name="class" value="&quot;display module&quot;"/>
+            </MetadataSet>
+          </MetadataSet>
+          <Transform translation="0 0 0.003">
+            <Shape>
+              <Appearance DEF="M_display_glass">
+                <PhysicalMaterial baseColor="0.027212 0.068385 0.09463" metallic="0" roughness="0.5" transparency="0.55"/>
+              </Appearance>
+              <IndexedFaceSet DEF="G_display" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+                <Coordinate point="-0.025 -0.012 -0.003 -0.025 -0.012 0.003 -0.025 0.012 -0.003 -0.025 0.012 0.003 0.025 -0.012 -0.003 0.025 -0.012 0.003 0.025 0.012 -0.003 0.025 0.012 0.003"/>
+                <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+              </IndexedFaceSet>
+            </Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_0_0" translation="0.0149999997 0.0493578278 0.0363128968" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_0_0&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_0_0" description="drag to move chassis to knob 0 0" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_0_0" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_0_0_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_0_0_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 0 0 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance DEF="M_knob_dark">
+                    <PhysicalMaterial baseColor="0.017389 0.019607 0.021981" metallic="0" roughness="0.5"/>
+                  </Appearance>
+                  <IndexedFaceSet DEF="G_knob" coordIndex="1 0 4 -1 1 4 2 -1 2 4 5 -1 2 5 3 -1 4 0 6 -1 4 6 5 -1 5 6 7 -1 5 7 3 -1 6 0 8 -1 6 8 7 -1 7 8 9 -1 7 9 3 -1 8 0 10 -1 8 10 9 -1 9 10 11 -1 9 11 3 -1 10 0 12 -1 10 12 11 -1 11 12 13 -1 11 13 3 -1 12 0 14 -1 12 14 13 -1 13 14 15 -1 13 15 3 -1 14 0 16 -1 14 16 15 -1 15 16 17 -1 15 17 3 -1 16 0 18 -1 16 18 17 -1 17 18 19 -1 17 19 3 -1 18 0 20 -1 18 20 19 -1 19 20 21 -1 19 21 3 -1 20 0 22 -1 20 22 21 -1 21 22 23 -1 21 23 3 -1 22 0 24 -1 22 24 23 -1 23 24 25 -1 23 25 3 -1 24 0 26 -1 24 26 25 -1 25 26 27 -1 25 27 3 -1 26 0 28 -1 26 28 27 -1 27 28 29 -1 27 29 3 -1 28 0 30 -1 28 30 29 -1 29 30 31 -1 29 31 3 -1 30 0 32 -1 30 32 31 -1 31 32 33 -1 31 33 3 -1 32 0 34 -1 32 34 33 -1 33 34 35 -1 33 35 3 -1 34 0 36 -1 34 36 35 -1 35 36 37 -1 35 37 3 -1 36 0 38 -1 36 38 37 -1 37 38 39 -1 37 39 3 -1 38 0 40 -1 38 40 39 -1 39 40 41 -1 39 41 3 -1 40 0 42 -1 40 42 41 -1 41 42 43 -1 41 43 3 -1 42 0 44 -1 42 44 43 -1 43 44 45 -1 43 45 3 -1 44 0 46 -1 44 46 45 -1 45 46 47 -1 45 47 3 -1 46 0 48 -1 46 48 47 -1 47 48 49 -1 47 49 3 -1 48 0 50 -1 48 50 49 -1 49 50 51 -1 49 51 3 -1 50 0 52 -1 50 52 51 -1 51 52 53 -1 51 53 3 -1 52 0 54 -1 52 54 53 -1 53 54 55 -1 53 55 3 -1 54 0 56 -1 54 56 55 -1 55 56 57 -1 55 57 3 -1 56 0 58 -1 56 58 57 -1 57 58 59 -1 57 59 3 -1 58 0 60 -1 58 60 59 -1 59 60 61 -1 59 61 3 -1 60 0 62 -1 60 62 61 -1 61 62 63 -1 61 63 3 -1 62 0 64 -1 62 64 63 -1 63 64 65 -1 63 65 3 -1 64 0 66 -1 64 66 65 -1 65 66 67 -1 65 67 3 -1 66 0 68 -1 66 68 67 -1 67 68 69 -1 67 69 3 -1 68 0 70 -1 68 70 69 -1 69 70 71 -1 69 71 3 -1 70 0 72 -1 70 72 71 -1 71 72 73 -1 71 73 3 -1 72 0 74 -1 72 74 73 -1 73 74 75 -1 73 75 3 -1 74 0 76 -1 74 76 75 -1 75 76 77 -1 75 77 3 -1 76 0 78 -1 76 78 77 -1 77 78 79 -1 77 79 3 -1 78 0 80 -1 78 80 79 -1 79 80 81 -1 79 81 3 -1 80 0 82 -1 80 82 81 -1 81 82 83 -1 81 83 3 -1 82 0 84 -1 82 84 83 -1 83 84 85 -1 83 85 3 -1 84 0 86 -1 84 86 85 -1 85 86 87 -1 85 87 3 -1 86 0 88 -1 86 88 87 -1 87 88 89 -1 87 89 3 -1 88 0 90 -1 88 90 89 -1 89 90 91 -1 89 91 3 -1 90 0 92 -1 90 92 91 -1 91 92 93 -1 91 93 3 -1 92 0 94 -1 92 94 93 -1 93 94 95 -1 93 95 3 -1 94 0 96 -1 94 96 95 -1 95 96 97 -1 95 97 3 -1 96 0 98 -1 96 98 97 -1 97 98 99 -1 97 99 3 -1 98 0 100 -1 98 100 99 -1 99 100 101 -1 99 101 3 -1 100 0 102 -1 100 102 101 -1 101 102 103 -1 101 103 3 -1 102 0 104 -1 102 104 103 -1 103 104 105 -1 103 105 3 -1 104 0 106 -1 104 106 105 -1 105 106 107 -1 105 107 3 -1 106 0 108 -1 106 108 107 -1 107 108 109 -1 107 109 3 -1 108 0 110 -1 108 110 109 -1 109 110 111 -1 109 111 3 -1 110 0 112 -1 110 112 111 -1 111 112 113 -1 111 113 3 -1 112 0 114 -1 112 114 113 -1 113 114 115 -1 113 115 3 -1 114 0 116 -1 114 116 115 -1 115 116 117 -1 115 117 3 -1 116 0 118 -1 116 118 117 -1 117 118 119 -1 117 119 3 -1 118 0 120 -1 118 120 119 -1 119 120 121 -1 119 121 3 -1 120 0 122 -1 120 122 121 -1 121 122 123 -1 121 123 3 -1 122 0 124 -1 122 124 123 -1 123 124 125 -1 123 125 3 -1 124 0 126 -1 124 126 125 -1 125 126 127 -1 125 127 3 -1 126 0 128 -1 126 128 127 -1 127 128 129 -1 127 129 3 -1 128 0 1 -1 128 1 129 -1 129 1 2 -1 129 2 3 -1" solid="true" normalIndex="32 32 32 -1 65 64 65 -1 65 64 64 -1 33 33 33 -1 32 32 32 -1 64 62 64 -1 64 62 62 -1 33 33 33 -1 32 32 32 -1 62 60 62 -1 62 60 60 -1 33 33 33 -1 32 32 32 -1 60 58 60 -1 60 58 58 -1 33 33 33 -1 32 32 32 -1 58 56 58 -1 58 56 56 -1 33 33 33 -1 32 32 32 -1 56 54 56 -1 56 54 54 -1 33 33 33 -1 32 32 32 -1 54 52 54 -1 54 52 52 -1 33 33 33 -1 32 32 32 -1 52 50 52 -1 52 50 50 -1 33 33 33 -1 32 32 32 -1 50 48 50 -1 50 48 48 -1 33 33 33 -1 32 32 32 -1 48 46 48 -1 48 46 46 -1 33 33 33 -1 32 32 32 -1 46 44 46 -1 46 44 44 -1 33 33 33 -1 32 32 32 -1 44 42 44 -1 44 42 42 -1 33 33 33 -1 32 32 32 -1 42 40 42 -1 42 40 40 -1 33 33 33 -1 32 32 32 -1 40 38 40 -1 40 38 38 -1 33 33 33 -1 32 32 32 -1 38 36 38 -1 38 36 36 -1 33 33 33 -1 32 32 32 -1 36 34 36 -1 36 34 34 -1 33 33 33 -1 32 32 32 -1 34 30 34 -1 34 30 30 -1 33 33 33 -1 32 32 32 -1 30 28 30 -1 30 28 28 -1 33 33 33 -1 32 32 32 -1 28 26 28 -1 28 26 26 -1 33 33 33 -1 32 32 32 -1 26 24 26 -1 26 24 24 -1 33 33 33 -1 32 32 32 -1 24 22 24 -1 24 22 22 -1 33 33 33 -1 32 32 32 -1 22 20 22 -1 22 20 20 -1 33 33 33 -1 32 32 32 -1 20 18 20 -1 20 18 18 -1 33 33 33 -1 32 32 32 -1 18 16 18 -1 18 16 16 -1 33 33 33 -1 32 32 32 -1 16 14 16 -1 16 14 14 -1 33 33 33 -1 32 32 32 -1 14 12 14 -1 14 12 12 -1 33 33 33 -1 32 32 32 -1 12 10 12 -1 12 10 10 -1 33 33 33 -1 32 32 32 -1 10 8 10 -1 10 8 8 -1 33 33 33 -1 32 32 32 -1 8 6 8 -1 8 6 6 -1 33 33 33 -1 32 32 32 -1 6 4 6 -1 6 4 4 -1 33 33 33 -1 32 32 32 -1 4 2 4 -1 4 2 2 -1 33 33 33 -1 32 32 32 -1 2 0 2 -1 2 0 0 -1 33 33 33 -1 32 32 32 -1 0 1 0 -1 0 1 1 -1 33 33 33 -1 32 32 32 -1 1 3 1 -1 1 3 3 -1 33 33 33 -1 32 32 32 -1 3 5 3 -1 3 5 5 -1 33 33 33 -1 32 32 32 -1 5 7 5 -1 5 7 7 -1 33 33 33 -1 32 32 32 -1 7 9 7 -1 7 9 9 -1 33 33 33 -1 32 32 32 -1 9 11 9 -1 9 11 11 -1 33 33 33 -1 32 32 32 -1 11 13 11 -1 11 13 13 -1 33 33 33 -1 32 32 32 -1 13 15 13 -1 13 15 15 -1 33 33 33 -1 32 32 32 -1 15 17 15 -1 15 17 17 -1 33 33 33 -1 32 32 32 -1 17 19 17 -1 17 19 19 -1 33 33 33 -1 32 32 32 -1 19 21 19 -1 19 21 21 -1 33 33 33 -1 32 32 32 -1 21 23 21 -1 21 23 23 -1 33 33 33 -1 32 32 32 -1 23 25 23 -1 23 25 25 -1 33 33 33 -1 32 32 32 -1 25 27 25 -1 25 27 27 -1 33 33 33 -1 32 32 32 -1 27 29 27 -1 27 29 29 -1 33 33 33 -1 32 32 32 -1 29 31 29 -1 29 31 31 -1 33 33 33 -1 32 32 32 -1 31 35 31 -1 31 35 35 -1 33 33 33 -1 32 32 32 -1 35 37 35 -1 35 37 37 -1 33 33 33 -1 32 32 32 -1 37 39 37 -1 37 39 39 -1 33 33 33 -1 32 32 32 -1 39 41 39 -1 39 41 41 -1 33 33 33 -1 32 32 32 -1 41 43 41 -1 41 43 43 -1 33 33 33 -1 32 32 32 -1 43 45 43 -1 43 45 45 -1 33 33 33 -1 32 32 32 -1 45 47 45 -1 45 47 47 -1 33 33 33 -1 32 32 32 -1 47 49 47 -1 47 49 49 -1 33 33 33 -1 32 32 32 -1 49 51 49 -1 49 51 51 -1 33 33 33 -1 32 32 32 -1 51 53 51 -1 51 53 53 -1 33 33 33 -1 32 32 32 -1 53 55 53 -1 53 55 55 -1 33 33 33 -1 32 32 32 -1 55 57 55 -1 55 57 57 -1 33 33 33 -1 32 32 32 -1 57 59 57 -1 57 59 59 -1 33 33 33 -1 32 32 32 -1 59 61 59 -1 59 61 61 -1 33 33 33 -1 32 32 32 -1 61 63 61 -1 61 63 63 -1 33 33 33 -1 32 32 32 -1 63 65 63 -1 63 65 65 -1 33 33 33 -1">
+                    <Coordinate point="0 0 -0.005 0.008 0 -0.005 0.008 0 0.005 0 0 0.005 0.00796148 0.000784137 -0.005 0.00796148 0.000784137 0.005 0.00784628 0.00156072 -0.005 0.00784628 0.00156072 0.005 0.00765552 0.00232228 -0.005 0.00765552 0.00232228 0.005 0.00739104 0.00306147 -0.005 0.00739104 0.00306147 0.005 0.00705537 0.00377117 -0.005 0.00705537 0.00377117 0.005 0.00665176 0.00444456 -0.005 0.00665176 0.00444456 0.005 0.00618408 0.00507515 -0.005 0.00618408 0.00507515 0.005 0.00565685 0.00565685 -0.005 0.00565685 0.00565685 0.005 0.00507515 0.00618408 -0.005 0.00507515 0.00618408 0.005 0.00444456 0.00665176 -0.005 0.00444456 0.00665176 0.005 0.00377117 0.00705537 -0.005 0.00377117 0.00705537 0.005 0.00306147 0.00739104 -0.005 0.00306147 0.00739104 0.005 0.00232228 0.00765552 -0.005 0.00232228 0.00765552 0.005 0.00156072 0.00784628 -0.005 0.00156072 0.00784628 0.005 0.000784137 0.00796148 -0.005 0.000784137 0.00796148 0.005 0 0.008 -0.005 0 0.008 0.005 -0.000784137 0.00796148 -0.005 -0.000784137 0.00796148 0.005 -0.00156072 0.00784628 -0.005 -0.00156072 0.00784628 0.005 -0.00232228 0.00765552 -0.005 -0.00232228 0.00765552 0.005 -0.00306147 0.00739104 -0.005 -0.00306147 0.00739104 0.005 -0.00377117 0.00705537 -0.005 -0.00377117 0.00705537 0.005 -0.00444456 0.00665176 -0.005 -0.00444456 0.00665176 0.005 -0.00507515 0.00618408 -0.005 -0.00507515 0.00618408 0.005 -0.00565685 0.00565685 -0.005 -0.00565685 0.00565685 0.005 -0.00618408 0.00507515 -0.005 -0.00618408 0.00507515 0.005 -0.00665176 0.00444456 -0.005 -0.00665176 0.00444456 0.005 -0.00705537 0.00377117 -0.005 -0.00705537 0.00377117 0.005 -0.00739104 0.00306147 -0.005 -0.00739104 0.00306147 0.005 -0.00765552 0.00232228 -0.005 -0.00765552 0.00232228 0.005 -0.00784628 0.00156072 -0.005 -0.00784628 0.00156072 0.005 -0.00796148 0.000784137 -0.005 -0.00796148 0.000784137 0.005 -0.008 0 -0.005 -0.008 0 0.005 -0.00796148 -0.000784137 -0.005 -0.00796148 -0.000784137 0.005 -0.00784628 -0.00156072 -0.005 -0.00784628 -0.00156072 0.005 -0.00765552 -0.00232228 -0.005 -0.00765552 -0.00232228 0.005 -0.00739104 -0.00306147 -0.005 -0.00739104 -0.00306147 0.005 -0.00705537 -0.00377117 -0.005 -0.00705537 -0.00377117 0.005 -0.00665176 -0.00444456 -0.005 -0.00665176 -0.00444456 0.005 -0.00618408 -0.00507515 -0.005 -0.00618408 -0.00507515 0.005 -0.00565685 -0.00565685 -0.005 -0.00565685 -0.00565685 0.005 -0.00507515 -0.00618408 -0.005 -0.00507515 -0.00618408 0.005 -0.00444456 -0.00665176 -0.005 -0.00444456 -0.00665176 0.005 -0.00377117 -0.00705537 -0.005 -0.00377117 -0.00705537 0.005 -0.00306147 -0.00739104 -0.005 -0.00306147 -0.00739104 0.005 -0.00232228 -0.00765552 -0.005 -0.00232228 -0.00765552 0.005 -0.00156072 -0.00784628 -0.005 -0.00156072 -0.00784628 0.005 -0.000784137 -0.00796148 -0.005 -0.000784137 -0.00796148 0.005 0 -0.008 -0.005 0 -0.008 0.005 0.000784137 -0.00796148 -0.005 0.000784137 -0.00796148 0.005 0.00156072 -0.00784628 -0.005 0.00156072 -0.00784628 0.005 0.00232228 -0.00765552 -0.005 0.00232228 -0.00765552 0.005 0.00306147 -0.00739104 -0.005 0.00306147 -0.00739104 0.005 0.00377117 -0.00705537 -0.005 0.00377117 -0.00705537 0.005 0.00444456 -0.00665176 -0.005 0.00444456 -0.00665176 0.005 0.00507515 -0.00618408 -0.005 0.00507515 -0.00618408 0.005 0.00565685 -0.00565685 -0.005 0.00565685 -0.00565685 0.005 0.00618408 -0.00507515 -0.005 0.00618408 -0.00507515 0.005 0.00665176 -0.00444456 -0.005 0.00665176 -0.00444456 0.005 0.00705537 -0.00377117 -0.005 0.00705537 -0.00377117 0.005 0.00739104 -0.00306147 -0.005 0.00739104 -0.00306147 0.005 0.00765552 -0.00232228 -0.005 0.00765552 -0.00232228 0.005 0.00784628 -0.00156072 -0.005 0.00784628 -0.00156072 0.005 0.00796148 -0.000784137 -0.005 0.00796148 -0.000784137 0.005"/>
+                    <Normal vector="-1 0 0 -0.9952 -0.098 0 -0.9952 0.098 0 -0.9808 -0.1951 0 -0.9808 0.1951 0 -0.9569 -0.2903 0 -0.9569 0.2903 0 -0.9239 -0.3827 0 -0.9239 0.3827 0 -0.8819 -0.4714 0 -0.8819 0.4714 0 -0.8315 -0.5556 0 -0.8315 0.5556 0 -0.773 -0.6344 0 -0.773 0.6344 0 -0.7071 -0.7071 0 -0.7071 0.7071 0 -0.6344 -0.773 0 -0.6344 0.773 0 -0.5556 -0.8315 0 -0.5556 0.8315 0 -0.4714 -0.8819 0 -0.4714 0.8819 0 -0.3827 -0.9239 0 -0.3827 0.9239 0 -0.2903 -0.9569 0 -0.2903 0.9569 0 -0.1951 -0.9808 0 -0.1951 0.9808 0 -0.098 -0.9952 0 -0.098 0.9952 0 0 -1 0 0 0 -1 0 0 1 0 1 0 0.098 -0.9952 0 0.098 0.9952 0 0.1951 -0.9808 0 0.1951 0.9808 0 0.2903 -0.9569 0 0.2903 0.9569 0 0.3827 -0.9239 0 0.3827 0.9239 0 0.4714 -0.8819 0 0.4714 0.8819 0 0.5556 -0.8315 0 0.5556 0.8315 0 0.6344 -0.773 0 0.6344 0.773 0 0.7071 -0.7071 0 0.7071 0.7071 0 0.773 -0.6344 0 0.773 0.6344 0 0.8315 -0.5556 0 0.8315 0.5556 0 0.8819 -0.4714 0 0.8819 0.4714 0 0.9239 -0.3827 0 0.9239 0.3827 0 0.9569 -0.2903 0 0.9569 0.2903 0 0.9808 -0.1951 0 0.9808 0.1951 0 0.9952 -0.098 0 0.9952 0.098 0 1 0 0"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_0_1" translation="0.0450000018 0.0493578278 0.0363128968" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_0_1&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_0_1" description="drag to move chassis to knob 0 1" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_0_1" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_0_1_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_0_1_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 0 1 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance USE="M_knob_dark"/>
+                  <IndexedFaceSet USE="G_knob"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_0_2" translation="0.075000003 0.0493578278 0.0363128968" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_0_2&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_0_2" description="drag to move chassis to knob 0 2" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_0_2" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_0_2_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_0_2_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 0 2 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance USE="M_knob_dark"/>
+                  <IndexedFaceSet USE="G_knob"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_0_3" translation="0.104999997 0.0493578278 0.0363128968" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_0_3&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_0_3" description="drag to move chassis to knob 0 3" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_0_3" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_0_3_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_0_3_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 0 3 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance USE="M_knob_dark"/>
+                  <IndexedFaceSet USE="G_knob"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_1_0" translation="0.0149999997 0.076585494 0.0408986099" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_1_0&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_1_0" description="drag to move chassis to knob 1 0" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_1_0" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_1_0_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_1_0_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 1 0 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance USE="M_knob_dark"/>
+                  <IndexedFaceSet USE="G_knob"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_1_1" translation="0.0450000018 0.076585494 0.0408986099" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_1_1&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_1_1" description="drag to move chassis to knob 1 1" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_1_1" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_1_1_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_1_1_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 1 1 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance USE="M_knob_dark"/>
+                  <IndexedFaceSet USE="G_knob"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_1_2" translation="0.075000003 0.076585494 0.0408986099" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_1_2&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_1_2" description="drag to move chassis to knob 1 2" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_1_2" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_1_2_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_1_2_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 1 2 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance USE="M_knob_dark"/>
+                  <IndexedFaceSet USE="G_knob"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_knob_1_3" translation="0.104999997 0.076585494 0.0408986099" rotation="1 0 0 1.73765155">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_knob_1_3&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_knob_1_3" description="drag to move chassis to knob 1 3" offset="-6.41842322e-09" minAngle="-2.19999996" maxAngle="2.19999996"/>
+          <Transform DEF="J_chassis_to_knob_1_3" rotation="0 1 0 -6.41842322e-09">
+            <Transform DEF="B_knob_1_3_part" rotation="-0.577350269 0.577350269 0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/knob_1_3_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;knob 1 3 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.005">
+                <Shape>
+                  <Appearance USE="M_knob_dark"/>
+                  <IndexedFaceSet USE="G_knob"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_pad_0_0" translation="0.152999997 0.0493578278 0.0363128968" rotation="-0.705873886 -0.0590263815 0.705873886 3.02367671">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_pad_0_0&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_pad_0_0" description="drag to move chassis to pad 0 0" minPosition="0 0" maxPosition="0.00249999994 0"/>
+          <Transform DEF="J_chassis_to_pad_0_0" translation="-5.39818974e-10 0 0">
+            <Transform DEF="B_pad_0_0_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/pad_0_0_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;pad 0 0 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.0025">
+                <Shape>
+                  <Appearance DEF="M_pad_rubber">
+                    <PhysicalMaterial baseColor="0.039682 0.043234 0.050876" metallic="0" roughness="0.5"/>
+                  </Appearance>
+                  <IndexedFaceSet DEF="G_pad" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+                    <Coordinate point="-0.012 -0.012 -0.0025 -0.012 -0.012 0.0025 -0.012 0.012 -0.0025 -0.012 0.012 0.0025 0.012 -0.012 -0.0025 0.012 -0.012 0.0025 0.012 0.012 -0.0025 0.012 0.012 0.0025"/>
+                    <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_pad_0_1" translation="0.182999998 0.0493578278 0.0363128968" rotation="-0.705873886 -0.0590263815 0.705873886 3.02367671">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_pad_0_1&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_pad_0_1" description="drag to move chassis to pad 0 1" minPosition="0 0" maxPosition="0.00249999994 0"/>
+          <Transform DEF="J_chassis_to_pad_0_1" translation="-5.39818974e-10 0 0">
+            <Transform DEF="B_pad_0_1_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/pad_0_1_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;pad 0 1 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.0025">
+                <Shape>
+                  <Appearance USE="M_pad_rubber"/>
+                  <IndexedFaceSet USE="G_pad"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_pad_1_0" translation="0.152999997 0.076585494 0.0408986099" rotation="-0.705873886 -0.0590263815 0.705873886 3.02367671">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_pad_1_0&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_pad_1_0" description="drag to move chassis to pad 1 0" minPosition="0 0" maxPosition="0.00249999994 0"/>
+          <Transform DEF="J_chassis_to_pad_1_0" translation="3.88236793e-10 0 0">
+            <Transform DEF="B_pad_1_0_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/pad_1_0_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;pad 1 0 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.0025">
+                <Shape>
+                  <Appearance USE="M_pad_rubber"/>
+                  <IndexedFaceSet USE="G_pad"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_pad_1_1" translation="0.182999998 0.076585494 0.0408986099" rotation="-0.705873886 -0.0590263815 0.705873886 3.02367671">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_pad_1_1&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_pad_1_1" description="drag to move chassis to pad 1 1" minPosition="0 0" maxPosition="0.00249999994 0"/>
+          <Transform DEF="J_chassis_to_pad_1_1" translation="3.8823679e-10 0 0">
+            <Transform DEF="B_pad_1_1_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/pad_1_1_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;pad 1 1 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.0025">
+                <Shape>
+                  <Appearance USE="M_pad_rubber"/>
+                  <IndexedFaceSet USE="G_pad"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_transport_button_0" translation="0.120999999 0.0302165709 0.033089105" rotation="-0.705873886 -0.0590263815 0.705873886 3.02367671">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_transport_button_0&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_transport_button_0" description="drag to move chassis to transport button 0" minPosition="0 0" maxPosition="0.00179999997 0" offset="-1.62255042e-09 0 0"/>
+          <Transform DEF="J_chassis_to_transport_button_0" translation="-1.62255042e-09 0 0">
+            <Transform DEF="B_transport_button_0_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/transport_button_0_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;transport button 0 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.002">
+                <Shape>
+                  <Appearance USE="M_accent_grey"/>
+                  <IndexedFaceSet DEF="G_transport_button" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+                    <Coordinate point="-0.005 -0.013 -0.002 -0.005 -0.013 0.002 -0.005 0.013 -0.002 -0.005 0.013 0.002 0.005 -0.013 -0.002 0.005 -0.013 0.002 0.005 0.013 -0.002 0.005 0.013 0.002"/>
+                    <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_transport_button_1" translation="0.143000007 0.0302165709 0.033089105" rotation="-0.705873886 -0.0590263815 0.705873886 3.02367671">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_transport_button_1&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_transport_button_1" description="drag to move chassis to transport button 1" minPosition="0 0" maxPosition="0.00179999997 0" offset="-1.62255041e-09 0 0"/>
+          <Transform DEF="J_chassis_to_transport_button_1" translation="-1.62255041e-09 0 0">
+            <Transform DEF="B_transport_button_1_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/transport_button_1_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;transport button 1 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.002">
+                <Shape>
+                  <Appearance USE="M_accent_grey"/>
+                  <IndexedFaceSet USE="G_transport_button"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_transport_button_2" translation="0.165000007 0.0302165709 0.033089105" rotation="-0.705873886 -0.0590263815 0.705873886 3.02367671">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_transport_button_2&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;prismatic&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <PlaneSensor DEF="S_chassis_to_transport_button_2" description="drag to move chassis to transport button 2" minPosition="0 0" maxPosition="0.00179999997 0" offset="-1.62255041e-09 0 0"/>
+          <Transform DEF="J_chassis_to_transport_button_2" translation="-1.62255041e-09 0 0">
+            <Transform DEF="B_transport_button_2_part" rotation="0.577350269 -0.577350269 -0.577350269 2.0943951">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/transport_button_2_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;transport button 2 part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.002">
+                <Shape>
+                  <Appearance USE="M_accent_grey"/>
+                  <IndexedFaceSet USE="G_transport_button"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="B_pitch_wheel_housing_part" translation="-0.224000007 0.0321614034 0.0334166586" rotation="0.0830430085 -0.0830430085 0.993079915 1.57774041">
+          <MetadataSet containerField="metadata" name="usd">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/pitch_wheel_housing_part&quot;"/>
+            <MetadataSet containerField="value" name="semantics:labels">
+              <MetadataString containerField="value" name="class" value="&quot;pitch wheel housing part&quot;"/>
+            </MetadataSet>
+          </MetadataSet>
+          <Transform translation="0 0 0.0015">
+            <Shape>
+              <Appearance USE="M_deck_black"/>
+              <IndexedFaceSet DEF="G_pitch_wheel_floor" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+                <Coordinate point="-0.006 -0.016 -0.0015 -0.006 -0.016 0.0015 -0.006 0.016 -0.0015 -0.006 0.016 0.0015 0.006 -0.016 -0.0015 0.006 -0.016 0.0015 0.006 0.016 -0.0015 0.006 0.016 0.0015"/>
+                <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+              </IndexedFaceSet>
+            </Shape>
+          </Transform>
+          <Transform translation="-0.0065 0 0.005">
+            <Shape>
+              <Appearance USE="M_deck_black"/>
+              <IndexedFaceSet DEF="G_pitch_wheel_left_cheek" coordIndex="1 3 0 -1 4 1 0 -1 0 3 2 -1 2 4 0 -1 1 7 3 -1 5 1 4 -1 5 7 1 -1 3 7 2 -1 6 4 2 -1 2 7 6 -1 6 5 4 -1 7 5 6 -1" solid="true" normalIndex="0 0 0 -1 1 1 1 -1 0 0 0 -1 2 2 2 -1 3 3 3 -1 1 1 1 -1 3 3 3 -1 4 4 4 -1 2 2 2 -1 4 4 4 -1 5 5 5 -1 5 5 5 -1">
+                <Coordinate point="-0.0015 -0.016 -0.005 -0.0015 -0.016 0.005 -0.0015 0.016 -0.005 -0.0015 0.016 0.005 0.0015 -0.016 -0.005 0.0015 -0.016 0.005 0.0015 0.016 -0.005 0.0015 0.016 0.005"/>
+                <Normal vector="-1 0 0 0 -1 0 0 0 -1 0 0 1 0 1 0 1 0 0"/>
+              </IndexedFaceSet>
+            </Shape>
+          </Transform>
+          <Transform translation="0.0065 0 0.005">
+            <Shape>
+              <Appearance USE="M_deck_black"/>
+              <IndexedFaceSet USE="G_pitch_wheel_left_cheek"/>
+            </Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_pitch_wheel" translation="-0.224000007 0.0314970762 0.037361104" rotation="0.0830430038 -0.0830430038 0.993079916 1.57774041">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_pitch_wheel&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_pitch_wheel" description="drag to move chassis to pitch wheel" offset="-9.03573736e-09" minAngle="-0.699999975" maxAngle="0.699999975"/>
+          <Transform DEF="J_chassis_to_pitch_wheel" rotation="0 1 0 -9.03573736e-09">
+            <Transform DEF="B_pitch_wheel_part">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/pitch_wheel_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;pitch wheel part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.007" rotation="1 0 0 1.57079636">
+                <Shape>
+                  <Appearance DEF="M_wheel_rubber">
+                    <PhysicalMaterial baseColor="0.013412 0.013412 0.015325" metallic="0" roughness="0.5"/>
+                  </Appearance>
+                  <IndexedFaceSet DEF="G_pitch_wheel" coordIndex="1 0 4 -1 1 4 2 -1 2 4 5 -1 2 5 3 -1 4 0 6 -1 4 6 5 -1 5 6 7 -1 5 7 3 -1 6 0 8 -1 6 8 7 -1 7 8 9 -1 7 9 3 -1 8 0 10 -1 8 10 9 -1 9 10 11 -1 9 11 3 -1 10 0 12 -1 10 12 11 -1 11 12 13 -1 11 13 3 -1 12 0 14 -1 12 14 13 -1 13 14 15 -1 13 15 3 -1 14 0 16 -1 14 16 15 -1 15 16 17 -1 15 17 3 -1 16 0 18 -1 16 18 17 -1 17 18 19 -1 17 19 3 -1 18 0 20 -1 18 20 19 -1 19 20 21 -1 19 21 3 -1 20 0 22 -1 20 22 21 -1 21 22 23 -1 21 23 3 -1 22 0 24 -1 22 24 23 -1 23 24 25 -1 23 25 3 -1 24 0 26 -1 24 26 25 -1 25 26 27 -1 25 27 3 -1 26 0 28 -1 26 28 27 -1 27 28 29 -1 27 29 3 -1 28 0 30 -1 28 30 29 -1 29 30 31 -1 29 31 3 -1 30 0 32 -1 30 32 31 -1 31 32 33 -1 31 33 3 -1 32 0 34 -1 32 34 33 -1 33 34 35 -1 33 35 3 -1 34 0 36 -1 34 36 35 -1 35 36 37 -1 35 37 3 -1 36 0 38 -1 36 38 37 -1 37 38 39 -1 37 39 3 -1 38 0 40 -1 38 40 39 -1 39 40 41 -1 39 41 3 -1 40 0 42 -1 40 42 41 -1 41 42 43 -1 41 43 3 -1 42 0 44 -1 42 44 43 -1 43 44 45 -1 43 45 3 -1 44 0 46 -1 44 46 45 -1 45 46 47 -1 45 47 3 -1 46 0 48 -1 46 48 47 -1 47 48 49 -1 47 49 3 -1 48 0 50 -1 48 50 49 -1 49 50 51 -1 49 51 3 -1 50 0 52 -1 50 52 51 -1 51 52 53 -1 51 53 3 -1 52 0 54 -1 52 54 53 -1 53 54 55 -1 53 55 3 -1 54 0 56 -1 54 56 55 -1 55 56 57 -1 55 57 3 -1 56 0 58 -1 56 58 57 -1 57 58 59 -1 57 59 3 -1 58 0 60 -1 58 60 59 -1 59 60 61 -1 59 61 3 -1 60 0 62 -1 60 62 61 -1 61 62 63 -1 61 63 3 -1 62 0 64 -1 62 64 63 -1 63 64 65 -1 63 65 3 -1 64 0 66 -1 64 66 65 -1 65 66 67 -1 65 67 3 -1 66 0 68 -1 66 68 67 -1 67 68 69 -1 67 69 3 -1 68 0 70 -1 68 70 69 -1 69 70 71 -1 69 71 3 -1 70 0 72 -1 70 72 71 -1 71 72 73 -1 71 73 3 -1 72 0 74 -1 72 74 73 -1 73 74 75 -1 73 75 3 -1 74 0 76 -1 74 76 75 -1 75 76 77 -1 75 77 3 -1 76 0 78 -1 76 78 77 -1 77 78 79 -1 77 79 3 -1 78 0 80 -1 78 80 79 -1 79 80 81 -1 79 81 3 -1 80 0 82 -1 80 82 81 -1 81 82 83 -1 81 83 3 -1 82 0 84 -1 82 84 83 -1 83 84 85 -1 83 85 3 -1 84 0 86 -1 84 86 85 -1 85 86 87 -1 85 87 3 -1 86 0 88 -1 86 88 87 -1 87 88 89 -1 87 89 3 -1 88 0 90 -1 88 90 89 -1 89 90 91 -1 89 91 3 -1 90 0 92 -1 90 92 91 -1 91 92 93 -1 91 93 3 -1 92 0 94 -1 92 94 93 -1 93 94 95 -1 93 95 3 -1 94 0 96 -1 94 96 95 -1 95 96 97 -1 95 97 3 -1 96 0 98 -1 96 98 97 -1 97 98 99 -1 97 99 3 -1 98 0 100 -1 98 100 99 -1 99 100 101 -1 99 101 3 -1 100 0 102 -1 100 102 101 -1 101 102 103 -1 101 103 3 -1 102 0 104 -1 102 104 103 -1 103 104 105 -1 103 105 3 -1 104 0 106 -1 104 106 105 -1 105 106 107 -1 105 107 3 -1 106 0 108 -1 106 108 107 -1 107 108 109 -1 107 109 3 -1 108 0 110 -1 108 110 109 -1 109 110 111 -1 109 111 3 -1 110 0 112 -1 110 112 111 -1 111 112 113 -1 111 113 3 -1 112 0 114 -1 112 114 113 -1 113 114 115 -1 113 115 3 -1 114 0 116 -1 114 116 115 -1 115 116 117 -1 115 117 3 -1 116 0 118 -1 116 118 117 -1 117 118 119 -1 117 119 3 -1 118 0 120 -1 118 120 119 -1 119 120 121 -1 119 121 3 -1 120 0 122 -1 120 122 121 -1 121 122 123 -1 121 123 3 -1 122 0 124 -1 122 124 123 -1 123 124 125 -1 123 125 3 -1 124 0 126 -1 124 126 125 -1 125 126 127 -1 125 127 3 -1 126 0 128 -1 126 128 127 -1 127 128 129 -1 127 129 3 -1 128 0 1 -1 128 1 129 -1 129 1 2 -1 129 2 3 -1" solid="true" normalIndex="32 32 32 -1 65 64 65 -1 65 64 64 -1 33 33 33 -1 32 32 32 -1 64 62 64 -1 64 62 62 -1 33 33 33 -1 32 32 32 -1 62 60 62 -1 62 60 60 -1 33 33 33 -1 32 32 32 -1 60 58 60 -1 60 58 58 -1 33 33 33 -1 32 32 32 -1 58 56 58 -1 58 56 56 -1 33 33 33 -1 32 32 32 -1 56 54 56 -1 56 54 54 -1 33 33 33 -1 32 32 32 -1 54 52 54 -1 54 52 52 -1 33 33 33 -1 32 32 32 -1 52 50 52 -1 52 50 50 -1 33 33 33 -1 32 32 32 -1 50 48 50 -1 50 48 48 -1 33 33 33 -1 32 32 32 -1 48 46 48 -1 48 46 46 -1 33 33 33 -1 32 32 32 -1 46 44 46 -1 46 44 44 -1 33 33 33 -1 32 32 32 -1 44 42 44 -1 44 42 42 -1 33 33 33 -1 32 32 32 -1 42 40 42 -1 42 40 40 -1 33 33 33 -1 32 32 32 -1 40 38 40 -1 40 38 38 -1 33 33 33 -1 32 32 32 -1 38 36 38 -1 38 36 36 -1 33 33 33 -1 32 32 32 -1 36 34 36 -1 36 34 34 -1 33 33 33 -1 32 32 32 -1 34 30 34 -1 34 30 30 -1 33 33 33 -1 32 32 32 -1 30 28 30 -1 30 28 28 -1 33 33 33 -1 32 32 32 -1 28 26 28 -1 28 26 26 -1 33 33 33 -1 32 32 32 -1 26 24 26 -1 26 24 24 -1 33 33 33 -1 32 32 32 -1 24 22 24 -1 24 22 22 -1 33 33 33 -1 32 32 32 -1 22 20 22 -1 22 20 20 -1 33 33 33 -1 32 32 32 -1 20 18 20 -1 20 18 18 -1 33 33 33 -1 32 32 32 -1 18 16 18 -1 18 16 16 -1 33 33 33 -1 32 32 32 -1 16 14 16 -1 16 14 14 -1 33 33 33 -1 32 32 32 -1 14 12 14 -1 14 12 12 -1 33 33 33 -1 32 32 32 -1 12 10 12 -1 12 10 10 -1 33 33 33 -1 32 32 32 -1 10 8 10 -1 10 8 8 -1 33 33 33 -1 32 32 32 -1 8 6 8 -1 8 6 6 -1 33 33 33 -1 32 32 32 -1 6 4 6 -1 6 4 4 -1 33 33 33 -1 32 32 32 -1 4 2 4 -1 4 2 2 -1 33 33 33 -1 32 32 32 -1 2 0 2 -1 2 0 0 -1 33 33 33 -1 32 32 32 -1 0 1 0 -1 0 1 1 -1 33 33 33 -1 32 32 32 -1 1 3 1 -1 1 3 3 -1 33 33 33 -1 32 32 32 -1 3 5 3 -1 3 5 5 -1 33 33 33 -1 32 32 32 -1 5 7 5 -1 5 7 7 -1 33 33 33 -1 32 32 32 -1 7 9 7 -1 7 9 9 -1 33 33 33 -1 32 32 32 -1 9 11 9 -1 9 11 11 -1 33 33 33 -1 32 32 32 -1 11 13 11 -1 11 13 13 -1 33 33 33 -1 32 32 32 -1 13 15 13 -1 13 15 15 -1 33 33 33 -1 32 32 32 -1 15 17 15 -1 15 17 17 -1 33 33 33 -1 32 32 32 -1 17 19 17 -1 17 19 19 -1 33 33 33 -1 32 32 32 -1 19 21 19 -1 19 21 21 -1 33 33 33 -1 32 32 32 -1 21 23 21 -1 21 23 23 -1 33 33 33 -1 32 32 32 -1 23 25 23 -1 23 25 25 -1 33 33 33 -1 32 32 32 -1 25 27 25 -1 25 27 27 -1 33 33 33 -1 32 32 32 -1 27 29 27 -1 27 29 29 -1 33 33 33 -1 32 32 32 -1 29 31 29 -1 29 31 31 -1 33 33 33 -1 32 32 32 -1 31 35 31 -1 31 35 35 -1 33 33 33 -1 32 32 32 -1 35 37 35 -1 35 37 37 -1 33 33 33 -1 32 32 32 -1 37 39 37 -1 37 39 39 -1 33 33 33 -1 32 32 32 -1 39 41 39 -1 39 41 41 -1 33 33 33 -1 32 32 32 -1 41 43 41 -1 41 43 43 -1 33 33 33 -1 32 32 32 -1 43 45 43 -1 43 45 45 -1 33 33 33 -1 32 32 32 -1 45 47 45 -1 45 47 47 -1 33 33 33 -1 32 32 32 -1 47 49 47 -1 47 49 49 -1 33 33 33 -1 32 32 32 -1 49 51 49 -1 49 51 51 -1 33 33 33 -1 32 32 32 -1 51 53 51 -1 51 53 53 -1 33 33 33 -1 32 32 32 -1 53 55 53 -1 53 55 55 -1 33 33 33 -1 32 32 32 -1 55 57 55 -1 55 57 57 -1 33 33 33 -1 32 32 32 -1 57 59 57 -1 57 59 59 -1 33 33 33 -1 32 32 32 -1 59 61 59 -1 59 61 61 -1 33 33 33 -1 32 32 32 -1 61 63 61 -1 61 63 63 -1 33 33 33 -1 32 32 32 -1 63 65 63 -1 63 65 65 -1 33 33 33 -1">
+                    <Coordinate point="0 0 -0.005 0.011 0 -0.005 0.011 0 0.005 0 0 0.005 0.010947 0.00107819 -0.005 0.010947 0.00107819 0.005 0.0107886 0.00214599 -0.005 0.0107886 0.00214599 0.005 0.0105263 0.00319313 -0.005 0.0105263 0.00319313 0.005 0.0101627 0.00420952 -0.005 0.0101627 0.00420952 0.005 0.00970113 0.00518536 -0.005 0.00970113 0.00518536 0.005 0.00914617 0.00611127 -0.005 0.00914617 0.00611127 0.005 0.00850311 0.00697833 -0.005 0.00850311 0.00697833 0.005 0.00777817 0.00777817 -0.005 0.00777817 0.00777817 0.005 0.00697833 0.00850311 -0.005 0.00697833 0.00850311 0.005 0.00611127 0.00914617 -0.005 0.00611127 0.00914617 0.005 0.00518536 0.00970113 -0.005 0.00518536 0.00970113 0.005 0.00420952 0.0101627 -0.005 0.00420952 0.0101627 0.005 0.00319313 0.0105263 -0.005 0.00319313 0.0105263 0.005 0.00214599 0.0107886 -0.005 0.00214599 0.0107886 0.005 0.00107819 0.010947 -0.005 0.00107819 0.010947 0.005 0 0.011 -0.005 0 0.011 0.005 -0.00107819 0.010947 -0.005 -0.00107819 0.010947 0.005 -0.00214599 0.0107886 -0.005 -0.00214599 0.0107886 0.005 -0.00319313 0.0105263 -0.005 -0.00319313 0.0105263 0.005 -0.00420952 0.0101627 -0.005 -0.00420952 0.0101627 0.005 -0.00518536 0.00970113 -0.005 -0.00518536 0.00970113 0.005 -0.00611127 0.00914617 -0.005 -0.00611127 0.00914617 0.005 -0.00697833 0.00850311 -0.005 -0.00697833 0.00850311 0.005 -0.00777817 0.00777817 -0.005 -0.00777817 0.00777817 0.005 -0.00850311 0.00697833 -0.005 -0.00850311 0.00697833 0.005 -0.00914617 0.00611127 -0.005 -0.00914617 0.00611127 0.005 -0.00970113 0.00518536 -0.005 -0.00970113 0.00518536 0.005 -0.0101627 0.00420952 -0.005 -0.0101627 0.00420952 0.005 -0.0105263 0.00319313 -0.005 -0.0105263 0.00319313 0.005 -0.0107886 0.00214599 -0.005 -0.0107886 0.00214599 0.005 -0.010947 0.00107819 -0.005 -0.010947 0.00107819 0.005 -0.011 0 -0.005 -0.011 0 0.005 -0.010947 -0.00107819 -0.005 -0.010947 -0.00107819 0.005 -0.0107886 -0.00214599 -0.005 -0.0107886 -0.00214599 0.005 -0.0105263 -0.00319313 -0.005 -0.0105263 -0.00319313 0.005 -0.0101627 -0.00420952 -0.005 -0.0101627 -0.00420952 0.005 -0.00970113 -0.00518536 -0.005 -0.00970113 -0.00518536 0.005 -0.00914617 -0.00611127 -0.005 -0.00914617 -0.00611127 0.005 -0.00850311 -0.00697833 -0.005 -0.00850311 -0.00697833 0.005 -0.00777817 -0.00777817 -0.005 -0.00777817 -0.00777817 0.005 -0.00697833 -0.00850311 -0.005 -0.00697833 -0.00850311 0.005 -0.00611127 -0.00914617 -0.005 -0.00611127 -0.00914617 0.005 -0.00518536 -0.00970113 -0.005 -0.00518536 -0.00970113 0.005 -0.00420952 -0.0101627 -0.005 -0.00420952 -0.0101627 0.005 -0.00319313 -0.0105263 -0.005 -0.00319313 -0.0105263 0.005 -0.00214599 -0.0107886 -0.005 -0.00214599 -0.0107886 0.005 -0.00107819 -0.010947 -0.005 -0.00107819 -0.010947 0.005 0 -0.011 -0.005 0 -0.011 0.005 0.00107819 -0.010947 -0.005 0.00107819 -0.010947 0.005 0.00214599 -0.0107886 -0.005 0.00214599 -0.0107886 0.005 0.00319313 -0.0105263 -0.005 0.00319313 -0.0105263 0.005 0.00420952 -0.0101627 -0.005 0.00420952 -0.0101627 0.005 0.00518536 -0.00970113 -0.005 0.00518536 -0.00970113 0.005 0.00611127 -0.00914617 -0.005 0.00611127 -0.00914617 0.005 0.00697833 -0.00850311 -0.005 0.00697833 -0.00850311 0.005 0.00777817 -0.00777817 -0.005 0.00777817 -0.00777817 0.005 0.00850311 -0.00697833 -0.005 0.00850311 -0.00697833 0.005 0.00914617 -0.00611127 -0.005 0.00914617 -0.00611127 0.005 0.00970113 -0.00518536 -0.005 0.00970113 -0.00518536 0.005 0.0101627 -0.00420952 -0.005 0.0101627 -0.00420952 0.005 0.0105263 -0.00319313 -0.005 0.0105263 -0.00319313 0.005 0.0107886 -0.00214599 -0.005 0.0107886 -0.00214599 0.005 0.010947 -0.00107819 -0.005 0.010947 -0.00107819 0.005"/>
+                    <Normal vector="-1 0 0 -0.9952 -0.098 0 -0.9952 0.098 0 -0.9808 -0.1951 0 -0.9808 0.1951 0 -0.9569 -0.2903 0 -0.9569 0.2903 0 -0.9239 -0.3827 0 -0.9239 0.3827 0 -0.8819 -0.4714 0 -0.8819 0.4714 0 -0.8315 -0.5556 0 -0.8315 0.5556 0 -0.773 -0.6344 0 -0.773 0.6344 0 -0.7071 -0.7071 0 -0.7071 0.7071 0 -0.6344 -0.773 0 -0.6344 0.773 0 -0.5556 -0.8315 0 -0.5556 0.8315 0 -0.4714 -0.8819 0 -0.4714 0.8819 0 -0.3827 -0.9239 0 -0.3827 0.9239 0 -0.2903 -0.9569 0 -0.2903 0.9569 0 -0.1951 -0.9808 0 -0.1951 0.9808 0 -0.098 -0.9952 0 -0.098 0.9952 0 0 -1 0 0 0 -1 0 0 1 0 1 0 0.098 -0.9952 0 0.098 0.9952 0 0.1951 -0.9808 0 0.1951 0.9808 0 0.2903 -0.9569 0 0.2903 0.9569 0 0.3827 -0.9239 0 0.3827 0.9239 0 0.4714 -0.8819 0 0.4714 0.8819 0 0.5556 -0.8315 0 0.5556 0.8315 0 0.6344 -0.773 0 0.6344 0.773 0 0.7071 -0.7071 0 0.7071 0.7071 0 0.773 -0.6344 0 0.773 0.6344 0 0.8315 -0.5556 0 0.8315 0.5556 0 0.8819 -0.4714 0 0.8819 0.4714 0 0.9239 -0.3827 0 0.9239 0.3827 0 0.9569 -0.2903 0 0.9569 0.2903 0 0.9808 -0.1951 0 0.9808 0.1951 0 0.9952 -0.098 0 0.9952 0.098 0 1 0 0"/>
+                  </IndexedFaceSet>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+        <Transform DEF="B_mod_wheel_housing_part" translation="-0.197999999 0.0321614034 0.0334166586" rotation="0.0830430085 -0.0830430085 0.993079915 1.57774041">
+          <MetadataSet containerField="metadata" name="usd">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/mod_wheel_housing_part&quot;"/>
+            <MetadataSet containerField="value" name="semantics:labels">
+              <MetadataString containerField="value" name="class" value="&quot;mod wheel housing part&quot;"/>
+            </MetadataSet>
+          </MetadataSet>
+          <Transform translation="0 0 0.0015">
+            <Shape>
+              <Appearance USE="M_deck_black"/>
+              <IndexedFaceSet USE="G_pitch_wheel_floor"/>
+            </Shape>
+          </Transform>
+          <Transform translation="-0.0065 0 0.005">
+            <Shape>
+              <Appearance USE="M_deck_black"/>
+              <IndexedFaceSet USE="G_pitch_wheel_left_cheek"/>
+            </Shape>
+          </Transform>
+          <Transform translation="0.0065 0 0.005">
+            <Shape>
+              <Appearance USE="M_deck_black"/>
+              <IndexedFaceSet USE="G_pitch_wheel_left_cheek"/>
+            </Shape>
+          </Transform>
+        </Transform>
+        <Transform DEF="F_chassis_to_mod_wheel" translation="-0.197999999 0.0314970762 0.037361104" rotation="0.0830430038 -0.0830430038 0.993079916 1.57774041">
+          <MetadataSet containerField="metadata" name="usd:joint">
+            <MetadataString containerField="value" name="path" value="&quot;/Asset/Joints/chassis_to_mod_wheel&quot;"/>
+            <MetadataString containerField="value" name="type" value="&quot;revolute&quot;"/>
+            <MetadataFloat containerField="value" name="sign" value="1"/>
+          </MetadataSet>
+          <CylinderSensor DEF="S_chassis_to_mod_wheel" description="drag to move chassis to mod wheel" offset="-9.03573736e-09" minAngle="-0.699999975" maxAngle="0.699999975"/>
+          <Transform DEF="J_chassis_to_mod_wheel" rotation="0 1 0 -9.03573736e-09">
+            <Transform DEF="B_mod_wheel_part">
+              <MetadataSet containerField="metadata" name="usd">
+                <MetadataString containerField="value" name="path" value="&quot;/Asset/Links/mod_wheel_part&quot;"/>
+                <MetadataSet containerField="value" name="semantics:labels">
+                  <MetadataString containerField="value" name="class" value="&quot;mod wheel part&quot;"/>
+                </MetadataSet>
+              </MetadataSet>
+              <Transform translation="0 0 0.007" rotation="1 0 0 1.57079636">
+                <Shape>
+                  <Appearance USE="M_wheel_rubber"/>
+                  <IndexedFaceSet USE="G_pitch_wheel"/>
+                </Shape>
+              </Transform>
+            </Transform>
+          </Transform>
+        </Transform>
+      </Transform>
+    </Transform>
+    <TimeSensor DEF="DemoClock" loop="true" cycleInterval="24"/>
+    <BooleanFilter DEF="DemoTouched"/>
+    <TimeTrigger DEF="DemoStop"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_0" key="0 0 0.0083333333 0.016666667 0.023809524 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_1" key="0 0.023809524 0.032142857 0.04047619 0.047619048 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_2" key="0 0.047619048 0.055952381 0.064285714 0.071428571 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_3" key="0 0.071428571 0.079761905 0.088095238 0.095238095 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_4" key="0 0.095238095 0.10357143 0.11190476 0.11904762 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_5" key="0 0.11904762 0.12738095 0.13571429 0.14285714 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_6" key="0 0.14285714 0.15119048 0.15952381 0.16666667 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_7" key="0 0.16666667 0.175 0.18333333 0.19047619 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_8" key="0 0.19047619 0.19880952 0.20714286 0.21428571 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_9" key="0 0.21428571 0.22261905 0.23095238 0.23809524 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_10" key="0 0.23809524 0.24642857 0.2547619 0.26190476 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_11" key="0 0.26190476 0.2702381 0.27857143 0.28571429 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_12" key="0 0.28571429 0.29404762 0.30238095 0.30952381 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_13" key="0 0.30952381 0.31785714 0.32619048 0.33333333 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_white_key_14" key="0 0.33333333 0.34166667 0.35 0.35714286 1" keyValue="-6.10947608e-10 0 0 -6.10947608e-10 0 0 0.00449999981 0 0 0 0 0 -6.10947608e-10 0 0 -6.10947608e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_0" key="0 0.35714286 0.36547619 0.37380952 0.38095238 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_1" key="0 0.38095238 0.38928571 0.39761905 0.4047619 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_2" key="0 0.4047619 0.41309524 0.42142857 0.42857143 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_3" key="0 0.42857143 0.43690476 0.4452381 0.45238095 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_4" key="0 0.45238095 0.46071429 0.46904762 0.47619048 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_5" key="0 0.47619048 0.48452381 0.49285714 0.5 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_6" key="0 0.5 0.50833333 0.51666667 0.52380952 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_7" key="0 0.52380952 0.53214286 0.54047619 0.54761905 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_8" key="0 0.54761905 0.55595238 0.56428571 0.57142857 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_black_key_9" key="0 0.57142857 0.5797619 0.58809524 0.5952381 1" keyValue="5.36441804e-10 0 0 5.36441804e-10 0 0 0.00319999992 0 0 0 0 0 5.36441804e-10 0 0 5.36441804e-10 0 0"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_0_0" key="0 0.5952381 0.59940476 0.60357143 0.60634921 0.60912698 0.61190476 0.61547619 0.61904762 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_0_1" key="0 0.61904762 0.62321429 0.62738095 0.63015873 0.63293651 0.63571429 0.63928571 0.64285714 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_0_2" key="0 0.64285714 0.64702381 0.65119048 0.65396825 0.65674603 0.65952381 0.66309524 0.66666667 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_0_3" key="0 0.66666667 0.67083333 0.675 0.67777778 0.68055556 0.68333333 0.68690476 0.69047619 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_1_0" key="0 0.69047619 0.69464286 0.69880952 0.7015873 0.70436508 0.70714286 0.71071429 0.71428571 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_1_1" key="0 0.71428571 0.71845238 0.72261905 0.72539683 0.7281746 0.73095238 0.73452381 0.73809524 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_1_2" key="0 0.73809524 0.7422619 0.74642857 0.74920635 0.75198413 0.7547619 0.75833333 0.76190476 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_knob_1_3" key="0 0.76190476 0.76607143 0.7702381 0.77301587 0.77579365 0.77857143 0.78214286 0.78571429 1" keyValue="0 1 0 -6.41842322e-09 0 1 0 -6.41842322e-09 0 1 0 1.09999998 0 1 0 2.19999996 0 1 0 0.73333332 0 1 0 -0.73333332 0 1 0 -2.19999996 0 1 0 -1.09999998 0 1 0 -6.41842313e-09 0 1 0 -6.41842322e-09"/>
+    <PositionInterpolator DEF="Demo_chassis_to_pad_0_0" key="0 0.78571429 0.79404762 0.80238095 0.80952381 1" keyValue="-5.39818974e-10 0 0 -5.39818974e-10 0 0 0.00249999994 0 0 0 0 0 -5.39818974e-10 0 0 -5.39818974e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_pad_0_1" key="0 0.80952381 0.81785714 0.82619048 0.83333333 1" keyValue="-5.39818974e-10 0 0 -5.39818974e-10 0 0 0.00249999994 0 0 0 0 0 -5.39818974e-10 0 0 -5.39818974e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_pad_1_0" key="0 0.83333333 0.84166667 0.85 0.85714286 1" keyValue="3.88236793e-10 0 0 3.88236793e-10 0 0 0.00249999994 0 0 0 0 0 3.88236793e-10 0 0 3.88236793e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_pad_1_1" key="0 0.85714286 0.86547619 0.87380952 0.88095238 1" keyValue="3.8823679e-10 0 0 3.8823679e-10 0 0 0.00249999994 0 0 0 0 0 3.8823679e-10 0 0 3.8823679e-10 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_transport_button_0" key="0 0.88095238 0.88928571 0.89761905 0.9047619 1" keyValue="-1.62255042e-09 0 0 -1.62255042e-09 0 0 0.00179999997 0 0 0 0 0 -1.62255042e-09 0 0 -1.62255042e-09 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_transport_button_1" key="0 0.9047619 0.91309524 0.92142857 0.92857143 1" keyValue="-1.62255041e-09 0 0 -1.62255041e-09 0 0 0.00179999997 0 0 0 0 0 -1.62255041e-09 0 0 -1.62255041e-09 0 0"/>
+    <PositionInterpolator DEF="Demo_chassis_to_transport_button_2" key="0 0.92857143 0.93690476 0.9452381 0.95238095 1" keyValue="-1.62255041e-09 0 0 -1.62255041e-09 0 0 0.00179999997 0 0 0 0 0 -1.62255041e-09 0 0 -1.62255041e-09 0 0"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_pitch_wheel" key="0 0.95238095 0.96071429 0.96904762 0.97619048 1" keyValue="0 1 0 -9.03573736e-09 0 1 0 -9.03573736e-09 0 1 0 0.699999975 0 1 0 -0.699999975 0 1 0 -9.03573738e-09 0 1 0 -9.03573736e-09"/>
+    <OrientationInterpolator DEF="Demo_chassis_to_mod_wheel" key="0 0.97619048 0.98452381 0.99285714 1 1" keyValue="0 1 0 -9.03573736e-09 0 1 0 -9.03573736e-09 0 1 0 0.699999975 0 1 0 -0.699999975 0 1 0 -9.03573738e-09 0 1 0 -9.03573736e-09"/>
+    <ROUTE fromNode="S_chassis_to_white_key_0" fromField="translation_changed" toNode="J_chassis_to_white_key_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_1" fromField="translation_changed" toNode="J_chassis_to_white_key_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_2" fromField="translation_changed" toNode="J_chassis_to_white_key_2" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_3" fromField="translation_changed" toNode="J_chassis_to_white_key_3" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_4" fromField="translation_changed" toNode="J_chassis_to_white_key_4" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_5" fromField="translation_changed" toNode="J_chassis_to_white_key_5" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_6" fromField="translation_changed" toNode="J_chassis_to_white_key_6" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_7" fromField="translation_changed" toNode="J_chassis_to_white_key_7" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_8" fromField="translation_changed" toNode="J_chassis_to_white_key_8" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_9" fromField="translation_changed" toNode="J_chassis_to_white_key_9" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_10" fromField="translation_changed" toNode="J_chassis_to_white_key_10" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_11" fromField="translation_changed" toNode="J_chassis_to_white_key_11" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_12" fromField="translation_changed" toNode="J_chassis_to_white_key_12" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_13" fromField="translation_changed" toNode="J_chassis_to_white_key_13" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_14" fromField="translation_changed" toNode="J_chassis_to_white_key_14" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_0" fromField="translation_changed" toNode="J_chassis_to_black_key_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_1" fromField="translation_changed" toNode="J_chassis_to_black_key_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_2" fromField="translation_changed" toNode="J_chassis_to_black_key_2" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_3" fromField="translation_changed" toNode="J_chassis_to_black_key_3" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_4" fromField="translation_changed" toNode="J_chassis_to_black_key_4" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_5" fromField="translation_changed" toNode="J_chassis_to_black_key_5" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_6" fromField="translation_changed" toNode="J_chassis_to_black_key_6" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_7" fromField="translation_changed" toNode="J_chassis_to_black_key_7" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_8" fromField="translation_changed" toNode="J_chassis_to_black_key_8" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_9" fromField="translation_changed" toNode="J_chassis_to_black_key_9" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_0" fromField="rotation_changed" toNode="J_chassis_to_knob_0_0" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_1" fromField="rotation_changed" toNode="J_chassis_to_knob_0_1" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_2" fromField="rotation_changed" toNode="J_chassis_to_knob_0_2" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_3" fromField="rotation_changed" toNode="J_chassis_to_knob_0_3" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_0" fromField="rotation_changed" toNode="J_chassis_to_knob_1_0" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_1" fromField="rotation_changed" toNode="J_chassis_to_knob_1_1" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_2" fromField="rotation_changed" toNode="J_chassis_to_knob_1_2" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_3" fromField="rotation_changed" toNode="J_chassis_to_knob_1_3" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_pad_0_0" fromField="translation_changed" toNode="J_chassis_to_pad_0_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pad_0_1" fromField="translation_changed" toNode="J_chassis_to_pad_0_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pad_1_0" fromField="translation_changed" toNode="J_chassis_to_pad_1_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pad_1_1" fromField="translation_changed" toNode="J_chassis_to_pad_1_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_transport_button_0" fromField="translation_changed" toNode="J_chassis_to_transport_button_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_transport_button_1" fromField="translation_changed" toNode="J_chassis_to_transport_button_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_transport_button_2" fromField="translation_changed" toNode="J_chassis_to_transport_button_2" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pitch_wheel" fromField="rotation_changed" toNode="J_chassis_to_pitch_wheel" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_mod_wheel" fromField="rotation_changed" toNode="J_chassis_to_mod_wheel" toField="set_rotation"/>
+    <ROUTE fromNode="DemoTouched" fromField="inputTrue" toNode="DemoStop" toField="set_boolean"/>
+    <ROUTE fromNode="DemoStop" fromField="triggerTime" toNode="DemoClock" toField="set_stopTime"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_0" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_0" fromField="value_changed" toNode="J_chassis_to_white_key_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_0" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_1" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_1" fromField="value_changed" toNode="J_chassis_to_white_key_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_1" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_2" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_2" fromField="value_changed" toNode="J_chassis_to_white_key_2" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_2" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_3" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_3" fromField="value_changed" toNode="J_chassis_to_white_key_3" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_3" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_4" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_4" fromField="value_changed" toNode="J_chassis_to_white_key_4" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_4" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_5" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_5" fromField="value_changed" toNode="J_chassis_to_white_key_5" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_5" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_6" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_6" fromField="value_changed" toNode="J_chassis_to_white_key_6" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_6" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_7" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_7" fromField="value_changed" toNode="J_chassis_to_white_key_7" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_7" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_8" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_8" fromField="value_changed" toNode="J_chassis_to_white_key_8" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_8" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_9" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_9" fromField="value_changed" toNode="J_chassis_to_white_key_9" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_9" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_10" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_10" fromField="value_changed" toNode="J_chassis_to_white_key_10" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_10" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_11" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_11" fromField="value_changed" toNode="J_chassis_to_white_key_11" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_11" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_12" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_12" fromField="value_changed" toNode="J_chassis_to_white_key_12" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_12" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_13" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_13" fromField="value_changed" toNode="J_chassis_to_white_key_13" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_13" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_white_key_14" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_white_key_14" fromField="value_changed" toNode="J_chassis_to_white_key_14" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_white_key_14" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_0" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_0" fromField="value_changed" toNode="J_chassis_to_black_key_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_0" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_1" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_1" fromField="value_changed" toNode="J_chassis_to_black_key_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_1" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_2" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_2" fromField="value_changed" toNode="J_chassis_to_black_key_2" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_2" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_3" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_3" fromField="value_changed" toNode="J_chassis_to_black_key_3" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_3" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_4" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_4" fromField="value_changed" toNode="J_chassis_to_black_key_4" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_4" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_5" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_5" fromField="value_changed" toNode="J_chassis_to_black_key_5" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_5" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_6" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_6" fromField="value_changed" toNode="J_chassis_to_black_key_6" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_6" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_7" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_7" fromField="value_changed" toNode="J_chassis_to_black_key_7" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_7" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_8" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_8" fromField="value_changed" toNode="J_chassis_to_black_key_8" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_8" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_black_key_9" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_black_key_9" fromField="value_changed" toNode="J_chassis_to_black_key_9" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_black_key_9" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_0_0" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_0_0" fromField="value_changed" toNode="J_chassis_to_knob_0_0" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_0" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_0_1" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_0_1" fromField="value_changed" toNode="J_chassis_to_knob_0_1" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_1" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_0_2" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_0_2" fromField="value_changed" toNode="J_chassis_to_knob_0_2" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_2" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_0_3" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_0_3" fromField="value_changed" toNode="J_chassis_to_knob_0_3" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_0_3" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_1_0" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_1_0" fromField="value_changed" toNode="J_chassis_to_knob_1_0" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_0" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_1_1" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_1_1" fromField="value_changed" toNode="J_chassis_to_knob_1_1" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_1" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_1_2" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_1_2" fromField="value_changed" toNode="J_chassis_to_knob_1_2" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_2" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_knob_1_3" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_knob_1_3" fromField="value_changed" toNode="J_chassis_to_knob_1_3" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_knob_1_3" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_pad_0_0" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_pad_0_0" fromField="value_changed" toNode="J_chassis_to_pad_0_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pad_0_0" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_pad_0_1" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_pad_0_1" fromField="value_changed" toNode="J_chassis_to_pad_0_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pad_0_1" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_pad_1_0" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_pad_1_0" fromField="value_changed" toNode="J_chassis_to_pad_1_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pad_1_0" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_pad_1_1" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_pad_1_1" fromField="value_changed" toNode="J_chassis_to_pad_1_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_pad_1_1" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_transport_button_0" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_transport_button_0" fromField="value_changed" toNode="J_chassis_to_transport_button_0" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_transport_button_0" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_transport_button_1" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_transport_button_1" fromField="value_changed" toNode="J_chassis_to_transport_button_1" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_transport_button_1" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_transport_button_2" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_transport_button_2" fromField="value_changed" toNode="J_chassis_to_transport_button_2" toField="set_translation"/>
+    <ROUTE fromNode="S_chassis_to_transport_button_2" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_pitch_wheel" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_pitch_wheel" fromField="value_changed" toNode="J_chassis_to_pitch_wheel" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_pitch_wheel" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+    <ROUTE fromNode="DemoClock" fromField="fraction_changed" toNode="Demo_chassis_to_mod_wheel" toField="set_fraction"/>
+    <ROUTE fromNode="Demo_chassis_to_mod_wheel" fromField="value_changed" toNode="J_chassis_to_mod_wheel" toField="set_rotation"/>
+    <ROUTE fromNode="S_chassis_to_mod_wheel" fromField="isActive" toNode="DemoTouched" toField="set_boolean"/>
+  </Scene>
+</X3D>
