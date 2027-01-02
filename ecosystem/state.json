@@ -6,6 +6,14 @@
    "licence": "Apache-2.0",
    "notice": null
   },
+  "HannesStark/boltzgen": {
+   "date": "2026-12-13",
+   "head": "2841956",
+   "licence": "MIT",
+   "notice": null,
+   "released": "2026-05-01",
+   "version": "0.3.2"
+  },
   "KhronosGroup/ANARI-SDK": {
    "date": "2026-12-02",
    "head": "e0e371d",
@@ -97,8 +105,8 @@
    "notice": null
   },
   "NVIDIA-NeMo/Automodel": {
-   "date": "2026-12-31",
-   "head": "440071b",
+   "date": "2027-01-02",
+   "head": "e2b0272",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -127,8 +135,8 @@
    "notice": null
   },
   "NVIDIA-NeMo/Gym": {
-   "date": "2026-12-31",
-   "head": "fff12cb",
+   "date": "2027-01-02",
+   "head": "286157e",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -171,6 +179,12 @@
   "NVIDIA-Omniverse-blueprints/digital-twins-for-fluid-simulation": {
    "date": "2026-09-19",
    "head": "6261054",
+   "licence": "NVIDIA, proprietary",
+   "notice": null
+  },
+  "NVIDIA-Omniverse-blueprints/earth2-weather-analytics": {
+   "date": "2026-04-27",
+   "head": "d4cea36",
    "licence": "NVIDIA, proprietary",
    "notice": null
   },
@@ -1067,8 +1081,8 @@
    "notice": null
   },
   "NVIDIA/Model-Optimizer": {
-   "date": "2027-01-01",
-   "head": "354a73a",
+   "date": "2027-01-02",
+   "head": "06d4f92",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -1121,8 +1135,8 @@
    "notice": null
   },
   "NVIDIA/SkillEvaluator": {
-   "date": "2027-01-01",
-   "head": "5aef16f",
+   "date": "2027-01-02",
+   "head": "88f5bb8",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -1133,14 +1147,14 @@
    "notice": null
   },
   "NVIDIA/TensorRT-LLM": {
-   "date": "2027-01-01",
-   "head": "700486b",
+   "date": "2027-01-02",
+   "head": "c552cdc",
    "licence": "NVIDIA, proprietary",
    "notice": null
   },
   "NVIDIA/TensorRT-Model-Connect": {
    "date": "2027-01-01",
-   "head": "1acbc39",
+   "head": "efcac4c",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -1154,6 +1168,12 @@
    "date": "2026-12-08",
    "head": "dd26d1c",
    "licence": "BSD-3-Clause",
+   "notice": null
+  },
+  "NVIDIA/audio2face-3d": {
+   "date": "2025-09-24",
+   "head": "4d61b6b",
+   "licence": null,
    "notice": null
   },
   "NVIDIA/barney": {
@@ -1210,9 +1230,21 @@
    "licence": "NVIDIA, proprietary",
    "notice": null
   },
+  "NVIDIA/data-federation-mesh": {
+   "date": "2026-11-17",
+   "head": "7cc178f",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
   "NVIDIA/dgx-spark-playbooks": {
    "date": "2026-12-31",
    "head": "77cac74",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVIDIA/earth2mip": {
+   "date": "2026-01-28",
+   "head": "11680bd",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -1306,6 +1338,12 @@
    "licence": "Apache-2.0",
    "notice": null
   },
+  "NVIDIA/physicsnemo-curator": {
+   "date": "2026-10-20",
+   "head": "ee6aeda",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
   "NVIDIA/physicsnemo-sym": {
    "date": "2026-04-28",
    "head": "0c5f18c",
@@ -1337,8 +1375,8 @@
    "notice": null
   },
   "NVIDIA/stdexec": {
-   "date": "2026-12-31",
-   "head": "178dcd4",
+   "date": "2027-01-01",
+   "head": "420751c",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -1350,7 +1388,7 @@
   },
   "NVIDIA/warp": {
    "date": "2027-01-01",
-   "head": "e96f38a",
+   "head": "b0ad7bf",
    "licence": "Apache-2.0",
    "notice": null,
    "released": "2026-12-12",
@@ -1616,6 +1654,18 @@
    "licence": "non-commercial",
    "notice": null
   },
+  "NVlabs/GEM-X": {
+   "date": "2026-11-02",
+   "head": "4aef145",
+   "licence": "Apache-2.0",
+   "notice": null
+  },
+  "NVlabs/GENMO": {
+   "date": "2026-06-23",
+   "head": "16bebf4",
+   "licence": "non-commercial",
+   "notice": null
+  },
   "NVlabs/GR00T-WholeBodyControl": {
    "date": "2026-11-02",
    "head": "1e1ec4f",
@@ -1754,6 +1804,14 @@
    "licence": "Apache-2.0",
    "notice": null
   },
+  "NVlabs/sionna-rt": {
+   "date": "2026-12-16",
+   "head": "d17e2e4",
+   "licence": "Apache-2.0",
+   "notice": null,
+   "released": "2026-12-01",
+   "version": "2.2.1"
+  },
   "NVlabs/stylegan3": {
    "date": "2023-04-26",
    "head": "c233a91",
@@ -1786,6 +1844,12 @@
    "licence": null,
    "notice": null
   },
+  "colmap/colmap": {
+   "date": "2027-01-01",
+   "head": "018a4c4",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
   "google-deepmind/mujoco_warp": {
    "date": "2026-12-21",
    "head": "f2d09ae",
@@ -1799,6 +1863,12 @@
    "head": "b835888",
    "licence": "Apache-2.0",
    "notice": "\ud83d\udca1 IMPORTANT NOTE: This repository has been archived"
+  },
+  "isaac-for-healthcare/i4h-physics-simulation": {
+   "date": "2026-12-28",
+   "head": "f491b6d",
+   "licence": "Apache-2.0",
+   "notice": null
   },
   "isaac-for-healthcare/i4h-sensor-simulation": {
    "date": "2026-12-10",
@@ -1814,7 +1884,7 @@
   },
   "isaac-sim/IsaacAutomator": {
    "date": "2027-01-01",
-   "head": "995684e",
+   "head": "3bdc960",
    "licence": "Apache-2.0",
    "notice": null
   },
@@ -1825,8 +1895,8 @@
    "notice": null
   },
   "isaac-sim/IsaacLab": {
-   "date": "2027-01-01",
-   "head": "1d947f6",
+   "date": "2027-01-02",
+   "head": "619d106",
    "licence": "BSD-3-Clause",
    "notice": null,
    "released": "2026-12-19",
@@ -1870,6 +1940,20 @@
    "licence": "NVIDIA, proprietary",
    "notice": null
   },
+  "jwohlwend/boltz": {
+   "date": "2026-05-29",
+   "head": "b1ebfc4",
+   "licence": "MIT",
+   "notice": null,
+   "released": "2025-09-08",
+   "version": "2.2.1"
+  },
+  "mitsuba-renderer/mitsuba-blender": {
+   "date": "2026-09-23",
+   "head": "d3df446",
+   "licence": "BSD-3-Clause",
+   "notice": null
+  },
   "newton-physics/mujoco-usd-converter": {
    "date": "2026-12-14",
    "head": "3eec2d7",
@@ -1899,8 +1983,8 @@
    "notice": null
   },
   "newton-physics/newton-asv": {
-   "date": "2027-01-01",
-   "head": "14ced34",
+   "date": "2027-01-02",
+   "head": "1c24821",
    "licence": null,
    "notice": null
   },
@@ -2195,5 +2279,5 @@
    "notice": null
   }
  },
- "scanned": "2027-01-01"
+ "scanned": "2027-01-02"
 }

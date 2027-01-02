@@ -12,6 +12,7 @@
 | [`ATLAS.md`](ATLAS.md) | **The map.** Every NVIDIA surface × X3D touchpoint, each marked ✅ measured / 🔎 read / ⏳ not run |
 | [`STRATEGY.md`](STRATEGY.md) | **The plan.** Where USD is thin and X3D is not, the five moves (SimReady before export, behaviour, robots, ML beyond tokens, the web), the scoreboard |
 | [`docs/USD-TO-X3D.md`](docs/USD-TO-X3D.md) | **NVIDIA's robots and machines, draggable in a page.** USD joints to X3D sensors, judged by Newton; scenes in [`scenes/nvidia/`](scenes/nvidia/README.md) |
+| [`tracks/`](tracks/README.md) | **NVIDIA science and simulation in X3D.** Eight tracks with one shared contract; radio coverage and sound have results. What waits for a graphics card: [`docs/GPU-RUNLIST.md`](docs/GPU-RUNLIST.md) |
 | [`ECOSYSTEM.md`](ECOSYSTEM.md) | **NVIDIA's repositories**, each with a verdict for X3D; refreshed by `python tools/ecosystem.py scan`. Reading: [`docs/NVIDIA-ECOSYSTEM.md`](docs/NVIDIA-ECOSYSTEM.md) |
 | [`QUESTS.md`](QUESTS.md) | Ranked, claimable projects that make X3D's case on NVIDIA tech |
 | [`q12/`](q12/README.md) | **Q12 run 2.** X3D → Blender 5.3 → USD, judged by OpenUSD, the Omniverse Asset Validator and SimReady (executed), joined with x3d_mcp on 141 real files |
@@ -26,7 +27,7 @@ One trained 3DGS cloud through **four standards** — `.ply` → **X3D 4.1** `Ga
 
 ```bash
 pip install -e ".[dev]"            # numpy; usd-core>=26.3 for USD
-pytest -q                           # 26 tests, offline
+pytest -q                           # offline
 x3dnv-usd2x3d robot.usd robot.x3d --demo   # joints become drag sensors
 x3dnv-splats cloud.ply out.x3d out.usda out.glb --max-splats 20000
 x3dnv-probe --out receipts/         # needs NVIDIA_API_KEY (see AGENTS.md)

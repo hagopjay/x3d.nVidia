@@ -1,0 +1,74 @@
+{
+ "what": "ConvolverNode real-time factor, OfflineAudioContext, 10 s of noise, 3 runs each",
+ "safety_factor": 4,
+ "rows": [
+  {
+   "ir_s": 0.5,
+   "convolvers": 1,
+   "rtf_median": 263.2,
+   "rtf_min": 259.1,
+   "pass": true
+  },
+  {
+   "ir_s": 0.5,
+   "convolvers": 2,
+   "rtf_median": 133.5,
+   "rtf_min": 130.9,
+   "pass": true
+  },
+  {
+   "ir_s": 0.5,
+   "convolvers": 8,
+   "rtf_median": 32.1,
+   "rtf_min": 32.1,
+   "pass": true
+  },
+  {
+   "ir_s": 2,
+   "convolvers": 1,
+   "rtf_median": 101.4,
+   "rtf_min": 98.2,
+   "pass": true
+  },
+  {
+   "ir_s": 2,
+   "convolvers": 2,
+   "rtf_median": 51.7,
+   "rtf_min": 43,
+   "pass": true
+  },
+  {
+   "ir_s": 2,
+   "convolvers": 8,
+   "rtf_median": 9.2,
+   "rtf_min": 9,
+   "pass": true
+  },
+  {
+   "ir_s": 6,
+   "convolvers": 1,
+   "rtf_median": 39.6,
+   "rtf_min": 39,
+   "pass": true
+  },
+  {
+   "ir_s": 6,
+   "convolvers": 2,
+   "rtf_median": 17,
+   "rtf_min": 8.2,
+   "pass": true
+  },
+  {
+   "ir_s": 6,
+   "convolvers": 8,
+   "rtf_median": 2.5,
+   "rtf_min": 2,
+   "pass": false
+  }
+ ],
+ "chrome": "159.0.8154.112",
+ "host": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+  "cores": 4
+ }
+}

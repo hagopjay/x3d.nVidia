@@ -1,0 +1,23 @@
+{
+ "schema": "loom.receipt/1",
+ "asset": {
+  "path": "rf.x3d",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "bytes": 1
+ },
+ "generator": {
+  "script": "x3d.rf/src/field_to_x3d.py",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ "tools": {
+  "x3d-blender-io": "2.9.1"
+ },
+ "gates": [
+  {
+   "name": "xsd-4.0",
+   "tool": "lxml",
+   "result": "not_run",
+   "grade": "S"
+  }
+ ]
+}

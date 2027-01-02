@@ -122,6 +122,17 @@ The other 274 rules:
 
 **Every NVIDIA-side repository, with a verdict for X3D:** [`ECOSYSTEM.md`](ECOSYSTEM.md). What it adds up to: [`docs/NVIDIA-ECOSYSTEM.md`](docs/NVIDIA-ECOSYSTEM.md).
 
+### 3.2 Simulated fields and sound in X3D ✅ (2 Jan 2027, `tracks/`)
+
+| What | Result | Receipt |
+|---|---|---|
+| Sionna RT radio maps as X3D | six maps, 8,742 cells; read back by a separate reader within 0.026 dB against a derived 0.067; clicking each of six pins shows its map in X_ITE 16.9.3 | ✅ `receipts/rf-20270102-canyon.json` |
+| Sionna RT against the two-ray formula | 0.2% of the direct ray at worst over 12 to 400 m, inside the 0.35% single-precision bound | ✅ same |
+| Gradients through Sionna's radio map | aim: right to 0.26%; position: exactly zero though the true slope is not. Same on two machines | ✅ `receipts/rf-20270102-gradient-cpu.json` |
+| X3D `Convolver` in X_ITE | the shape is exact (1.8e-7); `normalize="false"` is ignored, 35.3 dB too quiet; inline source samples do not play from a valid file; workarounds for both | ✅ `receipts/acoustic-20270102-browser.json` |
+| Cost of room reverberation in Chrome | 2 s response, eight convolvers: 9 times faster than real time on 4 cores | ✅ `receipts/acoustic-20270102-rtf.json` |
+| The same on CUDA; DoMINO; Earth-2; SONIC | `null` | ⏳ `docs/GPU-RUNLIST.md` |
+
 ## 4. Splats and neural rendering on CUDA
 
 | Item | Facts | Checked | X3D angle |

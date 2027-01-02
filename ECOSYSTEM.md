@@ -2,13 +2,13 @@
 
 *Written by `python tools/ecosystem.py render`. Edit `ecosystem/catalogue.tsv`, not this page.*
 
-356 repositories, looked at on 2027-01-01. The reading of what it all means is in [`docs/NVIDIA-ECOSYSTEM.md`](docs/NVIDIA-ECOSYSTEM.md).
+369 repositories, looked at on 2027-01-02. The reading of what it all means is in [`docs/NVIDIA-ECOSYSTEM.md`](docs/NVIDIA-ECOSYSTEM.md).
 
 | Verdict | Repositories |
 |---|---|
-| **Used here** | 16 |
-| **Worth a quest next** | 33 |
-| **Watch** | 124 |
+| **Used here** | 18 |
+| **Worth a quest next** | 39 |
+| **Watch** | 129 |
 | **No X3D job** | 120 |
 | **Archived, deprecated or moved** | 63 |
 
@@ -32,6 +32,8 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 | [NVIDIA-Omniverse/usd-validate](https://github.com/NVIDIA-Omniverse/usd-validate) | 2026-12-02 | usd-validate 1.24.0 | Apache-2.0 | the current validator. Our round-tripped chest gets the same single remark as NVIDIA's own file (text instead of binary) |
 | [NVIDIA/simready-foundation](https://github.com/NVIDIA/simready-foundation) | 2026-11-23 |  | Apache-2.0 | the rules Isaac Sim checks assets against; x3d_mcp answers the 41 X3D can break |
 | [NVIDIA/warp](https://github.com/NVIDIA/warp) | 2027-01-01 | warp-lang 1.20.1 | Apache-2.0 | GPU physics and geometry from Python; runs Newton here on a CPU |
+| [NVlabs/sionna](https://github.com/NVlabs/sionna) | 2026-12-08 |  | Apache-2.0 | radio links and waves; its ray tracer is sionna-rt, which drew scenes/nvidia/radio-street-canyon.x3d |
+| [NVlabs/sionna-rt](https://github.com/NVlabs/sionna-rt) | 2026-12-16 | sionna-rt 2.2.1 | Apache-2.0 | radio ray tracer, Apache-2.0, runs on a CPU; aim can be optimised by gradient, position cannot (Q20) |
 | [NVlabs/USDCraft](https://github.com/NVlabs/USDCraft) | 2027-01-01 |  | Apache-2.0 | words or a picture to a jointed USD object, as Python code. Our best source of things to make interactive in X3D: 8 of its examples convert and pass. Writing new ones needs an OpenAI key; compiling its code does not. Code lives on branches v1 and v2, not main |
 | [PixarAnimationStudios/OpenUSD](https://github.com/PixarAnimationStudios/OpenUSD) | 2026-12-24 | usd-core 26.11 | see its licence file | the standard itself; every converter here sits on usd-core |
 
@@ -49,7 +51,7 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 | [NVIDIA-ISAAC-ROS/isaac_ros_nvblox](https://github.com/NVIDIA-ISAAC-ROS/isaac_ros_nvblox) | 2026-12-21 |  | Apache-2.0 | a robot's live 3D map; X3D can be its web view |
 | [NVIDIA-ISAAC-ROS/mujoco_ros2_control](https://github.com/NVIDIA-ISAAC-ROS/mujoco_ros2_control) | 2026-10-07 |  | Apache-2.0 | ROS 2 controllers on MuJoCo: joint states could drive the same robot in X3D over a socket |
 | [NVIDIA-NeMo/DataDesigner](https://github.com/NVIDIA-NeMo/DataDesigner) | 2026-12-18 |  | Apache-2.0 | builds training sets: X3D scenes with validator verdicts |
-| [NVIDIA-NeMo/Gym](https://github.com/NVIDIA-NeMo/Gym) | 2026-12-31 |  | Apache-2.0 | scores agents on tasks: x3d_mcp as the scorer makes "write valid X3D" a published benchmark |
+| [NVIDIA-NeMo/Gym](https://github.com/NVIDIA-NeMo/Gym) | 2027-01-02 |  | Apache-2.0 | scores agents on tasks: x3d_mcp as the scorer makes "write valid X3D" a published benchmark |
 | [NVIDIA-Omniverse/ANARI-USD](https://github.com/NVIDIA-Omniverse/ANARI-USD) | 2026-08-19 |  | Apache-2.0 | turns any ANARI renderer call into USD: a route from X3D browsers that speak ANARI |
 | [NVIDIA-Omniverse/kit-app-template](https://github.com/NVIDIA-Omniverse/kit-app-template) | 2026-12-10 |  | NVIDIA, proprietary | the starting point for an Omniverse app; an X3D import button would live here |
 | [NVIDIA-Omniverse/kit-usd-agents](https://github.com/NVIDIA-Omniverse/kit-usd-agents) | 2026-12-21 |  | Apache-2.0 | MCP servers for Kit and USD: pairs with x3d_mcp (Q16) |
@@ -65,10 +67,16 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 | [NVIDIA-Omniverse/usd-search](https://github.com/NVIDIA-Omniverse/usd-search) | 2026-11-20 |  | Apache-2.0 | find a 3D asset by describing it, now open source: intake for X3D scenes |
 | [NVIDIA/barney](https://github.com/NVIDIA/barney) | 2026-12-28 |  | Apache-2.0 | a path tracer behind the ANARI standard, for scientific data: a second witness for X3D frames |
 | [NVIDIA/cosmos](https://github.com/NVIDIA/cosmos) | 2026-12-28 |  | MIT | world model that can see, predict and generate: second judge of X3D frames, and realistic video from an X3D scene (Q7) |
+| [NVIDIA/earth2studio](https://github.com/NVIDIA/earth2studio) | 2026-12-29 |  | Apache-2.0 | weather models: rasters over time on Geospatial terrain (tracks/, after FL-06) |
 | [NVIDIA/MDL-SDK](https://github.com/NVIDIA/MDL-SDK) | 2026-12-14 |  | BSD-3-Clause | NVIDIA's material language. We read its common constants; this would bake the rest to textures |
-| [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | 2027-01-01 |  | Apache-2.0 | tests such a skill before it ships |
+| [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo) | 2026-12-27 |  | Apache-2.0 | learned physics, including the DoMINO wind model: pressure on a car body through the Field Layer (tracks/, FL-06) |
+| [NVIDIA/physicsnemo-cfd](https://github.com/NVIDIA/physicsnemo-cfd) | 2026-11-19 |  | Apache-2.0 | benchmarks and metrics for DoMINO and its relatives: the judge for the wind track |
+| [NVIDIA/SkillEvaluator](https://github.com/NVIDIA/SkillEvaluator) | 2027-01-02 |  | Apache-2.0 | tests such a skill before it ships |
 | [NVIDIA/skills](https://github.com/NVIDIA/skills) | 2026-12-31 |  | none found | NVIDIA's public library of agent skills: the format an X3D skill should ship in |
 | [NVlabs/curobo](https://github.com/NVlabs/curobo) | 2026-12-20 |  | Apache-2.0 | arm motion planning: plans become X3D interpolators on the converted arm |
+| [NVlabs/GEM-X](https://github.com/NVlabs/GEM-X) | 2026-11-02 |  | Apache-2.0 | the newer GEM models; weights on Hugging Face |
+| [NVlabs/GENMO](https://github.com/NVlabs/GENMO) | 2026-06-23 |  | non-commercial | human motion from video, text or music, now called GEM; feeds SONIC and H-Anim |
+| [NVlabs/GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) | 2026-11-02 |  | Apache-2.0 | SONIC: a released policy that makes a Unitree G1 follow human motion; the humanoid track and Q15 |
 | [nvpro-samples/vk_gaussian_splatting](https://github.com/nvpro-samples/vk_gaussian_splatting) | 2026-11-26 |  | Apache-2.0 | a splat viewer comparing several methods, with USD and ray tracing: a witness for the X3D splat node |
 | [nvpro-samples/vk_gltf_renderer](https://github.com/nvpro-samples/vk_gltf_renderer) | 2026-12-24 |  | Apache-2.0 | a path tracer and material reference for glTF, so for X3D's PhysicalMaterial too |
 | [PixarAnimationStudios/OpenUSD-proposals](https://github.com/PixarAnimationStudios/OpenUSD-proposals) | 2026-12-11 |  | none found | where changes to USD are argued: behaviour and interactivity are where X3D has something to show |
@@ -117,6 +125,7 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 
 | Repository | Date | Package | Licence | For X3D |
 |---|---|---|---|---|
+| [mitsuba-renderer/mitsuba-blender](https://github.com/mitsuba-renderer/mitsuba-blender) | 2026-09-23 |  | BSD-3-Clause | not NVIDIA; Blender to the scene format sionna-rt reads |
 | [NVIDIA-Omniverse/ovannotators](https://github.com/NVIDIA-Omniverse/ovannotators) | 2026-11-24 |  | Apache-2.0 | labels for training pictures; X3D metadata could feed it |
 | [NVIDIA-Omniverse/ovperf](https://github.com/NVIDIA-Omniverse/ovperf) | 2026-12-08 |  | Apache-2.0 | repeatable speed tests for Omniverse |
 | [NVIDIA-Omniverse/ovsensors](https://github.com/NVIDIA-Omniverse/ovsensors) | 2026-11-19 | ovsensors 0.2.0.1794902779 | NVIDIA, proprietary | camera, lidar and radar simulation; proprietary |
@@ -142,6 +151,7 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 | Repository | Date | Package | Licence | For X3D |
 |---|---|---|---|---|
 | [AcademySoftwareFoundation/openvdb](https://github.com/AcademySoftwareFoundation/openvdb) | 2026-12-18 |  | Apache-2.0 | the volume format; X3D's volume nodes need a slice or texture step |
+| [colmap/colmap](https://github.com/colmap/colmap) | 2027-01-01 |  | BSD-3-Clause | not NVIDIA; finds camera positions from photos, the first step to a splat room |
 | [nv-tlabs/ArtiFixer](https://github.com/nv-tlabs/ArtiFixer) | 2026-12-02 |  | Apache-2.0 | repairs and extends captured scenes |
 | [nv-tlabs/Difix3D](https://github.com/nv-tlabs/Difix3D) | 2025-06-27 |  | non-commercial | repairs bad views of a captured scene |
 | [nv-tlabs/flexicubes](https://github.com/nv-tlabs/flexicubes) | 2025-04-04 |  | Apache-2.0 | clean meshes from learned shapes |
@@ -165,16 +175,17 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 |---|---|---|---|---|
 | [NVIDIA-AI-Blueprints/digital-human](https://github.com/NVIDIA-AI-Blueprints/digital-human) | 2025-07-24 |  | Apache-2.0 | talking avatar reference; X3D H-Anim could be the light front end |
 | [nvidia-isaac/WBC-AGILE](https://github.com/nvidia-isaac/WBC-AGILE) | 2026-11-15 |  | none found | humanoid training recipes |
-| [NVlabs/GR00T-WholeBodyControl](https://github.com/NVlabs/GR00T-WholeBodyControl) | 2026-11-02 |  | Apache-2.0 | humanoid control policies; Q15's target |
+| [NVIDIA/audio2face-3d](https://github.com/NVIDIA/audio2face-3d) | 2025-09-24 |  | none found | face movement from speech; X3D has H-Anim displacers for faces |
 | [NVlabs/ProtoMotions](https://github.com/NVlabs/ProtoMotions) | 2026-12-01 |  | Apache-2.0 | simulated people; its motion could be baked to H-Anim |
 
 ### Robots
 
 | Repository | Date | Package | Licence | For X3D |
 |---|---|---|---|---|
+| [isaac-for-healthcare/i4h-physics-simulation](https://github.com/isaac-for-healthcare/i4h-physics-simulation) | 2026-12-28 |  | Apache-2.0 | medical physics, catheters in vessels: the surgery viewer would start here |
 | [isaac-for-healthcare/i4h-sensor-simulation](https://github.com/isaac-for-healthcare/i4h-sensor-simulation) | 2026-12-10 |  | Apache-2.0 | simulated ultrasound |
-| [isaac-for-healthcare/i4h-workflows](https://github.com/isaac-for-healthcare/i4h-workflows) | 2026-12-16 |  | Apache-2.0 | surgical robots; X3D has a medical history here |
-| [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) | 2027-01-01 | isaaclab 3.1.0 | BSD-3-Clause | robot learning; its assets are USD and so convertible |
+| [isaac-for-healthcare/i4h-workflows](https://github.com/isaac-for-healthcare/i4h-workflows) | 2026-12-16 |  | Apache-2.0 | surgical robots and a patient-twin tool; needs a 16 GB RTX card, 48 recommended |
+| [isaac-sim/IsaacLab](https://github.com/isaac-sim/IsaacLab) | 2027-01-02 | isaaclab 3.1.0 | BSD-3-Clause | robot learning; its assets are USD and so convertible |
 | [isaac-sim/IsaacLab-Arena](https://github.com/isaac-sim/IsaacLab-Arena) | 2026-12-22 |  | Apache-2.0 | robot skill tests |
 | [isaac-sim/IsaacSim](https://github.com/isaac-sim/IsaacSim) | 2026-12-17 | isaacsim 6.3.0.0 | Apache-2.0 | the robot simulator. Source now open; needs an RTX card. Loads what our X3D to USD path writes |
 | [isaac-sim/IsaacSim-ros_workspaces](https://github.com/isaac-sim/IsaacSim-ros_workspaces) | 2026-12-17 |  | Apache-2.0 | ROS 2 workspaces |
@@ -203,6 +214,7 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 | Repository | Date | Package | Licence | For X3D |
 |---|---|---|---|---|
 | [NVIDIA-Omniverse-blueprints/digital-twins-for-fluid-simulation](https://github.com/NVIDIA-Omniverse-blueprints/digital-twins-for-fluid-simulation) | 2026-09-19 |  | NVIDIA, proprietary | live wind-tunnel demo; X3D could be its web view |
+| [NVIDIA-Omniverse-blueprints/earth2-weather-analytics](https://github.com/NVIDIA-Omniverse-blueprints/earth2-weather-analytics) | 2026-04-27 |  | NVIDIA, proprietary | Omniverse weather viewer: the closest thing to compare an X3D weather page with |
 | [NVIDIA-Omniverse/connection-editor-example](https://github.com/NVIDIA-Omniverse/connection-editor-example) | 2024-12-23 |  | NVIDIA, proprietary | draws USD connections; the nearest thing to a ROUTE editor |
 | [NVIDIA-Omniverse/iot-samples](https://github.com/NVIDIA-Omniverse/iot-samples) | 2024-09-04 |  | MIT | live sensor values into USD; X3D does this with ROUTEs |
 | [NVIDIA-Omniverse/kit-app-template-launchable](https://github.com/NVIDIA-Omniverse/kit-app-template-launchable) | 2026-08-12 |  | Apache-2.0 | the same, in a rented browser session: no local RTX card needed |
@@ -230,11 +242,11 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 |---|---|---|---|---|
 | [NVIDIA-AI-Blueprints/nemotron-voice-agent](https://github.com/NVIDIA-AI-Blueprints/nemotron-voice-agent) | 2026-12-04 |  | Apache-2.0 | voice in and out: talk to an X3D world |
 | [NVIDIA-AI-Blueprints/video-search-and-summarization](https://github.com/NVIDIA-AI-Blueprints/video-search-and-summarization) | 2026-12-31 |  | Apache-2.0 | asks questions of video; could watch a running X3D scene |
-| [NVIDIA-NeMo/Automodel](https://github.com/NVIDIA-NeMo/Automodel) | 2026-12-31 |  | Apache-2.0 | fine-tuning recipes |
+| [NVIDIA-NeMo/Automodel](https://github.com/NVIDIA-NeMo/Automodel) | 2027-01-02 |  | Apache-2.0 | fine-tuning recipes |
 | [NVIDIA-NeMo/eval-author](https://github.com/NVIDIA-NeMo/eval-author) | 2026-12-22 |  | Apache-2.0 | writes test cases for agents |
 | [NVIDIA-NeMo/RL](https://github.com/NVIDIA-NeMo/RL) | 2027-01-01 |  | Apache-2.0 | trains a model on that score; needs GPUs |
 | [NVIDIA/cosmos-framework](https://github.com/NVIDIA/cosmos-framework) | 2026-12-31 |  | MIT | training code for Cosmos |
-| [NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer) | 2027-01-01 |  | Apache-2.0 | shrinks models; only if we train one |
+| [NVIDIA/Model-Optimizer](https://github.com/NVIDIA/Model-Optimizer) | 2027-01-02 |  | Apache-2.0 | shrinks models; only if we train one |
 | [NVIDIA/NemoClaw](https://github.com/NVIDIA/NemoClaw) | 2026-12-31 |  | Apache-2.0 | deploys agents from a file |
 | [NVIDIA/NOCA](https://github.com/NVIDIA/NOCA) | 2026-12-30 |  | Apache-2.0 | runs agents across desktops |
 | [NVlabs/kda](https://github.com/NVlabs/kda) | 2026-12-23 |  | Apache-2.0 | agents speed up CUDA code against an isolated judge: the same loop as our fidelity flywheel, pointed at GPU code |
@@ -246,12 +258,11 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 
 | Repository | Date | Package | Licence | For X3D |
 |---|---|---|---|---|
+| [HannesStark/boltzgen](https://github.com/HannesStark/boltzgen) | 2026-12-13 | boltzgen 0.3.2 | MIT | not NVIDIA; protein binder design, MIT. We show published designs only |
+| [jwohlwend/boltz](https://github.com/jwohlwend/boltz) | 2026-05-29 | boltz 2.2.1 | MIT | not NVIDIA; structure prediction that BoltzGen builds on |
 | [NVIDIA/cuda-python](https://github.com/NVIDIA/cuda-python) | 2026-12-30 |  | Apache-2.0 | CUDA from Python |
 | [NVIDIA/cuopt](https://github.com/NVIDIA/cuopt) | 2026-12-31 |  | Apache-2.0 | route planning; results draw well as X3D lines |
-| [NVIDIA/earth2studio](https://github.com/NVIDIA/earth2studio) | 2026-12-29 |  | Apache-2.0 | weather models: X3D Geospatial nodes can carry the result |
-| [NVIDIA/physicsnemo](https://github.com/NVIDIA/physicsnemo) | 2026-12-27 |  | Apache-2.0 | learned physics; fields could show as X3D volumes or colours |
-| [NVIDIA/physicsnemo-cfd](https://github.com/NVIDIA/physicsnemo-cfd) | 2026-11-19 |  | Apache-2.0 | the airflow part |
-| [NVlabs/sionna](https://github.com/NVlabs/sionna) | 2026-12-08 |  | Apache-2.0 | radio waves in a 3D scene; X3D could show coverage |
+| [NVIDIA/physicsnemo-curator](https://github.com/NVIDIA/physicsnemo-curator) | 2026-10-20 |  | Apache-2.0 | prepares simulation data for physicsnemo training |
 | [rapidsai/cugraph](https://github.com/rapidsai/cugraph) | 2026-12-14 |  | Apache-2.0 | graph layouts that X3D could show in 3D |
 
 ### Servers and devices
@@ -260,8 +271,10 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 |---|---|---|---|---|
 | [NVIDIA-AI-IOT/deepstream_python_apps](https://github.com/NVIDIA-AI-IOT/deepstream_python_apps) | 2026-04-01 |  | Apache-2.0 | camera analytics; detections could place objects in an X3D twin |
 | [NVIDIA-AI-IOT/jetson-generative-ai-playground](https://github.com/NVIDIA-AI-IOT/jetson-generative-ai-playground) | 2026-12-23 |  | MIT | models on a Jetson board |
+| [NVIDIA-BioNeMo/bionemo-framework](https://github.com/NVIDIA-BioNeMo/bionemo-framework) | 2026-12-18 |  | none found | biology models; the x3d.fold track shows published protein designs, not new ones |
 | [nvidia-holoscan/holohub](https://github.com/nvidia-holoscan/holohub) | 2026-12-16 |  | Apache-2.0 | its example library |
 | [nvidia-holoscan/holoscan-sdk](https://github.com/nvidia-holoscan/holoscan-sdk) | 2026-12-09 | holoscan 5.1.0 | Apache-2.0 | live sensor pipelines, often medical; X3D could be the remote view |
+| [NVIDIA/data-federation-mesh](https://github.com/NVIDIA/data-federation-mesh) | 2026-11-17 |  | Apache-2.0 | serves weather data to that viewer |
 | [NVIDIA/dgx-spark-playbooks](https://github.com/NVIDIA/dgx-spark-playbooks) | 2026-12-31 |  | Apache-2.0 | step-by-step local setups if a DGX Spark turns up |
 
 ## Archived, deprecated or moved
@@ -289,5 +302,5 @@ Date is the newest commit. Package is the newest release on PyPI that day. Licen
 - **Omniverse apps:** [NVIDIA-Omniverse/.github](https://github.com/NVIDIA-Omniverse/.github) (organisation page); [NVIDIA-Omniverse/deep-dive-into-microservices](https://github.com/NVIDIA-Omniverse/deep-dive-into-microservices) (course files); [NVIDIA-Omniverse/ext-7z](https://github.com/NVIDIA-Omniverse/ext-7z) (build copy); [NVIDIA-Omniverse/ext-cchardet](https://github.com/NVIDIA-Omniverse/ext-cchardet) (build copy); [NVIDIA-Omniverse/ext-eigen](https://github.com/NVIDIA-Omniverse/ext-eigen) (build copy); [NVIDIA-Omniverse/ext-libiconv](https://github.com/NVIDIA-Omniverse/ext-libiconv) (build copy); [NVIDIA-Omniverse/ext-qt5](https://github.com/NVIDIA-Omniverse/ext-qt5) (build copy); [NVIDIA-Omniverse/kit-automation-sample](https://github.com/NVIDIA-Omniverse/kit-automation-sample) (Kit interface tests); [NVIDIA-Omniverse/kit-extension-sample-apiconnect](https://github.com/NVIDIA-Omniverse/kit-extension-sample-apiconnect) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-asset-search](https://github.com/NVIDIA-Omniverse/kit-extension-sample-asset-search) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-csv-reader](https://github.com/NVIDIA-Omniverse/kit-extension-sample-csv-reader) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-defectsgen](https://github.com/NVIDIA-Omniverse/kit-extension-sample-defectsgen) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-excel-connection](https://github.com/NVIDIA-Omniverse/kit-extension-sample-excel-connection) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-gestures](https://github.com/NVIDIA-Omniverse/kit-extension-sample-gestures) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-reticle](https://github.com/NVIDIA-Omniverse/kit-extension-sample-reticle) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-scatter](https://github.com/NVIDIA-Omniverse/kit-extension-sample-scatter) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-spawn-prims](https://github.com/NVIDIA-Omniverse/kit-extension-sample-spawn-prims) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-ui-scene](https://github.com/NVIDIA-Omniverse/kit-extension-sample-ui-scene) (a small Kit extension lesson); [NVIDIA-Omniverse/kit-extension-sample-ui-window](https://github.com/NVIDIA-Omniverse/kit-extension-sample-ui-window) (a small Kit extension lesson); [NVIDIA-Omniverse/ovui](https://github.com/NVIDIA-Omniverse/ovui) (Omniverse's interface toolkit); [NVIDIA-Omniverse/python-osc](https://github.com/NVIDIA-Omniverse/python-osc) (build copy); [NVIDIA-Omniverse/shrinkwrap-sample](https://github.com/NVIDIA-Omniverse/shrinkwrap-sample) (convex hull sample)
 - **RTX Remix:** [NVIDIAGameWorks/ComfyUI](https://github.com/NVIDIAGameWorks/ComfyUI) (fork); [NVIDIAGameWorks/dxvk-remix](https://github.com/NVIDIAGameWorks/dxvk-remix) (its renderer); [NVIDIAGameWorks/dxvk-remix-test](https://github.com/NVIDIAGameWorks/dxvk-remix-test) (test copy); [NVIDIAGameWorks/rtx-remix-stats](https://github.com/NVIDIAGameWorks/rtx-remix-stats) (statistics); [NVIDIAGameWorks/rtx-remix-test](https://github.com/NVIDIAGameWorks/rtx-remix-test) (test copy); [NVIDIAGameWorks/test-dxvk-remix](https://github.com/NVIDIAGameWorks/test-dxvk-remix) (test copy); [NVIDIAGameWorks/test-toolkit-remix](https://github.com/NVIDIAGameWorks/test-toolkit-remix) (test copy)
 - **Models and agents:** [NVIDIA-NeMo/Curator](https://github.com/NVIDIA-NeMo/Curator) (cleans training text); [NVIDIA-NeMo/Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) (chat safety rules); [NVIDIA-NeMo/NeMo](https://github.com/NVIDIA-NeMo/NeMo) (speech models now); [NVIDIA/apex](https://github.com/NVIDIA/apex) (PyTorch training add-ons); [NVIDIA/garak](https://github.com/NVIDIA/garak) (attacks models to find holes); [NVIDIA/Megatron-LM](https://github.com/NVIDIA/Megatron-LM) (trains very large models); [NVIDIA/TensorRT](https://github.com/NVIDIA/TensorRT) (fast model serving); [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) (fast model serving); [NVIDIA/TensorRT-Model-Connect](https://github.com/NVIDIA/TensorRT-Model-Connect) (Hugging Face to TensorRT); [NVlabs/edm](https://github.com/NVlabs/edm) (diffusion research); [NVlabs/HMAR](https://github.com/NVlabs/HMAR) (image research); [NVlabs/MambaVision](https://github.com/NVlabs/MambaVision) (vision research); [NVlabs/stylegan3](https://github.com/NVlabs/stylegan3) (2021 image generator)
-- **GPU computing and science:** [NVIDIA/cccl](https://github.com/NVIDIA/cccl) (C++ CUDA libraries); [NVIDIA/cuda-quantum](https://github.com/NVIDIA/cuda-quantum) (quantum); [NVIDIA/cuEquivariance](https://github.com/NVIDIA/cuEquivariance) (maths for molecule models); [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) (matrix maths); [NVIDIA/DALI](https://github.com/NVIDIA/DALI) (loads training data); [NVIDIA/Fuser](https://github.com/NVIDIA/Fuser) (PyTorch compiler); [NVIDIA/gdrcopy](https://github.com/NVIDIA/gdrcopy) (memory copies); [NVIDIA/matx](https://github.com/NVIDIA/matx) (array maths in C++); [NVIDIA/nccl](https://github.com/NVIDIA/nccl) (links between GPUs); [NVIDIA/nvImageCodec](https://github.com/NVIDIA/nvImageCodec) (fast JPEG and friends); [NVIDIA/NVTX](https://github.com/NVIDIA/NVTX) (profiler marks); [NVIDIA/spark-rapids](https://github.com/NVIDIA/spark-rapids) (data processing); [NVIDIA/stdexec](https://github.com/NVIDIA/stdexec) (C++ scheduling); [rapidsai/cudf](https://github.com/rapidsai/cudf) (tables on the GPU); [rapidsai/cuml](https://github.com/rapidsai/cuml) (classic machine learning); [rapidsai/cuvs](https://github.com/rapidsai/cuvs) (vector search); [rapidsai/raft](https://github.com/rapidsai/raft) (building blocks for the above)
-- **Servers and devices:** [NVIDIA-BioNeMo/bionemo-framework](https://github.com/NVIDIA-BioNeMo/bionemo-framework) (biology models; X3D could show molecules, no demand seen); [nvidia-holoscan/holoscan-sensor-bridge](https://github.com/nvidia-holoscan/holoscan-sensor-bridge) (sensor hardware); [NVIDIA/gpu-operator](https://github.com/NVIDIA/gpu-operator) (GPUs in Kubernetes); [NVIDIA/k8s-device-plugin](https://github.com/NVIDIA/k8s-device-plugin) (GPUs in Kubernetes); [NVIDIA/nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-container-toolkit) (GPUs in containers); [NVIDIA/open-gpu-kernel-modules](https://github.com/NVIDIA/open-gpu-kernel-modules) (the Linux driver); [triton-inference-server/backend](https://github.com/triton-inference-server/backend) (its plug-in interface); [triton-inference-server/client](https://github.com/triton-inference-server/client) (its client); [triton-inference-server/dali_backend](https://github.com/triton-inference-server/dali_backend) (its image step); [triton-inference-server/server](https://github.com/triton-inference-server/server) (model server); [triton-inference-server/triton_cli](https://github.com/triton-inference-server/triton_cli) (its command line)
+- **GPU computing and science:** [NVIDIA/cccl](https://github.com/NVIDIA/cccl) (C++ CUDA libraries); [NVIDIA/cuda-quantum](https://github.com/NVIDIA/cuda-quantum) (quantum); [NVIDIA/cuEquivariance](https://github.com/NVIDIA/cuEquivariance) (maths for molecule models); [NVIDIA/cutlass](https://github.com/NVIDIA/cutlass) (matrix maths); [NVIDIA/DALI](https://github.com/NVIDIA/DALI) (loads training data); [NVIDIA/earth2mip](https://github.com/NVIDIA/earth2mip) (an older weather model runner, last changed January 2026; earth2studio is the live one); [NVIDIA/Fuser](https://github.com/NVIDIA/Fuser) (PyTorch compiler); [NVIDIA/gdrcopy](https://github.com/NVIDIA/gdrcopy) (memory copies); [NVIDIA/matx](https://github.com/NVIDIA/matx) (array maths in C++); [NVIDIA/nccl](https://github.com/NVIDIA/nccl) (links between GPUs); [NVIDIA/nvImageCodec](https://github.com/NVIDIA/nvImageCodec) (fast JPEG and friends); [NVIDIA/NVTX](https://github.com/NVIDIA/NVTX) (profiler marks); [NVIDIA/spark-rapids](https://github.com/NVIDIA/spark-rapids) (data processing); [NVIDIA/stdexec](https://github.com/NVIDIA/stdexec) (C++ scheduling); [rapidsai/cudf](https://github.com/rapidsai/cudf) (tables on the GPU); [rapidsai/cuml](https://github.com/rapidsai/cuml) (classic machine learning); [rapidsai/cuvs](https://github.com/rapidsai/cuvs) (vector search); [rapidsai/raft](https://github.com/rapidsai/raft) (building blocks for the above)
+- **Servers and devices:** [nvidia-holoscan/holoscan-sensor-bridge](https://github.com/nvidia-holoscan/holoscan-sensor-bridge) (sensor hardware); [NVIDIA/gpu-operator](https://github.com/NVIDIA/gpu-operator) (GPUs in Kubernetes); [NVIDIA/k8s-device-plugin](https://github.com/NVIDIA/k8s-device-plugin) (GPUs in Kubernetes); [NVIDIA/nvidia-container-toolkit](https://github.com/NVIDIA/nvidia-container-toolkit) (GPUs in containers); [NVIDIA/open-gpu-kernel-modules](https://github.com/NVIDIA/open-gpu-kernel-modules) (the Linux driver); [triton-inference-server/backend](https://github.com/triton-inference-server/backend) (its plug-in interface); [triton-inference-server/client](https://github.com/triton-inference-server/client) (its client); [triton-inference-server/dali_backend](https://github.com/triton-inference-server/dali_backend) (its image step); [triton-inference-server/server](https://github.com/triton-inference-server/server) (model server); [triton-inference-server/triton_cli](https://github.com/triton-inference-server/triton_cli) (its command line)

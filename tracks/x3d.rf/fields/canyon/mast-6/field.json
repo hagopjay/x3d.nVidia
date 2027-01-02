@@ -1,0 +1,76 @@
+{
+ "schema": "loom.field/1",
+ "id": "canyon-mast-6",
+ "producer": {
+  "name": "sionna-rt",
+  "version": "2.2.1",
+  "variant": "llvm_ad_mono_polarized"
+ },
+ "quantity": {
+  "name": "path_gain",
+  "unit": "dB",
+  "transform": "10log10"
+ },
+ "domain": {
+  "kind": "grid2d",
+  "origin_m": [
+   -94.76966857910156,
+   -61.7614631652832,
+   1.5
+  ],
+  "cell_size_m": [
+   4.0,
+   4.0
+  ],
+  "shape": [
+   47,
+   31
+  ],
+  "frame": "sionna scene",
+  "up_axis": "Z"
+ },
+ "values": {
+  "encoding": "f32le",
+  "file": "values.f32",
+  "count": 1457,
+  "sha256": "a8a6d57d19f1a5364fbfff5285ddec22c30fea3cc01df7ad20bfa8a5cdc7d2e7"
+ },
+ "range": {
+  "min": -112.1774673461914,
+  "max": -61.4078254699707
+ },
+ "colormap": {
+  "stops_sha256": "de04cfdfaf046ffef75d65b1f8a650bbce1e2d67b9cbdb6a45b5654455a4b169",
+  "vmin": -130.0,
+  "vmax": -60.0,
+  "bits": null,
+  "decimals": 3,
+  "dt_bound": 0.0009621461176048754
+ },
+ "provenance": {
+  "inputs": [
+   {
+    "path": "sionna.rt.scene.simple_street_canyon/simple_street_canyon.xml",
+    "sha256": "02e4c97a82dfa3fbcc42a1742ed28a3b64fdeeeb962a15f505445b38a9179dc0"
+   }
+  ],
+  "seed": 1,
+  "tool_versions": {
+   "sionna-rt": "2.2.1",
+   "mitsuba": "3.9.1",
+   "drjit": "1.5.0",
+   "numpy": "2.6.0",
+   "python": "3.13.18"
+  },
+  "mast_m": [
+   48.0,
+   0.5,
+   10.0
+  ],
+  "frequency_hz": 3500000000.0,
+  "samples_per_tx": 4000000,
+  "max_depth": 4,
+  "antenna": "isotropic, vertical"
+ },
+ "grade": "C"
+}

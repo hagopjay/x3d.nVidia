@@ -1,0 +1,37 @@
+{
+ "schema": "loom.fold.design/1",
+ "id": "example-only",
+ "source": {
+  "release": "TBD-FO-00",
+  "url": "https://example.invalid",
+  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "licence": "MIT"
+ },
+ "target": {
+  "name": "TBD",
+  "pdb_id": null,
+  "chains": [
+   "A"
+  ]
+ },
+ "binder": {
+  "modality": "nanobody",
+  "chains": [
+   "B"
+  ],
+  "length": 120
+ },
+ "provenance_tiers": {
+  "target_structure": "experimental",
+  "complex": "predicted",
+  "binding": "none"
+ },
+ "measured": null,
+ "interface": {
+  "cutoff_A": 4.0,
+  "residues": [
+   "A:12",
+   "B:33"
+  ]
+ }
+}

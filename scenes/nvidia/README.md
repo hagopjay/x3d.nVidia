@@ -17,3 +17,7 @@ Nine USD assets turned into X3D by `x3dnv.usd2x3d`. Open any of them in an X3D b
 Changed from the originals: converted to X3D, and the slimmed ones have fewer triangles. Each file's head names its exact source. Licence texts and NVIDIA's notice are in `licences/`.
 
 Make one again: `python tools/usd_slim.py in.usda slim.usdc --tolerance-mm 0.3` (needs `usd-optimize`, Python 3.12, its own environment), then `python -m x3dnv.usd2x3d slim.usdc out.x3d --demo`.
+
+## Radio coverage
+
+`radio-street-canyon.x3d`: how well a 3.5 GHz signal reaches the ground of a street from six antenna positions. Click a numbered pin to switch. Colours are NVIDIA Sionna RT's numbers, one flat square per 4 m cell, and grey means no signal arrives. Simulated with isotropic antennas, not measured. The buildings are Sionna's `simple_street_canyon` scene (Apache-2.0). Made by `tracks/x3d.rf/make_canyon_scene.py`.

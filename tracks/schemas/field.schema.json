@@ -1,0 +1,241 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "loom.field/1",
+ "title": "Field Layer descriptor",
+ "type": "object",
+ "required": [
+  "schema",
+  "id",
+  "producer",
+  "quantity",
+  "domain",
+  "values",
+  "range",
+  "colormap",
+  "provenance"
+ ],
+ "properties": {
+  "schema": {
+   "const": "loom.field/1"
+  },
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "producer": {
+   "type": "object",
+   "required": [
+    "name",
+    "version"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "version": {
+     "type": "string"
+    },
+    "variant": {
+     "type": "string"
+    }
+   }
+  },
+  "quantity": {
+   "type": "object",
+   "required": [
+    "name",
+    "unit"
+   ],
+   "properties": {
+    "name": {
+     "type": "string"
+    },
+    "unit": {
+     "type": "string"
+    },
+    "transform": {
+     "enum": [
+      "none",
+      "10log10",
+      "20log10",
+      "log10"
+     ]
+    }
+   }
+  },
+  "domain": {
+   "type": "object",
+   "required": [
+    "kind"
+   ],
+   "properties": {
+    "kind": {
+     "enum": [
+      "grid2d",
+      "mesh_corners",
+      "raster_time"
+     ]
+    },
+    "origin_m": {
+     "type": "array",
+     "items": {
+      "type": "number"
+     },
+     "minItems": 3,
+     "maxItems": 3
+    },
+    "cell_size_m": {
+     "type": "array",
+     "items": {
+      "type": "number",
+      "exclusiveMinimum": 0
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "shape": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "frame": {
+     "type": "string"
+    },
+    "up_axis": {
+     "enum": [
+      "Y",
+      "Z"
+     ]
+    }
+   }
+  },
+  "values": {
+   "type": "object",
+   "required": [
+    "encoding",
+    "file",
+    "count",
+    "sha256"
+   ],
+   "properties": {
+    "encoding": {
+     "enum": [
+      "f32le",
+      "f64le"
+     ]
+    },
+    "file": {
+     "type": "string"
+    },
+    "count": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    }
+   }
+  },
+  "range": {
+   "type": "object",
+   "required": [
+    "min",
+    "max"
+   ],
+   "properties": {
+    "min": {
+     "type": "number"
+    },
+    "max": {
+     "type": "number"
+    }
+   }
+  },
+  "colormap": {
+   "type": "object",
+   "required": [
+    "stops_sha256",
+    "vmin",
+    "vmax"
+   ],
+   "properties": {
+    "stops_sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "vmin": {
+     "type": "number"
+    },
+    "vmax": {
+     "type": "number"
+    },
+    "bits": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "decimals": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "dt_bound": {
+     "type": "number"
+    }
+   }
+  },
+  "provenance": {
+   "type": "object",
+   "required": [
+    "inputs",
+    "seed",
+    "tool_versions"
+   ],
+   "properties": {
+    "inputs": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "required": [
+       "path",
+       "sha256"
+      ],
+      "properties": {
+       "path": {
+        "type": "string"
+       },
+       "sha256": {
+        "type": "string",
+        "pattern": "^[0-9a-f]{64}$"
+       }
+      }
+     }
+    },
+    "seed": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    },
+    "tool_versions": {
+     "type": "object"
+    },
+    "host": {
+     "type": "object"
+    }
+   }
+  },
+  "grade": {
+   "enum": [
+    "C",
+    "L",
+    "S"
+   ]
+  }
+ }
+}

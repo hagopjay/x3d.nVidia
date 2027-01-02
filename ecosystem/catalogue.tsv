@@ -147,7 +147,7 @@ NVlabs/VoxFormer	splats	skip		driving research
 nv-tlabs/kimodo	motion	trial		text to human and humanoid motion, trained on licensed capture: a source for H-Anim
 nv-tlabs/ardy	motion	trial		motion written as you type: an H-Anim figure that follows instructions
 NVlabs/ProtoMotions	motion	watch		simulated people; its motion could be baked to H-Anim
-NVlabs/GR00T-WholeBodyControl	motion	watch		humanoid control policies; Q15's target
+NVlabs/GR00T-WholeBodyControl	motion	trial		SONIC: a released policy that makes a Unitree G1 follow human motion; the humanoid track and Q15
 nvidia-isaac/WBC-AGILE	motion	watch		humanoid training recipes
 NVIDIA-AI-Blueprints/digital-human	motion	watch		talking avatar reference; X3D H-Anim could be the light front end
 isaac-sim/IsaacSim	robots	watch	isaacsim	the robot simulator. Source now open; needs an RTX card. Loads what our X3D to USD path writes
@@ -178,7 +178,7 @@ NVIDIA-ISAAC-ROS/isaac_ros_common	robots	skip		build tools
 NVIDIA-ISAAC-ROS/isaac_ros_pose_estimation	robots	watch		object pose on a robot
 NVIDIA-ISAAC-ROS/isaac_ros_cumotion	robots	watch		arm planning on a robot
 NVIDIA/ncore	robots	watch		multi-sensor recordings; X3D could replay them
-isaac-for-healthcare/i4h-workflows	robots	watch		surgical robots; X3D has a medical history here
+isaac-for-healthcare/i4h-workflows	robots	watch		surgical robots and a patient-twin tool; needs a 16 GB RTX card, 48 recommended
 isaac-for-healthcare/i4h-sensor-simulation	robots	watch		simulated ultrasound
 NVIDIA-Omniverse/ovstream	web	trial	ovstream	sends rendered pixels to a browser and input back: X3D in the page, RTX behind it
 NVIDIA-Omniverse/web-viewer-sample	web	watch		the older streamed viewer; NVIDIA now points to its OV Web SDK sample
@@ -278,10 +278,10 @@ NVIDIA-AI-Blueprints/nemotron-voice-agent	models	watch		voice in and out: talk t
 NVIDIA-AI-Blueprints/rag	models	gone		deprecated October 2026
 NVIDIA/warp	compute	use	warp-lang	GPU physics and geometry from Python; runs Newton here on a CPU
 NVIDIA/cuda-python	compute	watch		CUDA from Python
-NVIDIA/physicsnemo	compute	watch		learned physics; fields could show as X3D volumes or colours
-NVIDIA/physicsnemo-cfd	compute	watch		the airflow part
+NVIDIA/physicsnemo	compute	trial		learned physics, including the DoMINO wind model: pressure on a car body through the Field Layer (tracks/, FL-06)
+NVIDIA/physicsnemo-cfd	compute	trial		benchmarks and metrics for DoMINO and its relatives: the judge for the wind track
 NVIDIA/physicsnemo-sym	compute	gone		merged into physicsnemo
-NVIDIA/earth2studio	compute	watch		weather models: X3D Geospatial nodes can carry the result
+NVIDIA/earth2studio	compute	trial		weather models: rasters over time on Geospatial terrain (tracks/, after FL-06)
 NVIDIA/cuEquivariance	compute	skip		maths for molecule models
 NVIDIA/cccl	compute	skip		C++ CUDA libraries
 NVIDIA/cutlass	compute	skip		matrix maths
@@ -304,7 +304,7 @@ rapidsai/cugraph	compute	watch		graph layouts that X3D could show in 3D
 rapidsai/cuvs	compute	skip		vector search
 rapidsai/cuspatial	compute	gone		final release April 2025
 rapidsai/raft	compute	skip		building blocks for the above
-NVlabs/sionna	compute	watch		radio waves in a 3D scene; X3D could show coverage
+NVlabs/sionna	compute	use		radio links and waves; its ray tracer is sionna-rt, which drew scenes/nvidia/radio-street-canyon.x3d
 NVIDIA/open-gpu-kernel-modules	infra	skip		the Linux driver
 NVIDIA/nvidia-container-toolkit	infra	skip		GPUs in containers
 NVIDIA/gpu-operator	infra	skip		GPUs in Kubernetes
@@ -320,7 +320,7 @@ nvidia-holoscan/holohub	infra	watch		its example library
 nvidia-holoscan/holoscan-sensor-bridge	infra	skip		sensor hardware
 NVIDIA-AI-IOT/deepstream_python_apps	infra	watch		camera analytics; detections could place objects in an X3D twin
 NVIDIA-AI-IOT/jetson-generative-ai-playground	infra	watch		models on a Jetson board
-NVIDIA-BioNeMo/bionemo-framework	infra	skip		biology models; X3D could show molecules, no demand seen
+NVIDIA-BioNeMo/bionemo-framework	infra	watch		biology models; the x3d.fold track shows published protein designs, not new ones
 NVIDIA-Omniverse/kit-extension-sample-excel-connection	kit	skip		a small Kit extension lesson
 NVIDIA-Omniverse/kit-extension-sample-gestures	kit	skip		a small Kit extension lesson
 NVIDIA-Omniverse/kit-extension-sample-apiconnect	kit	skip		a small Kit extension lesson
@@ -357,3 +357,16 @@ NVIDIA-RTX/godot	render	watch		path-traced Godot fork; Godot also exports to the
 NVIDIA-RTX/RTXMG-Sample-Assets	render	skip		art for RTXMG
 NVIDIA-RTX/RTXPT-Assets	render	skip		art for RTXPT
 NVIDIA-RTX/Streamline_Sample	render	skip		sample for Streamline
+NVlabs/sionna-rt	compute	use	sionna-rt	radio ray tracer, Apache-2.0, runs on a CPU; aim can be optimised by gradient, position cannot (Q20)
+NVlabs/GENMO	motion	trial		human motion from video, text or music, now called GEM; feeds SONIC and H-Anim
+NVlabs/GEM-X	motion	trial		the newer GEM models; weights on Hugging Face
+NVIDIA/physicsnemo-curator	compute	watch		prepares simulation data for physicsnemo training
+NVIDIA-Omniverse-blueprints/earth2-weather-analytics	kit	watch		Omniverse weather viewer: the closest thing to compare an X3D weather page with
+NVIDIA/data-federation-mesh	infra	watch		serves weather data to that viewer
+NVIDIA/earth2mip	compute	skip		an older weather model runner, last changed January 2026; earth2studio is the live one
+isaac-for-healthcare/i4h-physics-simulation	robots	watch		medical physics, catheters in vessels: the surgery viewer would start here
+NVIDIA/audio2face-3d	motion	watch		face movement from speech; X3D has H-Anim displacers for faces
+colmap/colmap	splats	watch		not NVIDIA; finds camera positions from photos, the first step to a splat room
+HannesStark/boltzgen	compute	watch	boltzgen	not NVIDIA; protein binder design, MIT. We show published designs only
+jwohlwend/boltz	compute	watch	boltz	not NVIDIA; structure prediction that BoltzGen builds on
+mitsuba-renderer/mitsuba-blender	render	watch		not NVIDIA; Blender to the scene format sionna-rt reads

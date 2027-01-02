@@ -4,7 +4,7 @@
 
 ## Short answer
 
-Yes, it is useful. NVIDIA now makes a great many 3D objects with working parts: robots, appliances, machines. They all end in OpenUSD, and moving their parts takes Isaac Sim, Omniverse or Newton. Among the 356 repositories we listed, we found none that opens such an object in a plain web page with its joints live. X3D has had the nodes for that as an ISO standard for decades, so this repository now does it: [`docs/USD-TO-X3D.md`](USD-TO-X3D.md).
+Yes, it is useful. NVIDIA now makes a great many 3D objects with working parts: robots, appliances, machines. They all end in OpenUSD, and moving their parts takes Isaac Sim, Omniverse or Newton. Among the first 356 repositories we listed, we found none that opens such an object in a plain web page with its joints live. X3D has had the nodes for that as an ISO standard for decades, so this repository now does it: [`docs/USD-TO-X3D.md`](USD-TO-X3D.md).
 
 That gives X3D a clear job on NVIDIA's ground: **the page where a simulated object can be handled by anyone.** It fits move M5 in `STRATEGY.md`, and it does not ask anyone to leave USD.
 
@@ -21,6 +21,12 @@ That gives X3D a clear job on NVIDIA's ground: **the page where a simulated obje
 | **Live robots** | nvblox, ROS 2 control on MuJoCo | X3D as the light web view |
 | **Agents** | NVIDIA skills, NeMo Gym, Kit's MCP servers | x3d_mcp as a tool and as an exact scorer |
 | **Model training and serving, Kubernetes, data tables** | TensorRT, Megatron, Triton, RAPIDS and more | no X3D job. Listed so nobody has to look again |
+
+## The second job, added 2 January 2027: showing what simulations found
+
+The first job was handling objects. The second is **seeing and hearing results**: radio coverage, wind, weather, sound, motion. NVIDIA's engines for these mostly write arrays, images and notebook previews. One contract now carries any such numbers into X3D with proof that the picture still holds them, and the first two tracks have results. The eight tracks, ordered by what they add to X3D, are in [`tracks/README.md`](../tracks/README.md).
+
+This is the part of the repository that can outgrow the rest, so it is built to: a track is one folder with a question, a work list and receipts, and a new engine adds a folder, not a new viewer.
 
 ## What is changing at NVIDIA
 

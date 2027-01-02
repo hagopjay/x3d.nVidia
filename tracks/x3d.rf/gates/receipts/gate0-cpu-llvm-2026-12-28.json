@@ -1,0 +1,68 @@
+{
+ "schema": "loom.receipt/1",
+ "what": "Sionna RadioMapSolver gradient gate",
+ "thresholds": {
+  "orientation_rel_err_max": 0.02,
+  "fd_signal_sigmas_min": 3.0
+ },
+ "noise_floor": {
+  "mean": 2.0302077174960687e-08,
+  "std": 3.3884982349983604e-11,
+  "rel_std": 0.001669040170518868
+ },
+ "orientation": {
+  "ad": [
+   7.880597285847557e-10,
+   2.9037222404326712e-08,
+   -1.502755558879798e-10
+  ],
+  "fd_y_h0.05": 2.8960940312572347e-08,
+  "rel_err_y": 0.0026339646065031194,
+  "pass": true
+ },
+ "position": {
+  "ad": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "fd_x": {
+   "per_seed": [
+    -7.198686091669515e-12,
+    -2.533084852984757e-12,
+    -1.4738432696503878e-11
+   ],
+   "mean": -8.156734547052716e-12,
+   "std": 6.1588165768653e-12,
+   "real_derivative": false
+  },
+  "fd_y": {
+   "per_seed": [
+    1.7720758194172959e-10,
+    1.5709744616287935e-10,
+    1.770419366664555e-10
+   ],
+   "mean": 1.7044898825702148e-10,
+   "std": 1.1563071253263214e-11,
+   "real_derivative": true
+  },
+  "ad_is_zero": true,
+  "verdict": "POSITION GRADIENT ABSENT: autodiff returns exact zeros while finite differences show a real derivative"
+ },
+ "tools": {
+  "sionna-rt": "2.2.1",
+  "mitsuba": "3.9.1",
+  "drjit": "1.5.0",
+  "numpy": "2.5.4",
+  "python": "3.12.3",
+  "variant": "llvm_ad_mono_polarized"
+ },
+ "host": {
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz"
+ },
+ "scene": "sionna.rt.scene.simple_street_canyon",
+ "samples_per_tx": 400000,
+ "wall_s": 14.8,
+ "script_sha256": "6fc8ac137c4484a9736b4fcf4d6f15c24213b654952f5e354ef3883ee55fa528"
+}

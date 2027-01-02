@@ -1,0 +1,68 @@
+{
+ "what": "X_ITE Convolver against numpy, recorded in Chrome",
+ "rows": {
+  "shipped": {
+   "peak": 0.0
+  },
+  "url": {
+   "nrmse": 1.7657115529282848e-07,
+   "gain": 0.017265238139200542,
+   "gain_db": -35.25654854110379,
+   "control_other_ir_nrmse": 0.1136088735059193
+  },
+  "url-rearm": {
+   "nrmse": 1.7570994373626672e-07,
+   "gain": 0.9999999200848968,
+   "gain_db": -6.941337945595619e-07,
+   "control_other_ir_nrmse": 0.1136088838793537
+  }
+ },
+ "web_audio_normalize_scale": 0.017265190208287574,
+ "web_audio_normalize_scale_db": -35.2565726544809,
+ "thresholds": {
+  "nrmse_max": 0.001,
+  "control_factor": 10.0,
+  "gain_max_db": 0.1
+ },
+ "ir_sha256": "ba837b5ffd389ac38f919fa5cdf1214789f638c0edcc5b44bdfa3e704e417b8e",
+ "period_samples": 14400,
+ "rate": 48000,
+ "browser": [
+  {
+   "scene": "shipped",
+   "xite": "16.9.3",
+   "state": "running",
+   "rate": 48000,
+   "peak": 0,
+   "chrome": "159.0.8154.112",
+   "log": []
+  },
+  {
+   "scene": "url",
+   "xite": "16.9.3",
+   "state": "running",
+   "rate": 48000,
+   "peak": 0.023176485672593117,
+   "chrome": "159.0.8154.112",
+   "log": []
+  },
+  {
+   "scene": "url-bypass",
+   "xite": "16.9.3",
+   "state": "running",
+   "rate": 48000,
+   "peak": 0.06599733233451843,
+   "chrome": "159.0.8154.112",
+   "log": []
+  },
+  {
+   "scene": "url-rearm",
+   "xite": "16.9.3",
+   "state": "running",
+   "rate": 48000,
+   "peak": 1.3423783779144287,
+   "chrome": "159.0.8154.112",
+   "log": []
+  }
+ ]
+}

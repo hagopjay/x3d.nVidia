@@ -26,6 +26,7 @@ This repo is the agentic home for **X3D × NVIDIA**. Several Claude sessions and
 |---|---|---|
 | Splats (PLY ⇄ X3D ⇄ USD ⇄ glTF), `x3dnv.splats` | this repo | ATLAS §1 |
 | NVIDIA catalog probes, `x3dnv.nim` / `x3dnv.probe` | this repo | same contract as x3d.lab PR #5's provider |
+| NVIDIA science and simulation (fields, sound, motion), `tracks/` | this repo | one track per engine; start at `tracks/README.md`; pick work with `python tracks/tools/tickets_lint.py` |
 | X3D → Blender → glTF/USD **meshes** | x3d.lab **Foundry** | don't duplicate; consume its outputs |
 | glTF → Unreal | x3d.lab Unreal session | `notebooks/unreal/` there |
 | X3D validation (XSD + semantics) | x3d_mcp fork | use it; `x3dnv.x3dcheck` is triage only |

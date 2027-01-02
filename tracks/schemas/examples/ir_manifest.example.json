@@ -1,0 +1,38 @@
+{
+ "schema": "loom.acoustic.ir/1",
+ "id": "gate-a0",
+ "fs": 48000,
+ "channels": 1,
+ "length": 48000,
+ "method": {
+  "kind": "synthetic",
+  "params": {
+   "t60_s": 0.6,
+   "seed": 7,
+   "peak_normalised": true
+  }
+ },
+ "t60": {
+  "estimator": "schroeder-T20",
+  "t60_s": 0.6044949319614786,
+  "slope_db_per_s": -99.25641527764454,
+  "dynamic_range_db": 103.84259245311154,
+  "fit_db": [
+   -5.0,
+   -25.0
+  ]
+ },
+ "normalize": false,
+ "embedding": {
+  "mode": "inline_mffloat",
+  "digits": 6
+ },
+ "sha256": "ba837b5ffd389ac38f919fa5cdf1214789f638c0edcc5b44bdfa3e704e417b8e",
+ "source": {
+  "fs": 48000,
+  "length": 14400,
+  "sha256": "3437cbb958f0a83db89ddedee00c81617d9b2d516326bb440a6091fa4fa12699"
+ },
+ "x3d_bytes": 697122,
+ "x3d_sha256": "f30b858810eb1bc1bf862e025d702086b78799c8b3a06228d8a2f6bbc56e64ea"
+}
