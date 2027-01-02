@@ -7,11 +7,11 @@ Ordered by what each adds to X3D. The order is a judgement.
 | | Track | NVIDIA engine | What X3D gains | State | Needs |
 |---|---|---|---|---|---|
 | done first | [`x3d.rf`](x3d.rf/SPEC.md) radio coverage | Sionna RT | measured fields on the ground, clickable | ✅ scene: `scenes/nvidia/radio-street-canyon.x3d` | CPU |
-| 1 | wind on a car | DoMINO in PhysicsNeMo | fields on any surface: heat, stress and weather reuse it | FL-06 open; first run can use this project's own wind solver | 40 GB GPU for DoMINO |
+| 1 | [`x3d.aero`](x3d.aero/SPEC.md) wind on a car | DoMINO in PhysicsNeMo, next; first run used our own solver | fields on any surface: heat, stress and weather reuse it | ✅ first run: four scenes, `scenes/nvidia/wind-*.x3d`; AE-03 next | 40 GB GPU for DoMINO |
 | 2 | humanoid motion | SONIC, Kimodo, GEM | the H-Anim standard driven by robot policies (Q15) | G1 already in X3D in the two-humanoids project | to be measured |
 | 3 | a room as robot training ground | 3DGRUT, Isaac Sim | one file with a splat scan and solid surfaces | splat bridge exists (ATLAS section 1) | NVIDIA GPU to train |
 | 4 | [`x3d.acoustic`](x3d.acoustic/docs/spike-report.md) a building you hear | none needed so far | the Sound component proven in a browser | ✅ go; AC-10 next | CPU |
-| 5 | local weather | Earth2Studio | fields over time on Geospatial terrain | after FL-06 | GPU |
+| 5 | local weather | Earth2Studio | fields over time on Geospatial terrain | after FL-07 | GPU |
 | 6 | [`x3d.fold`](x3d.fold/SPEC.md) designed proteins | BioNeMo; BoltzGen itself is MIT, not NVIDIA's | provenance shown in the scene | FO-00 first: find downloadable designs | CPU |
 | 7 | surgery viewer | Isaac for Healthcare | a teaching scene | education only, no patient data | 16 GB RTX GPU, 48 recommended |
 
@@ -28,6 +28,7 @@ The repository's [`AGENTS.md`](../AGENTS.md) wins where the two differ: receipts
 - **The antenna result holds on a second machine.** Position gradient exactly zero, aim right to 0.26% (`receipts/rf-20270102-gradient-cpu.json`).
 - **"Fixed seed gives an identical hash" is not true of Sionna on a CPU.** The same seed repeats to 0.00001 dB, not bit for bit. Compare with a tolerance. A different seed can move a single weak cell by 6 dB.
 - **The best mast depends on the question.** In the canyon, mast 3 covers the most ground (62% at -85 dB or better) and mast 4 has the best weakest spots (-96 dB). Average gain separates the six by only 1.3 dB.
+- **Our wind solver had an odd-even wobble.** Air caught in gaps one cell wide swung the force count by as much as the drag itself. Fixed in `x3d.aero`; the earlier wind film's run was not checked for it.
 
 ## Run
 

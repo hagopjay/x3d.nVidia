@@ -13,7 +13,7 @@ dependencies = ["numpy>=1.24"]
 [project.optional-dependencies]
 usd = ["usd-core>=26.3", "lxml"]
 dev = ["pytest>=8", "usd-core>=26.3", "pillow", "lxml"]
-tracks = ["scipy", "pyyaml", "jsonschema", "lxml"]
+tracks = ["scipy", "pyyaml", "jsonschema", "lxml", "pillow"]
 radio = ["sionna-rt==2.2.1"]
 newton = ["newton[importers]==1.8.0", "mujoco==4.0.1", "mujoco-warp==4.0.1", "lxml"]
 
@@ -26,6 +26,6 @@ x3dnv-usd2x3d = "x3dnv.usd2x3d:main"
 where = ["src"]
 
 [tool.pytest.ini_options]
-testpaths = ["tests", "tracks/tests", "tracks/x3d.acoustic/tests", "tracks/x3d.rf/tests"]
-pythonpath = ["src", "tracks", "tracks/x3d.acoustic", "tracks/x3d.rf"]
+testpaths = ["tests", "tracks/tests", "tracks/x3d.acoustic/tests", "tracks/x3d.rf/tests", "tracks/x3d.aero/tests"]
+pythonpath = ["src", "tracks", "tracks/x3d.acoustic", "tracks/x3d.rf", "tracks/x3d.aero"]
 addopts = "--import-mode=importlib"

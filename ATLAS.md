@@ -131,6 +131,8 @@ The other 274 rules:
 | Gradients through Sionna's radio map | aim: right to 0.26%; position: exactly zero though the true slope is not. Same on two machines | ✅ `receipts/rf-20270102-gradient-cpu.json` |
 | X3D `Convolver` in X_ITE | the shape is exact (1.8e-7); `normalize="false"` is ignored, 35.3 dB too quiet; inline source samples do not play from a valid file; workarounds for both | ✅ `receipts/acoustic-20270102-browser.json` |
 | Cost of room reverberation in Chrome | 2 s response, eight convolvers: 9 times faster than real time on 4 cores | ✅ `receipts/acoustic-20270102-rtf.json` |
+| Wind round a car in five shapes, own solver, in X3D | 1.3 million pressures and speeds read back within bounds; air brake +21% and no wing -12% drag on two grids, open top and long tail too close to call; a body of known drag reads 1.7 times too high, so compare shapes only | ✅ `receipts/aero-20270102-shapes.json` |
+| X3D `VolumeData` in X_ITE 16.9.3 | draws an `OpacityMapVolumeStyle` cloud from an inline `PixelTexture3D`; the XML schema wrongly refuses its `transferFunction` | ✅ `tracks/x3d.aero/SPEC.md` |
 | The same on CUDA; DoMINO; Earth-2; SONIC | `null` | ⏳ `docs/GPU-RUNLIST.md` |
 
 ## 4. Splats and neural rendering on CUDA

@@ -21,3 +21,16 @@ Make one again: `python tools/usd_slim.py in.usda slim.usdc --tolerance-mm 0.3` 
 ## Radio coverage
 
 `radio-street-canyon.x3d`: how well a 3.5 GHz signal reaches the ground of a street from six antenna positions. Click a numbered pin to switch. Colours are NVIDIA Sionna RT's numbers, one flat square per 4 m cell, and grey means no signal arrives. Simulated with isotropic antennas, not measured. The buildings are Sionna's `simple_street_canyon` scene (Apache-2.0). Made by `tracks/x3d.rf/make_canyon_scene.py`.
+
+## A car in the wind
+
+Five shapes of the Gobbler GT (road car, open top, no wing, air brake, long tail) in averaged air from this project's own wind solver, not NVIDIA's. Click a shape on the floor keys.
+
+| File | What you see |
+|---|---|
+| `wind-tunnel.x3d` | pressure on the skin, moving air at its true relative speed, and a slice you drag through the flow |
+| `wind-forces.x3d` | an arrow for the push or pull at each spot, and a curtain that adds the pressure drag up from nose to tail |
+| `wind-wake.x3d` | the swirls behind the road car moment by moment, and the spent air behind each shape |
+| `wind-volume.x3d` | the lost energy as a cloud (X3D volume rendering). Heavy: leave it for a good graphics card |
+
+Compare shapes only: on a body of known drag this solver reads about 1.7 times too high. Made by `tracks/x3d.aero/`. `wind-volume.x3d` is legal X3D but fails the published XML schema, which leaves `transferFunction` out of a list (ticket AE-05).

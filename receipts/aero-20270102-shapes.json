@@ -1,0 +1,395 @@
+{
+ "what": "Wind round five shapes of the Gobbler GT, own lattice-Boltzmann solver, shown in X3D",
+ "host": {
+  "cores": 4,
+  "gpu": null
+ },
+ "solver": {
+  "source": "tracks/x3d.aero/solver/lbm.cpp",
+  "sha256": "8f5f322a4b1d0bb5fb42baa5c88a1ca32848ff55361b9241ae3fbb6fe0433886",
+  "beta": 0.9,
+  "wheels_turning": false,
+  "road_moving": true
+ },
+ "grids": {
+  "fine": {
+   "cell_m": 0.04,
+   "cells": [
+    304,
+    175,
+    99
+   ],
+   "shapes": {
+    "road car": {
+     "cda_m2": 1.4605800818285715,
+     "cda_se": 0.006850750335458984,
+     "cla_m2": 0.14582247337878856,
+     "cd": 0.6873964993545612,
+     "frontal_m2": 2.1248,
+     "parity": 1.4630899233760116e-05,
+     "cda_pressure_only": 1.276749986064715,
+     "cla_pressure_only": 0.050010546875,
+     "steps": 7000,
+     "total_pressure_mean": 1.0480107367038727,
+     "total_pressure_rms": 0.010307056079979787,
+     "cells": 1131000,
+     "wake_total_pressure": -0.08943621814250946,
+     "nose_cp": 1.1292484998703003
+    },
+    "open top": {
+     "cda_m2": 1.5430354176,
+     "cda_se": 0.01985353708018323,
+     "cla_m2": -0.12731404659236573,
+     "cd": 0.7764872270531401,
+     "frontal_m2": 1.9872,
+     "parity": 2.398656172348751e-05,
+     "cda_pressure_only": 1.3202158773074189,
+     "cla_pressure_only": -0.1782796875,
+     "steps": 7000,
+     "total_pressure_mean": 1.0519229397177696,
+     "total_pressure_rms": 0.010150515810244074,
+     "cells": 1131000,
+     "wake_total_pressure": -0.16577251255512238,
+     "nose_cp": 1.1317291259765625
+    },
+    "no wing": {
+     "cda_m2": 1.2839295798857142,
+     "cda_se": 0.01286939057440668,
+     "cla_m2": 0.5329408877714286,
+     "cd": 0.6177490280435499,
+     "frontal_m2": 2.0784000000000002,
+     "parity": 2.6387562027731676e-05,
+     "cda_pressure_only": 1.177180495763423,
+     "cla_pressure_only": 0.42957187500000005,
+     "steps": 7000,
+     "total_pressure_mean": 1.034913346171379,
+     "total_pressure_rms": 0.010088991934496052,
+     "cells": 1131000,
+     "wake_total_pressure": 0.024192245677113533,
+     "nose_cp": 1.1154075860977173
+    },
+    "air brake": {
+     "cda_m2": 1.7647128685714286,
+     "cda_se": 0.008693973566793568,
+     "cla_m2": -0.8689671945142857,
+     "cd": 0.7980792640066156,
+     "frontal_m2": 2.2112000000000003,
+     "parity": 8.05116812665729e-06,
+     "cda_pressure_only": 1.6703333584382563,
+     "cla_pressure_only": -0.9904507812500001,
+     "steps": 7000,
+     "total_pressure_mean": 1.0663014203310013,
+     "total_pressure_rms": 0.010691465797129625,
+     "cells": 1131000,
+     "wake_total_pressure": -0.30290961265563965,
+     "nose_cp": 1.1483124494552612
+    },
+    "long tail": {
+     "cda_m2": 1.4243592406857144,
+     "cda_se": 0.01161797867819249,
+     "cla_m2": 0.12015270895958857,
+     "cd": 0.6713608789054084,
+     "frontal_m2": 2.1216,
+     "parity": 3.009385267311561e-05,
+     "cda_pressure_only": 1.2315047714309912,
+     "cla_pressure_only": 0.0184900390625,
+     "steps": 7000,
+     "total_pressure_mean": 1.0511331781744957,
+     "total_pressure_rms": 0.01034963115113327,
+     "cells": 1131000,
+     "wake_total_pressure": -0.10018260776996613,
+     "nose_cp": 1.132311224937439
+    },
+    "ahmed 25": {
+     "cda_m2": 1.0527218898285715,
+     "cda_se": 0.011449810680507442,
+     "cla_m2": -0.42182134628571427,
+     "cd": 0.4939573432003432,
+     "frontal_m2": 2.1312,
+     "parity": 7.335324949104493e-06,
+     "cda_pressure_only": 0.5706300348974764,
+     "cla_pressure_only": -0.5070158203125,
+     "steps": 7000
+    }
+   }
+  },
+  "coarse": {
+   "cell_m": 0.05,
+   "cells": [
+    243,
+    140,
+    79
+   ],
+   "shapes": {
+    "road car": {
+     "cda_m2": 1.4940707392857147,
+     "cda_se": 0.007893281045745021,
+     "cla_m2": 0.5808881223214287,
+     "cd": 0.6869290755336618,
+     "frontal_m2": 2.1750000000000003,
+     "parity": 1.630014616314474e-05,
+     "cda_pressure_only": 1.398687495966442,
+     "cla_pressure_only": 0.3856050109863282,
+     "steps": 5600,
+     "total_pressure_mean": 1.0430784150958061,
+     "total_pressure_rms": 0.010995674610238006,
+     "cells": 589056,
+     "wake_total_pressure": -0.09044758230447769,
+     "nose_cp": 1.7768750190734863
+    },
+    "open top": {
+     "cda_m2": 1.5254906133928574,
+     "cda_se": 0.011262052758613313,
+     "cla_m2": 0.4663496998214286,
+     "cd": 0.7459611801432064,
+     "frontal_m2": 2.0450000000000004,
+     "parity": 1.2713708420561452e-05,
+     "cda_pressure_only": 1.3665531862789067,
+     "cla_pressure_only": 0.3076655578613282,
+     "steps": 5600,
+     "total_pressure_mean": 1.044434566050768,
+     "total_pressure_rms": 0.010699807570833818,
+     "cells": 589056,
+     "wake_total_pressure": -0.13873568177223206,
+     "nose_cp": 1.7777206897735596
+    },
+    "no wing": {
+     "cda_m2": 1.328791011607143,
+     "cda_se": 0.010568728389689861,
+     "cla_m2": 1.002858992857143,
+     "cd": 0.624578618851771,
+     "frontal_m2": 2.1275000000000004,
+     "parity": 1.8396153077329253e-05,
+     "cda_pressure_only": 1.2776165396353463,
+     "cla_pressure_only": 0.8173631286621096,
+     "steps": 5600,
+     "total_pressure_mean": 1.032364271581173,
+     "total_pressure_rms": 0.0107952997355179,
+     "cells": 589056,
+     "wake_total_pressure": 0.04873071610927582,
+     "nose_cp": 1.7654048204421997
+    },
+    "air brake": {
+     "cda_m2": 1.8081522419642861,
+     "cda_se": 0.011133257345522785,
+     "cla_m2": -0.3867689196428572,
+     "cd": 0.8000673637010115,
+     "frontal_m2": 2.2600000000000002,
+     "parity": 9.157928291178083e-06,
+     "cda_pressure_only": 1.7265427447600814,
+     "cla_pressure_only": -0.6044708251953126,
+     "steps": 5600,
+     "total_pressure_mean": 1.0631073415279388,
+     "total_pressure_rms": 0.01131498460073468,
+     "cells": 589056,
+     "wake_total_pressure": -0.27765142917633057,
+     "nose_cp": 1.7979698181152344
+    },
+    "long tail": {
+     "cda_m2": 1.459609535714286,
+     "cda_se": 0.007807197849978974,
+     "cla_m2": 0.4280557350892858,
+     "cd": 0.6726311224489796,
+     "frontal_m2": 2.1700000000000004,
+     "parity": 1.4619859073341335e-05,
+     "cda_pressure_only": 1.3241293371247593,
+     "cla_pressure_only": 0.24828186035156255,
+     "steps": 5600,
+     "total_pressure_mean": 1.0472440905869007,
+     "total_pressure_rms": 0.011030625064474435,
+     "cells": 589056,
+     "wake_total_pressure": -0.07765217870473862,
+     "nose_cp": 1.7812292575836182
+    },
+    "ahmed 25": {
+     "cda_m2": 1.075165610714286,
+     "cda_se": 0.011570966208786455,
+     "cla_m2": -0.392192607232143,
+     "cd": 0.5113748445727875,
+     "frontal_m2": 2.1025000000000005,
+     "parity": 1.880441202852117e-05,
+     "cda_pressure_only": 0.5665640304796398,
+     "cla_pressure_only": -0.4686236572265626,
+     "steps": 5600
+    },
+    "ahmed 35": {
+     "cda_m2": 1.0971002392857145,
+     "cda_se": 0.010800886630679442,
+     "cla_m2": -0.31343138401785725,
+     "cd": 0.521807485986071,
+     "frontal_m2": 2.1025000000000005,
+     "parity": 1.3965386226814487e-05,
+     "cda_pressure_only": 0.5147070321254432,
+     "cla_pressure_only": -0.4370568847656251,
+     "steps": 5600
+    }
+   }
+  }
+ },
+ "against_road_car_percent": {
+  "open top": {
+   "fine": 5.645382735070492,
+   "fine_se": 1.4379409291105536,
+   "coarse": 2.1029709826299037,
+   "coarse_se": 0.9204875356008551,
+   "verdict": "cannot tell"
+  },
+  "no wing": {
+   "fine": -12.094544088380276,
+   "fine_se": 0.9981809129735756,
+   "coarse": -11.062376320788436,
+   "coarse_se": 0.8828884628300792,
+   "verdict": "less drag"
+  },
+  "air brake": {
+   "fine": 20.8227395763263,
+   "fine_se": 0.7578347200755366,
+   "coarse": 21.021862915856815,
+   "coarse_se": 0.9134416987535317,
+   "verdict": "more drag"
+  },
+  "long tail": {
+   "fine": -2.4798942278817293,
+   "fine_se": 0.9234282621292501,
+   "coarse": -2.3065309202095707,
+   "coarse_se": 0.7430760587231895,
+   "verdict": "cannot tell"
+  }
+ },
+ "gates": {
+  "parity": {
+   "worst": 3.009385267311561e-05,
+   "limit": 0.03,
+   "ok": true
+  },
+  "air": {
+   "worst_rms": 0.01131498460073468,
+   "limit": 0.05,
+   "control_wake_deficit": 0.9512692838907242,
+   "ok": true
+  },
+  "nose": {
+   "fine": {
+    "lowest": 1.1154075860977173,
+    "highest": 1.1483124494552612,
+    "ok": true
+   },
+   "coarse": {
+    "lowest": 1.7654048204421997,
+    "highest": 1.7979698181152344,
+    "ok": false
+   },
+   "limits": [
+    1.0,
+    1.2
+   ],
+   "note": "On the 5 cm grid one layer of cells lies between the moving road and the front splitter. The road drags air into it and does work on it, so its pressure passes the limit, by the same amount in all five shapes. The scenes use the 4 cm grid."
+  }
+ },
+ "known_body": {
+  "ahmed 25": {
+   "measured_cd": 0.285,
+   "fine": 0.494,
+   "coarse": 0.511
+  },
+  "ahmed 35": {
+   "measured_cd": 0.26,
+   "coarse": 0.522
+  }
+ },
+ "assets": {
+  "wind-forces.x3d": {
+   "bytes": 4609551,
+   "sha256": "13e2250909da286d2271c8f084cbd7ab55899e7e8e7d3871445a4f4eac389334"
+  },
+  "wind-tunnel.x3d": {
+   "bytes": 8077645,
+   "sha256": "6f7ddbc0ffcbbe51582d9ef780db19892ae9b4a8a0a4bd2a62c9366b6170b306"
+  },
+  "wind-volume.x3d": {
+   "bytes": 4013319,
+   "sha256": "988b307db3e45b6394d868ee97950462706cd9bddd77865f43f2ec073a05de88"
+  },
+  "wind-wake.x3d": {
+   "bytes": 8706398,
+   "sha256": "c99c7626a8dc5b96b38d793abb694c3faa0d56807841aad5cfeecf399cdf6a0e"
+  }
+ },
+ "limits_of_use": "The Ahmed body's measured drag falls about 9% from a 25 to a 35 degree slant; here it rises 2%. Do not trust this solver on small changes at the rear of a car.",
+ "witness": {
+  "skin": {
+   "ok": true,
+   "worst": 0.00012560239866665768,
+   "bound": 0.0001256901960784314,
+   "worst_by_colour": 0.0030521303870101324,
+   "bound_by_colour": 0.017340557989118464,
+   "values": 143535
+  },
+  "slices": {
+   "ok": true,
+   "worst": 0.0035090953485532594,
+   "bound": 0.0074448648753151865,
+   "pixels_car_or_air_wrong": 0,
+   "pictures": 190,
+   "values": 1156351
+  },
+  "controls_refused": {
+   "one pressure moved by 0.01": true,
+   "two shapes swapped": true,
+   "two slices swapped": true,
+   "one pixel of car painted as air": true
+  },
+  "ok": true
+ },
+ "browser": {
+  "browser": "headless Chrome, SwiftShader",
+  "scenes": {
+   "wind-tunnel": {
+    "clicks": {
+     "shape 4": true,
+     "shape 3": true,
+     "shape 2": true,
+     "shape 1": true,
+     "shape 0": true,
+     "layer 0": true,
+     "layer 1": true,
+     "layer 2": true
+    },
+    "errors": [],
+    "drag": {
+     "handle_x": -2.9316295789335935,
+     "wanted_x": -3,
+     "slice_before": 0,
+     "slice_after": 28,
+     "ok": true
+    },
+    "ok": true
+   },
+   "wind-forces": {
+    "clicks": {
+     "shape 4": true,
+     "shape 3": true,
+     "shape 2": true,
+     "shape 1": true,
+     "shape 0": true
+    },
+    "errors": [],
+    "ok": true
+   },
+   "wind-wake": {
+    "clicks": {
+     "shape 4": true,
+     "shape 3": true,
+     "shape 2": true,
+     "shape 1": true,
+     "shape 0": true,
+     "live swirls": true
+    },
+    "errors": [],
+    "moments_seen_in_2s": 8,
+    "ok": true
+   }
+  },
+  "ok": true
+ }
+}
